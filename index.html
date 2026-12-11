@@ -64,6 +64,18 @@ dialog img{width:100%;border-radius:18px;display:block}
 .sync{background:var(--card);border-radius:20px;padding:16px;margin:24px 0 40px}
 .sync textarea{width:100%;min-height:70px;margin:8px 0}
 .empty{padding:40px;text-align:center;color:var(--mute)}
+.btn.chase{background:var(--mint);color:var(--mint2)}
+.chasebox{background:var(--card);border-radius:20px;padding:16px;margin-bottom:16px}
+.chasebox h2{margin:0 0 4px;font-size:20px;display:flex;justify-content:space-between;gap:8px}
+.chasebox h2 button{font:inherit;font-size:14px;border:0;background:none;color:var(--mute);cursor:pointer;min-height:32px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}
+.pick{background:var(--peach);border-radius:14px;padding:10px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.pick img{width:96px;aspect-ratio:63/88;object-fit:cover;border-radius:8px;cursor:zoom-in;background:var(--line)}
+.pick .rank{font-size:13px;font-weight:800;color:var(--peach2)}
+.pick .t{font-weight:800;line-height:1.2}.pick .m{font-size:13px;color:var(--mute)}
+.pick .pr{font-weight:800;font-size:18px;white-space:nowrap}.pick .pr s{font-weight:600;font-size:14px;color:var(--mute)}
+.pick ul{margin:4px 0;padding-left:18px;font-size:13px}
+.pick a{font-size:13px;font-weight:700;color:var(--peach2);margin-right:10px}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:8px}table{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -86,8 +98,10 @@ dialog img{width:100%;border-radius:18px;display:block}
   <select id="frar" aria-label="Rarity"><option value="">Full Art &amp; SIR</option><option>Full Art</option><option>SIR</option></select>
   <select id="fown" aria-label="Owned"><option value="">All cards</option><option value="no">Still to get</option><option value="yes">Owned</option></select>
   <button class="btn refresh" id="refresh">Refresh prices</button>
+  <button class="btn chase" id="chase">Find my next chase</button>
   <span class="note" id="asof"></span>
  </div>
+ <div id="chasebox"></div>
  <div id="view"></div>
  <section class="sync">
   <h2 style="margin:0 0 4px;font-size:20px">Sync between devices</h2>
@@ -151,30 +165,59 @@ function render(){
  stats();
 }
 function saveOwned(){store.set('yb-owned',[...owned])}
-async function refresh(){
- if(busy)return;busy=true;const btn=$('#refresh'),todo=cards.filter(c=>!owned.has(c.id));let done=0,fail=0,i=0;
+async function refresh(btn=$('#refresh'),label='Refresh prices'){
+ if(busy)return false;busy=true;const todo=cards.filter(c=>!owned.has(c.id));let done=0,fail=0,i=0;
  btn.disabled=true;
  async function worker(){while(i<todo.length){const c=todo[i++];
   try{const r=await fetch('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(c.id));const j=await r.json();
    const cm=j.pricing?.cardmarket||{},tp=j.pricing?.tcgplayer||{};const u=Object.values(tp).find(v=>v&&typeof v==='object'&&v.marketPrice);
-   if(typeof cm.avg30==='number')prices[c.id]={avg:cm.avg30,trend:typeof cm.trend==='number'?cm.trend:null,usd:u?u.marketPrice:p(c).usd};else fail++;
+   const num=v=>typeof v==='number'&&v>0?v:null,prev=p(c).avg;
+   if(num(cm.avg30))prices[c.id]={avg:cm.avg30,trend:num(cm.trend),usd:u?u.marketPrice:p(c).usd,a1:num(cm.avg1),a7:num(cm.avg7),tLow:u?num(u.lowPrice):null,tpId:u?u.productId:null,prev};else fail++;
   }catch(e){fail++}
   done++;btn.textContent=`Refreshing ${done} / ${todo.length}`;}}
  await Promise.all(Array.from({length:6},worker));
  const d=new Date();asOf=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
- store.set('yb-prices',{asOf,prices});btn.textContent='Refresh prices';btn.disabled=false;busy=false;
+ store.set('yb-prices',{asOf,prices});btn.textContent=label;btn.disabled=false;busy=false;
  render();$('#asof').textContent=`Prices as of ${asOf}. Updated ${todo.length-fail} cards you don't own`+(fail?`, ${fail} couldn't be reached`:'');
+ return true;
 }
+const pct=v=>Math.round(v*100)+'%';
+function signals(c){
+ const pr=p(c);if(!pr.avg||pr.avg<1||!pr.a7)return null;
+ const gap=v=>v?(pr.avg-v)/pr.avg:0,d7=gap(pr.a7),d1=gap(pr.a1),dt=gap(pr.trend),tg=pr.usd&&pr.tLow?Math.min(.3,(pr.usd-pr.tLow)/pr.usd):0,dl=pr.prev?(pr.prev-pr.avg)/pr.prev:0;
+ const score=.35*d7+.2*d1+.2*dt+.15*tg+.1*dl;if(score<=.02)return null;
+ const why=[];
+ if(d7>.03)why.push(`Last 7 days selling ${pct(d7)} below its 30-day average`);
+ if(d1>.05)why.push(`Yesterday's sales were ${pct(d1)} below average`);
+ if(dt>.03)why.push(`Cardmarket trend is ${pct(dt)} under the 30-day average`);
+ if(tg>.08)why.push(`A TCGplayer listing is ${pct(tg)} under market price`);
+ if(dl>.03)why.push(`Down ${pct(dl)} since your last refresh`);
+ if(!why.length)return null;
+ const now=Math.min(...[pr.a7,pr.trend].filter(Boolean));
+ return {c,pr,score,rank:score*Math.sqrt(pr.avg),why,now};
+}
+function showChase(){
+ const list=cards.filter(c=>!owned.has(c.id)).map(signals).filter(Boolean).sort((a,b)=>b.rank-a.rank).slice(0,6);
+ const head=`<h2>Chase next <button id="closechase" aria-label="Hide">Hide</button></h2><p class="note" style="margin:0">Cards you don't own that are selling below their usual price right now, biggest opportunities first. Based on Cardmarket and TCGplayer, the two biggest card markets.</p>`;
+ $('#chasebox').innerHTML=`<section class="chasebox">${head}${list.length?`<div class="picks">${list.map((s,i)=>{const c=s.c,q=encodeURIComponent(c.card+' '+c.num.split('/')[0]);
+  return `<div class="pick"><img src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" alt="${esc(c.card)}"><div><div class="rank">#${i+1} pick</div><div class="t">${esc(c.card)}</div><div class="m">${esc(c.set)} · ${esc(c.num)} · ${esc(c.rarity)}</div>
+  <div class="pr">${eur(s.now)} <s>${eur(s.pr.avg)}</s></div><div class="m">selling now, usually</div><ul>${s.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+  <a href="https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=${q}" target="_blank" rel="noopener">Cardmarket</a><a href="${s.pr.tpId?'https://www.tcgplayer.com/product/'+encodeURIComponent(s.pr.tpId):'https://www.tcgplayer.com/search/pokemon/product?q='+q}" target="_blank" rel="noopener">TCGplayer</a></div></div>`}).join('')}</div>`:'<div class="empty">No clear dips right now. Prices for your missing cards look steady.</div>'}</section>`;
+ $('#chasebox').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+async function chase(){const b=$('#chase');if(await refresh(b,'Find my next chase'))showChase()}
 document.addEventListener('click',e=>{
  const t=e.target.closest('.tick');if(t){const id=t.dataset.id;owned.has(id)?owned.delete(id):owned.add(id);saveOwned();render();return}
  const im=e.target.closest('img[data-big]');if(im){$('#bigimg').src=im.dataset.big;$('#bigimg').alt=im.alt;$('#big').showModal();return}
  if(e.target.id==='big')$('#big').close();
+ if(e.target.id==='closechase'){$('#chasebox').innerHTML='';return}
  const th=e.target.closest('th[data-k]');if(th){const k=th.dataset.k;sortDir=sortKey===k?-sortDir:(['avg','trend','usd'].includes(k)?-1:1);sortKey=k;render();return}
  const nb=e.target.closest('#nav button');if(nb){view=nb.dataset.v;location.hash=view;render()}
 });
 $('#big').addEventListener('click',()=>$('#big').close());
 ['q','fset','frar','fown'].forEach(id=>$('#'+id).addEventListener('input',render));
-$('#refresh').addEventListener('click',refresh);
+$('#refresh').addEventListener('click',()=>refresh());
+$('#chase').addEventListener('click',chase);
 $('#copy').addEventListener('click',async()=>{const code=btoa(JSON.stringify([...owned]));$('#code').value=code;try{await navigator.clipboard.writeText(code);$('#syncmsg').textContent='Copied.'}catch(e){$('#syncmsg').textContent='Code is in the box, copy it from there.'}});
 $('#load').addEventListener('click',()=>{try{const ids=JSON.parse(atob($('#code').value.trim()));if(!Array.isArray(ids))throw 0;const valid=new Set(cards.map(c=>c.id));owned=new Set(ids.filter(i=>valid.has(i)));saveOwned();render();$('#syncmsg').textContent=`Loaded ${owned.size} owned cards.`}catch(e){$('#syncmsg').textContent="That code doesn't look right."}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['binder','prices','progress'].includes(h)){view=h;render()}});
