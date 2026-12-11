@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yearbook Binder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly collector's binder, soft and tidy
+   IDEA: a trading card binder, one page of pockets per trainer
+   PICTURE: the card images themselves, in pastel pockets
+   COLOUR and TYPE: lavender ground, mint for owned, peach for prices; Nunito
+   LAYOUT: stats strip, toolbar, then binder pages / price table / progress */
+:root{color-scheme:light dark;
+ --bg:light-dark(#faf7ff,#17141f);--card:light-dark(#ffffff,#221e2d);--ink:light-dark(#2d2640,#eee9fb);--mute:light-dark(#6f6787,#a9a1bf);
+ --lav:light-dark(#ece4ff,#302845);--lav2:light-dark(#d9ccff,#463a66);--mint:light-dark(#d8f5e5,#1f3b2e);--mint2:light-dark(#2f8a5b,#8fe0b4);
+ --peach:light-dark(#ffe6d6,#3d2a20);--peach2:light-dark(#b45a22,#ffb88c);--pink:light-dark(#ffe0ec,#3d2030);--line:light-dark(#e6e0f2,#332d42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--lav);padding:28px 0 20px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 4px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--card);border-radius:16px;padding:12px 16px}
+.stat b{display:block;font-size:26px;font-weight:800;white-space:nowrap}.stat span{color:var(--mute);font-size:14px}
+.bar{height:10px;border-radius:9px;background:var(--lav);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--mint2);border-radius:9px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+nav button,.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--card);color:var(--ink)}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn.refresh{background:var(--peach);color:var(--peach2)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lav2);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px}
+input[type=search]{flex:1 1 220px}
+.note{color:var(--mute);font-size:14px}
+.trainer{background:var(--card);border-radius:20px;padding:16px;margin-bottom:16px}
+.trainer h2{font-size:20px;margin:0 0 12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.trainer h2 small{font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap}
+.trainer.done{background:var(--mint)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.pocket{background:var(--lav);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.pocket.own{background:var(--mint)}
+.pocket img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:8px;cursor:zoom-in;background:var(--line);transition:filter .2s}
+.pocket:not(.own) img{filter:grayscale(.55) opacity(.75)}
+.pocket .t{font-weight:700;font-size:14px;line-height:1.25}
+.pocket .m{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;background:var(--card)}
+.chip.SIR{background:var(--pink)}
+.tick{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;min-height:40px;cursor:pointer;background:var(--card);color:var(--ink)}
+.own .tick{background:var(--mint2);color:var(--card)}
+.scroll{overflow-x:auto;background:var(--card);border-radius:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:var(--lav);position:sticky;top:0;cursor:pointer;user-select:none}
+td.n,th.n{text-align:right}tr.own td{background:var(--mint)}
+td a{color:inherit}
+.pbar{width:110px;display:inline-block;vertical-align:middle}
+dialog{border:0;border-radius:20px;padding:0;background:transparent;max-width:min(92vw,480px)}
+dialog::backdrop{background:rgb(20 15 30/.7)}
+dialog img{width:100%;border-radius:18px;display:block}
+.sync{background:var(--card);border-radius:20px;padding:16px;margin:24px 0 40px}
+.sync textarea{width:100%;min-height:70px;margin:8px 0}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:8px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <h1>Yearbook Binder</h1>
+ <p class="sub">English Trainer Full Arts &amp; SIRs, Scarlet &amp; Violet era onward. Tap a card to see it big, tick it when it's yours.</p>
+ <div class="stats" id="stats"></div>
+ <nav id="nav">
+  <button data-v="binder" aria-pressed="true">Binder</button>
+  <button data-v="prices" aria-pressed="false">Prices</button>
+  <button data-v="progress" aria-pressed="false">Progress</button>
+ </nav>
+</div></header>
+<main class="wrap">
+ <div class="tools">
+  <input type="search" id="q" placeholder="Search trainer, card or set" aria-label="Search">
+  <select id="fset" aria-label="Set"><option value="">All sets</option></select>
+  <select id="frar" aria-label="Rarity"><option value="">Full Art &amp; SIR</option><option>Full Art</option><option>SIR</option></select>
+  <select id="fown" aria-label="Owned"><option value="">All cards</option><option value="no">Still to get</option><option value="yes">Owned</option></select>
+  <button class="btn refresh" id="refresh">Refresh prices</button>
+  <span class="note" id="asof"></span>
+ </div>
+ <div id="view"></div>
+ <section class="sync">
+  <h2 style="margin:0 0 4px;font-size:20px">Sync between devices</h2>
+  <p class="note" style="margin:0">Your ticks are saved in this browser. Copy your code here and paste it on another device to bring them over.</p>
+  <textarea id="code" aria-label="Sync code"></textarea>
+  <button class="btn" id="copy">Copy my code</button> <button class="btn" id="load">Load pasted code</button> <span class="note" id="syncmsg"></span>
+ </section>
+</main>
+<dialog id="big"><img id="bigimg" alt=""></dialog>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});const eur=v=>v==null?'–':'€'+fmt.format(v), usd=v=>v==null?'–':'$'+fmt.format(v);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cards=[],owned=new Set(),prices={},asOf='',view=location.hash.slice(1)||'binder',sortKey='avg',sortDir=-1,busy=false;
+const setOrder=[];
+function p(c){return prices[c.id]||c}
+function filtered(){
+ const q=$('#q').value.trim().toLowerCase(),fs=$('#fset').value,fr=$('#frar').value,fo=$('#fown').value;
+ return cards.filter(c=>(!q||(c.trainer+' '+c.card+' '+c.set).toLowerCase().includes(q))&&(!fs||c.set===fs)&&(!fr||c.rarity===fr)&&(!fo||(fo==='yes')===owned.has(c.id)));
+}
+function stats(){
+ const n=cards.length,o=cards.filter(c=>owned.has(c.id)).length,left=cards.filter(c=>!owned.has(c.id)).reduce((s,c)=>s+(p(c).avg||0),0);
+ const pct=n?Math.round(o/n*100):0;
+ $('#stats').innerHTML=`<div class="stat"><b>${o} / ${n}</b><span>cards owned</span><div class="bar"><i style="width:${pct}%"></i></div></div>
+ <div class="stat"><b>${pct}%</b><span>complete</span></div><div class="stat"><b>${n-o}</b><span>still to get</span></div>
+ <div class="stat"><b>${eur(left)}</b><span>still to buy (Cardmarket avg)</span></div>`;
+ $('#asof').textContent=asOf?'Prices as of '+asOf:'';
+}
+function pocket(c){
+ const own=owned.has(c.id),pr=p(c);
+ return `<div class="pocket${own?' own':''}"><img loading="lazy" src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}">
+ <div class="t">${esc(c.card)}</div><div class="m"><span>${esc(c.set)} · ${esc(c.num)}</span></div>
+ <div class="m"><span class="chip ${c.rarity==='SIR'?'SIR':''}">${esc(c.rarity)}</span><span>${eur(pr.avg)}</span></div>
+ <button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button></div>`;
+}
+function binder(list){
+ const by=new Map();list.forEach(c=>{if(!by.has(c.trainer))by.set(c.trainer,[]);by.get(c.trainer).push(c)});
+ if(!by.size)return '<div class="empty">No cards match.</div>';
+ return [...by].map(([t,cs])=>{const all=cards.filter(c=>c.trainer===t),o=all.filter(c=>owned.has(c.id)).length;
+  return `<section class="trainer${o===all.length?' done':''}"><h2>${esc(t)} <small>${o} of ${all.length}</small></h2><div class="grid">${cs.map(pocket).join('')}</div></section>`}).join('');
+}
+function pricesView(list){
+ const cols=[['trainer','Trainer'],['card','Card'],['set','Set'],['num','No.'],['rarity','Rarity'],['avg','Avg € (30 days)',1],['trend','Trend €',1],['usd','Market $',1],['own','Owned']];
+ const val=(c,k)=>k==='own'?(owned.has(c.id)?1:0):['avg','trend','usd'].includes(k)?(p(c)[k]??-1):k==='set'?setOrder.indexOf(c.set):String(c[k]).toLowerCase();
+ const rows=[...list].sort((a,b)=>{const x=val(a,sortKey),y=val(b,sortKey);return (x>y?1:x<y?-1:0)*sortDir});
+ return `<div class="scroll"><table><thead><tr>${cols.map(([k,l,n])=>`<th class="${n?'n':''}" data-k="${k}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(c=>{const pr=p(c);
+  return `<tr class="${owned.has(c.id)?'own':''}"><td>${esc(c.trainer)}</td><td><a href="${esc(c.img)}/high.png" target="_blank" rel="noopener">${esc(c.card)}</a></td><td>${esc(c.set)}</td><td>${esc(c.num)}</td><td>${esc(c.rarity)}</td><td class="n">${eur(pr.avg)}</td><td class="n">${eur(pr.trend)}</td><td class="n">${usd(pr.usd)}</td><td>${owned.has(c.id)?'✓':''}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+function group(key,order){
+ const m=new Map();cards.forEach(c=>{const k=c[key];if(!m.has(k))m.set(k,{n:0,o:0,cost:0});const g=m.get(k);g.n++;if(owned.has(c.id))g.o++;else g.cost+=p(c).avg||0});
+ const ks=order?order.filter(k=>m.has(k)):[...m.keys()].sort((a,b)=>a.localeCompare(b));
+ return `<div class="scroll" style="margin-bottom:16px"><table><thead><tr><th>${key==='set'?'Set':'Trainer'}</th><th class="n">Cards</th><th class="n">Owned</th><th>Complete</th><th class="n">Cost to complete</th></tr></thead><tbody>${ks.map(k=>{const g=m.get(k),pc=Math.round(g.o/g.n*100);
+  return `<tr class="${g.o===g.n?'own':''}"><td>${esc(k)}</td><td class="n">${g.n}</td><td class="n">${g.o}</td><td><span class="bar pbar"><i style="width:${pc}%"></i></span> ${pc}%</td><td class="n">${eur(g.cost)}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+function render(){
+ document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+ const list=filtered();
+ $('#view').innerHTML=view==='prices'?pricesView(list):view==='progress'?'<h2>By set</h2>'+group('set',setOrder)+'<h2>By trainer</h2>'+group('trainer'):binder(list);
+ stats();
+}
+function saveOwned(){store.set('yb-owned',[...owned])}
+async function refresh(){
+ if(busy)return;busy=true;const btn=$('#refresh'),todo=cards.filter(c=>!owned.has(c.id));let done=0,fail=0,i=0;
+ btn.disabled=true;
+ async function worker(){while(i<todo.length){const c=todo[i++];
+  try{const r=await fetch('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(c.id));const j=await r.json();
+   const cm=j.pricing?.cardmarket||{},tp=j.pricing?.tcgplayer||{};const u=Object.values(tp).find(v=>v&&typeof v==='object'&&v.marketPrice);
+   if(typeof cm.avg30==='number')prices[c.id]={avg:cm.avg30,trend:typeof cm.trend==='number'?cm.trend:null,usd:u?u.marketPrice:p(c).usd};else fail++;
+  }catch(e){fail++}
+  done++;btn.textContent=`Refreshing ${done} / ${todo.length}`;}}
+ await Promise.all(Array.from({length:6},worker));
+ const d=new Date();asOf=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+ store.set('yb-prices',{asOf,prices});btn.textContent='Refresh prices';btn.disabled=false;busy=false;
+ render();$('#asof').textContent=`Prices as of ${asOf}. Updated ${todo.length-fail} cards you don't own`+(fail?`, ${fail} couldn't be reached`:'');
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('.tick');if(t){const id=t.dataset.id;owned.has(id)?owned.delete(id):owned.add(id);saveOwned();render();return}
+ const im=e.target.closest('img[data-big]');if(im){$('#bigimg').src=im.dataset.big;$('#bigimg').alt=im.alt;$('#big').showModal();return}
+ if(e.target.id==='big')$('#big').close();
+ const th=e.target.closest('th[data-k]');if(th){const k=th.dataset.k;sortDir=sortKey===k?-sortDir:(['avg','trend','usd'].includes(k)?-1:1);sortKey=k;render();return}
+ const nb=e.target.closest('#nav button');if(nb){view=nb.dataset.v;location.hash=view;render()}
+});
+$('#big').addEventListener('click',()=>$('#big').close());
+['q','fset','frar','fown'].forEach(id=>$('#'+id).addEventListener('input',render));
+$('#refresh').addEventListener('click',refresh);
+$('#copy').addEventListener('click',async()=>{const code=btoa(JSON.stringify([...owned]));$('#code').value=code;try{await navigator.clipboard.writeText(code);$('#syncmsg').textContent='Copied.'}catch(e){$('#syncmsg').textContent='Code is in the box, copy it from there.'}});
+$('#load').addEventListener('click',()=>{try{const ids=JSON.parse(atob($('#code').value.trim()));if(!Array.isArray(ids))throw 0;const valid=new Set(cards.map(c=>c.id));owned=new Set(ids.filter(i=>valid.has(i)));saveOwned();render();$('#syncmsg').textContent=`Loaded ${owned.size} owned cards.`}catch(e){$('#syncmsg').textContent="That code doesn't look right."}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['binder','prices','progress'].includes(h)){view=h;render()}});
+fetch('cards.json').then(r=>r.json()).then(d=>{
+ cards=d.cards;[...cards].sort((a,b)=>a.release.localeCompare(b.release)).forEach(c=>{if(!setOrder.includes(c.set))setOrder.push(c.set)});
+ setOrder.forEach(s=>$('#fset').insertAdjacentHTML('beforeend',`<option>${esc(s)}</option>`));
+ const so=store.get('yb-owned',null);owned=new Set(so||cards.filter(c=>c.owned).map(c=>c.id));
+ const sp=store.get('yb-prices',null);if(sp){prices=sp.prices||{};asOf=sp.asOf}else asOf=new Date(d.pricesAsOf+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+ if(!['binder','prices','progress'].includes(view))view='binder';render();
+}).catch(()=>{$('#view').innerHTML='<div class="empty">Couldn\'t load the card list.</div>'});
+}
+</script>
+</body>
+</html>
