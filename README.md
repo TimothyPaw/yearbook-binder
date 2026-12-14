@@ -1,6 +1,6 @@
 # Yearbook Binder
 
-A tracker for English Trainer (Supporter) Full Art and Special Illustration Rare cards, Scarlet & Violet era onward.
+A tracker for English Trainer (Supporter) Ultra Rare (full art) and Special Illustration Rare cards, Scarlet & Violet era onward.
 
 - `index.html`: the site (binder view with card images, price table, progress by set and trainer).
 - `cards.json`: the card list, with prices as of the date in `pricesAsOf`.
