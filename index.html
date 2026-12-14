@@ -76,6 +76,35 @@ dialog img{width:100%;border-radius:18px;display:block}
 .pick .pr{font-weight:800;font-size:18px;white-space:nowrap}.pick .pr s{font-weight:600;font-size:14px;color:var(--mute)}
 .pick ul{margin:4px 0;padding-left:18px;font-size:13px}
 .pick a{font-size:13px;font-weight:700;color:var(--peach2);margin-right:10px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.layhead{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border-radius:20px;padding:12px 16px}
+.layhead .btn{background:var(--lav)}.layhead label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700}
+.layhead input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--mint2)}
+.spreads{display:flex;flex-direction:column;gap:22px}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--lav2);border-radius:18px;padding:10px;box-shadow:0 6px 18px rgb(45 38 64/.12)}
+.page{background:var(--card);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.page.blank{background:transparent;box-shadow:none}
+.page header{background:none;padding:0;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--mute)}
+.page header button{font:inherit;font-size:12px;border:0;background:none;color:var(--mute);cursor:pointer;min-height:28px;border-radius:8px}
+.page header button:hover{background:var(--lav)}
+.nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.slot{aspect-ratio:63/88;border-radius:8px;background:var(--lav);border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;font-weight:800;position:relative;padding:0;cursor:pointer}
+.slot.full{border:0;background:var(--line)}
+.slot.over,.tray.over{outline:3px solid var(--mint2);outline-offset:2px}
+.slot.sel,.titem.sel{outline:3px solid var(--peach2);outline-offset:2px}
+.dcard{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block;touch-action:pan-y;-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none;cursor:grab}
+.dcard.not{filter:grayscale(.55) opacity(.75)}.lay.realistic .dcard.not{filter:none}
+.slot .x{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:14px;line-height:1;cursor:pointer;display:none;padding:0}
+.slot.full:hover .x,.slot.full:focus-within .x,.slot.sel .x{display:block}
+.trayw{position:sticky;top:12px;background:var(--card);border-radius:20px;padding:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;gap:8px}
+.trayw h3{margin:0;font-size:16px;display:flex;justify-content:space-between}.trayw h3 small{color:var(--mute);font-size:13px}
+.tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:auto;padding:4px;border-radius:12px;min-height:120px}
+.titem{border-radius:8px;position:relative}.titem span{position:absolute;inset:auto 0 0 0;font-size:10px;font-weight:800;background:rgb(20 15 30/.65);color:#fff;padding:1px 4px;border-radius:0 0 8px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.ghost{position:fixed;z-index:50;width:90px;aspect-ratio:63/88;pointer-events:none;border-radius:8px;box-shadow:0 10px 30px rgb(0 0 0/.35);transform:translate(-50%,-60%) rotate(-4deg);object-fit:cover}
+body.dragging{user-select:none;cursor:grabbing}
+@media(max-width:860px){.lay{grid-template-columns:1fr}.trayw{position:sticky;top:auto;bottom:0;order:2;max-height:none;border-radius:20px 20px 0 0;box-shadow:0 -6px 18px rgb(45 38 64/.18);z-index:5}
+ .tray{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64px;overflow-x:auto;min-height:100px}.spreads{order:1}.layhead{order:0}}
+@media(max-width:600px){.spread{grid-template-columns:1fr;gap:10px}.page.blank{display:none}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:8px}table{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -89,6 +118,7 @@ dialog img{width:100%;border-radius:18px;display:block}
   <button data-v="binder" aria-pressed="true">Binder</button>
   <button data-v="prices" aria-pressed="false">Prices</button>
   <button data-v="progress" aria-pressed="false">Progress</button>
+  <button data-v="layout" aria-pressed="false">Page preview</button>
  </nav>
 </div></header>
 <main class="wrap">
@@ -105,7 +135,7 @@ dialog img{width:100%;border-radius:18px;display:block}
  <div id="view"></div>
  <section class="sync">
   <h2 style="margin:0 0 4px;font-size:20px">Sync between devices</h2>
-  <p class="note" style="margin:0">Your ticks are saved in this browser. Copy your code here and paste it on another device to bring them over.</p>
+  <p class="note" style="margin:0">Your ticks are saved in this browser. Copy your code here and paste it on another device to bring them over. The code also carries your page preview layout.</p>
   <textarea id="code" aria-label="Sync code"></textarea>
   <button class="btn" id="copy">Copy my code</button> <button class="btn" id="load">Load pasted code</button> <span class="note" id="syncmsg"></span>
  </section>
@@ -119,6 +149,8 @@ const fmt=new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFraction
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let cards=[],owned=new Set(),prices={},asOf='',view=location.hash.slice(1)||'binder',sortKey='avg',sortDir=-1,busy=false;
 const setOrder=[];
+const VIEWS=['binder','prices','progress','layout'];
+let layout=[],firstRight=store.get('yb-first-right',true),realistic=false,sel=null;
 function p(c){return prices[c.id]||c}
 function filtered(){
  const q=$('#q').value.trim().toLowerCase(),fs=$('#fset').value,fr=$('#frar').value,fo=$('#fown').value;
@@ -161,8 +193,10 @@ function group(key,order){
 function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
  const list=filtered();
- $('#view').innerHTML=view==='prices'?pricesView(list):view==='progress'?'<h2>By set</h2>'+group('set',setOrder)+'<h2>By trainer</h2>'+group('trainer'):binder(list);
+ const tr=$('#tray'),ts=tr?[tr.scrollTop,tr.scrollLeft]:null;
+ $('#view').innerHTML=view==='layout'?layoutView(list):view==='prices'?pricesView(list):view==='progress'?'<h2>By set</h2>'+group('set',setOrder)+'<h2>By trainer</h2>'+group('trainer'):binder(list);
  stats();
+ const tr2=$('#tray');if(tr2&&ts){tr2.scrollTop=ts[0];tr2.scrollLeft=ts[1]}
 }
 function saveOwned(){store.set('yb-owned',[...owned])}
 async function refresh(btn=$('#refresh'),label='Refresh prices'){
@@ -181,6 +215,107 @@ async function refresh(btn=$('#refresh'),label='Refresh prices'){
  render();$('#asof').textContent=`Prices as of ${asOf}. Updated ${todo.length-fail} cards you don't own`+(fail?`, ${fail} couldn't be reached`:'');
  return true;
 }
+// ---- Page preview: 9-pocket binder pages with drag and drop ----
+let byId=new Map(),clearArm=0;
+const saveLayout=()=>store.set('yb-layout',layout);
+function ensurePages(){while(layout.length%9)layout.push(null);if(!layout.length)layout=Array(9).fill(null)}
+function slotHtml(i){
+ const id=layout[i],c=id&&byId.get(id),pg=Math.floor(i/9)+1,k=i%9+1,isSel=sel&&sel.slot===i;
+ if(!c)return `<div class="slot${isSel?' sel':''}" data-slot="${i}" tabindex="0" role="button" aria-label="Page ${pg}, pocket ${k}, empty">${k}</div>`;
+ return `<div class="slot full${isSel?' sel':''}" data-slot="${i}" tabindex="0" role="button" aria-label="Page ${pg}, pocket ${k}: ${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}" title="${esc(c.card)} · ${esc(c.set)} ${esc(c.num)}">
+ <img class="dcard${owned.has(id)?'':' not'}" src="${esc(c.img)}/low.webp" data-id="${esc(id)}" alt="" draggable="false"><button class="x" data-unslot="${i}" aria-label="Take ${esc(c.card)} out">×</button></div>`;
+}
+function pageHtml(p){
+ if(p==null)return '<div class="page blank" aria-hidden="true"></div>';
+ const n=layout.slice(p*9,p*9+9).filter(Boolean).length;
+ return `<div class="page"><header><span>Page ${p+1} · ${n}/9</span><span><button data-addpage="${p}" title="Insert an empty page after this one">+ page</button><button data-delpage="${p}" title="Remove this page, its cards go back to the tray">Remove</button></span></header>
+ <div class="nine">${Array.from({length:9},(_,k)=>slotHtml(p*9+k)).join('')}</div></div>`;
+}
+function layoutView(list){
+ ensurePages();
+ const placed=new Set(layout.filter(Boolean)),tray=list.filter(c=>!placed.has(c.id)),pages=layout.length/9;
+ const seq=[...(firstRight?[null]:[]),...Array.from({length:pages},(_,i)=>i)];if(seq.length%2)seq.push(null);
+ const spreads=[];for(let i=0;i<seq.length;i+=2)spreads.push(`<div class="spread">${pageHtml(seq[i])}${pageHtml(seq[i+1])}</div>`);
+ return `<div class="lay${realistic?' realistic':''}">
+ <div class="layhead"><b>${placed.size} of ${cards.length} cards placed</b><span class="note">${pages} pages, ${Math.ceil(pages/2)} sheets</span>
+  <select id="fillorder" aria-label="Fill order"><option value="trainer">Trainer A to Z</option><option value="release">Oldest set first</option><option value="newest">Newest set first</option></select>
+  <button class="btn" id="fill">Fill with cards shown</button><button class="btn" id="addpage">Add page</button><button class="btn" id="clearlay">${clearArm>Date.now()?'Tap again to clear':'Clear all'}</button>
+  <label><input type="checkbox" id="firstright"${firstRight?' checked':''}> First page on the right</label>
+  <label><input type="checkbox" id="realistic"${realistic?' checked':''}> Missing cards in full colour</label>
+  <span class="note" style="flex-basis:100%">Drag cards from the tray into pockets, or between pockets to swap them. On a phone, press and hold a card, then drag. You can also tap a card, then tap the pocket it should go to. Double-click a card to see it big.</span></div>
+ <div class="spreads">${spreads.join('')}</div>
+ <aside class="trayw"><h3>Tray <small>${tray.length} not placed${list.length<cards.length?' (filtered)':''}</small></h3>
+  <div class="tray" id="tray" aria-label="Cards not placed yet">${tray.map(c=>`<div class="titem${sel&&sel.slot==null&&sel.id===c.id?' sel':''}" data-tid="${esc(c.id)}" tabindex="0" role="button" aria-label="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}" title="${esc(c.card)} · ${esc(c.set)} ${esc(c.num)}"><img class="dcard${owned.has(c.id)?'':' not'}" src="${esc(c.img)}/low.webp" loading="lazy" data-id="${esc(c.id)}" alt="" draggable="false"><span>${esc(c.trainer)}</span></div>`).join('')||'<p class="note" style="grid-column:1/-1">Everything shown is placed. Drop a card here to take it out.</p>'}</div></aside></div>`;
+}
+function moveCard(src,id,dst){ // src: slot index or null (tray); dst: slot index or 'tray'
+ if(dst==='tray'){if(src!=null)layout[src]=null}
+ else if(src==null){layout[dst]=id}
+ else if(src!==dst){[layout[src],layout[dst]]=[layout[dst],layout[src]]}
+ sel=null;saveLayout();render();
+}
+function fillLayout(){
+ ensurePages();const placed=new Set(layout.filter(Boolean)),o=$('#fillorder').value;
+ let todo=filtered().filter(c=>!placed.has(c.id));
+ if(o!=='trainer')todo.sort((a,b)=>(a.release.localeCompare(b.release)||parseInt(a.num)-parseInt(b.num))*(o==='newest'?-1:1));
+ for(const c of todo){let i=layout.indexOf(null);if(i<0){i=layout.length;layout.push(...Array(9).fill(null))}layout[i]=c.id}
+ saveLayout();render();
+}
+// pointer drag (mouse right away, touch after a short press)
+let drag=null,suppressClick=false;
+function dropTarget(x,y){const el=document.elementFromPoint(x,y);return el&&(el.closest('.slot')||el.closest('.trayw'))}
+function endDrag(drop){
+ if(!drag)return;clearTimeout(drag.timer);const d=drag;drag=null;
+ if(d.ghost){d.ghost.remove();document.body.classList.remove('dragging');document.querySelectorAll('.over').forEach(e=>e.classList.remove('over'));suppressClick=true;setTimeout(()=>suppressClick=false,50)
+  if(drop){const t=dropTarget(d.x,d.y);if(t)moveCard(d.src,d.id,t.classList.contains('slot')?+t.dataset.slot:'tray')}}
+}
+function startDrag(){
+ const g=document.createElement('img');g.className='ghost';g.src=drag.img.src;g.alt='';document.body.appendChild(g);drag.ghost=g;
+ document.body.classList.add('dragging');moveGhost();
+ const scroll=()=>{if(!drag||!drag.ghost)return;const m=60,y=drag.y;if(y<m)scrollBy(0,-14);else if(y>innerHeight-m)scrollBy(0,14);
+  const tr=$('#tray');if(tr){const r=tr.getBoundingClientRect();if(drag.y>r.top&&drag.y<r.bottom){if(drag.y<r.top+30)tr.scrollTop-=10;else if(drag.y>r.bottom-30)tr.scrollTop+=10}}
+  requestAnimationFrame(scroll)};requestAnimationFrame(scroll);
+}
+function moveGhost(){drag.ghost.style.left=drag.x+'px';drag.ghost.style.top=drag.y+'px';
+ const t=dropTarget(drag.x,drag.y);document.querySelectorAll('.over').forEach(e=>e!==t&&e.classList.remove('over'));if(t)t.classList.add(t.classList.contains('slot')?'over':'over')}
+document.addEventListener('pointerdown',e=>{
+ const img=e.target.closest('.dcard');if(!img||view!=='layout'||e.button>0)return;
+ const s=img.closest('.slot');drag={id:img.dataset.id,src:s?+s.dataset.slot:null,img,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,touch:e.pointerType==='touch'};
+ if(drag.touch)drag.timer=setTimeout(()=>{if(drag&&!drag.ghost){startDrag();navigator.vibrate?.(15)}},280);else e.preventDefault();
+});
+document.addEventListener('pointermove',e=>{
+ if(!drag)return;drag.x=e.clientX;drag.y=e.clientY;
+ if(drag.ghost){moveGhost();return}
+ const far=Math.hypot(drag.x-drag.x0,drag.y-drag.y0)>8;
+ if(far){if(drag.touch){clearTimeout(drag.timer);drag=null}else startDrag()}
+});
+document.addEventListener('pointerup',()=>endDrag(true));
+document.addEventListener('pointercancel',()=>endDrag(false));
+document.addEventListener('touchmove',e=>{if(drag&&drag.ghost)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.dcard'))e.preventDefault()});
+document.addEventListener('dblclick',e=>{const im=e.target.closest('.dcard');if(im){const c=byId.get(im.dataset.id);$('#bigimg').src=c.img+'/high.png';$('#bigimg').alt=c.card;$('#big').showModal()}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.slot,.titem')){e.preventDefault();e.target.click()}
+ if(e.key==='Escape'&&sel){sel=null;render()}});
+document.addEventListener('click',e=>{
+ if(view!=='layout')return;
+ if(suppressClick){e.stopImmediatePropagation();return}
+ const t=e.target;
+ if(t.dataset.unslot!=null){layout[+t.dataset.unslot]=null;sel=null;saveLayout();render();return}
+ if(t.dataset.addpage!=null){layout.splice((+t.dataset.addpage+1)*9,0,...Array(9).fill(null));saveLayout();render();return}
+ if(t.dataset.delpage!=null){layout.splice(+t.dataset.delpage*9,9);sel=null;saveLayout();render();return}
+ if(t.id==='addpage'){ensurePages();layout.push(...Array(9).fill(null));saveLayout();render();return}
+ if(t.id==='fill'){fillLayout();return}
+ if(t.id==='clearlay'){if(clearArm>Date.now()){layout=[];clearArm=0;sel=null;saveLayout()}else clearArm=Date.now()+4000;render();return}
+ const slot=t.closest('.slot'),ti=t.closest('.titem'),tray=t.closest('.trayw');
+ if(slot){const i=+slot.dataset.slot;
+  if(sel){if(sel.slot===i){sel=null;render()}else moveCard(sel.slot,sel.id,i)}
+  else if(layout[i]){sel={slot:i,id:layout[i]};render()}return}
+ if(ti){if(sel&&sel.slot!=null)moveCard(sel.slot,sel.id,'tray');else{sel=sel&&sel.id===ti.dataset.tid?null:{slot:null,id:ti.dataset.tid};render()}return}
+ if(tray&&sel&&sel.slot!=null){moveCard(sel.slot,sel.id,'tray')}
+},true);
+document.addEventListener('change',e=>{
+ if(e.target.id==='firstright'){firstRight=e.target.checked;store.set('yb-first-right',firstRight);render()}
+ if(e.target.id==='realistic'){realistic=e.target.checked;render()}
+});
 const pct=v=>Math.round(v*100)+'%';
 function signals(c){
  const pr=p(c);if(!pr.avg||pr.avg<1||!pr.a7)return null;
@@ -218,15 +353,16 @@ $('#big').addEventListener('click',()=>$('#big').close());
 ['q','fset','frar','fown'].forEach(id=>$('#'+id).addEventListener('input',render));
 $('#refresh').addEventListener('click',()=>refresh());
 $('#chase').addEventListener('click',chase);
-$('#copy').addEventListener('click',async()=>{const code=btoa(JSON.stringify([...owned]));$('#code').value=code;try{await navigator.clipboard.writeText(code);$('#syncmsg').textContent='Copied.'}catch(e){$('#syncmsg').textContent='Code is in the box, copy it from there.'}});
-$('#load').addEventListener('click',()=>{try{const ids=JSON.parse(atob($('#code').value.trim()));if(!Array.isArray(ids))throw 0;const valid=new Set(cards.map(c=>c.id));owned=new Set(ids.filter(i=>valid.has(i)));saveOwned();render();$('#syncmsg').textContent=`Loaded ${owned.size} owned cards.`}catch(e){$('#syncmsg').textContent="That code doesn't look right."}});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['binder','prices','progress'].includes(h)){view=h;render()}});
+$('#copy').addEventListener('click',async()=>{const code=btoa(JSON.stringify({o:[...owned],l:layout}));$('#code').value=code;try{await navigator.clipboard.writeText(code);$('#syncmsg').textContent='Copied.'}catch(e){$('#syncmsg').textContent='Code is in the box, copy it from there.'}});
+$('#load').addEventListener('click',()=>{try{const d=JSON.parse(atob($('#code').value.trim())),ids=Array.isArray(d)?d:d&&d.o;if(!Array.isArray(ids))throw 0;const valid=new Set(cards.map(c=>c.id));owned=new Set(ids.filter(i=>valid.has(i)));saveOwned();if(Array.isArray(d&&d.l)){layout=d.l.map(i=>valid.has(i)?i:null);saveLayout()}render();$('#syncmsg').textContent=`Loaded ${owned.size} owned cards`+(Array.isArray(d&&d.l)?` and your page layout.`:'.')}catch(e){$('#syncmsg').textContent="That code doesn't look right."}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)){view=h;render()}});
 fetch('cards.json').then(r=>r.json()).then(d=>{
  cards=d.cards;[...cards].sort((a,b)=>a.release.localeCompare(b.release)).forEach(c=>{if(!setOrder.includes(c.set))setOrder.push(c.set)});
  setOrder.forEach(s=>$('#fset').insertAdjacentHTML('beforeend',`<option>${esc(s)}</option>`));
+ byId=new Map(cards.map(c=>[c.id,c]));{const seen=new Set();layout=store.get('yb-layout',[]).map(i=>byId.has(i)&&!seen.has(i)&&seen.add(i)?i:null)}
  const so=store.get('yb-owned',null);owned=new Set(so||cards.filter(c=>c.owned).map(c=>c.id));
  const sp=store.get('yb-prices',null);if(sp){prices=sp.prices||{};asOf=sp.asOf}else asOf=new Date(d.pricesAsOf+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
- if(!['binder','prices','progress'].includes(view))view='binder';render();
+ if(!VIEWS.includes(view))view='binder';render();
 }).catch(()=>{$('#view').innerHTML='<div class="empty">Couldn\'t load the card list.</div>'});
 }
 </script>
