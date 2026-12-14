@@ -356,7 +356,7 @@ $('#chase').addEventListener('click',chase);
 $('#copy').addEventListener('click',async()=>{const code=btoa(JSON.stringify({o:[...owned],l:layout}));$('#code').value=code;try{await navigator.clipboard.writeText(code);$('#syncmsg').textContent='Copied.'}catch(e){$('#syncmsg').textContent='Code is in the box, copy it from there.'}});
 $('#load').addEventListener('click',()=>{try{const d=JSON.parse(atob($('#code').value.trim())),ids=Array.isArray(d)?d:d&&d.o;if(!Array.isArray(ids))throw 0;const valid=new Set(cards.map(c=>c.id));owned=new Set(ids.filter(i=>valid.has(i)));saveOwned();if(Array.isArray(d&&d.l)){layout=d.l.map(i=>valid.has(i)?i:null);saveLayout()}render();$('#syncmsg').textContent=`Loaded ${owned.size} owned cards`+(Array.isArray(d&&d.l)?` and your page layout.`:'.')}catch(e){$('#syncmsg').textContent="That code doesn't look right."}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)){view=h;render()}});
-fetch('cards.json').then(r=>r.json()).then(d=>{
+fetch('cards.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  cards=d.cards;[...cards].sort((a,b)=>a.release.localeCompare(b.release)).forEach(c=>{if(!setOrder.includes(c.set))setOrder.push(c.set)});
  setOrder.forEach(s=>$('#fset').insertAdjacentHTML('beforeend',`<option>${esc(s)}</option>`));
  byId=new Map(cards.map(c=>[c.id,c]));{const seen=new Set();layout=store.get('yb-layout',[]).map(i=>byId.has(i)&&!seen.has(i)&&seen.add(i)?i:null)}
