@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yearbook Binder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2.5 16a13.5 13.5 0 0 1 27 0z' fill='%23ee3b3b' stroke='%23222' stroke-width='2.2'/%3E%3Cpath d='M2.5 16a13.5 13.5 0 0 0 27 0z' fill='%23fff' stroke='%23222' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='4.6' fill='%23fff' stroke='%23222' stroke-width='2.4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#cbbcf0" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#251e36" media="(prefers-color-scheme: dark)">
+<script>try{const t=JSON.parse(localStorage.getItem('yb-theme'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -15,12 +18,24 @@
 :root{color-scheme:light dark;
  --bg:light-dark(#faf7ff,#17141f);--card:light-dark(#ffffff,#221e2d);--ink:light-dark(#2d2640,#eee9fb);--mute:light-dark(#6f6787,#a9a1bf);
  --lav:light-dark(#ece4ff,#302845);--lav2:light-dark(#d9ccff,#463a66);--mint:light-dark(#d8f5e5,#1f3b2e);--mint2:light-dark(#2f8a5b,#8fe0b4);
- --peach:light-dark(#ffe6d6,#3d2a20);--peach2:light-dark(#b45a22,#ffb88c);--pink:light-dark(#ffe0ec,#3d2030);--line:light-dark(#e6e0f2,#332d42)}
+ --peach:light-dark(#ffe6d6,#3d2a20);--peach2:light-dark(#b45a22,#ffb88c);--pink:light-dark(#ffe0ec,#3d2030);--line:light-dark(#e6e0f2,#332d42);
+ --leather:light-dark(#cbbcf0,#3d3260);--leather2:light-dark(#b7a3e8,#2b2345);--stitch:light-dark(rgb(255 255 255/.75),rgb(214 200 255/.28));
+ --ur:light-dark(#eceef5,#2a2d38);--ur2:light-dark(#4d5568,#c9cfdc);--sir:light-dark(#fff1c9,#3a2f17);--sir2:light-dark(#8a5a00,#ffd77a);
+ --mx:50%;--my:35%;--rx:0deg;--ry:0deg}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header{background:var(--lav);padding:28px 0 20px}
+body>header{position:relative;padding:30px 0 22px;color:var(--ink);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(120% 140% at 30% 0%,var(--leather),var(--leather2));
+ box-shadow:inset 0 -6px 14px rgb(30 20 60/.12),0 4px 14px rgb(45 38 64/.10)}
+body>header::before{content:"";position:absolute;inset:9px;border:2px dashed var(--stitch);border-radius:18px;pointer-events:none}
+body>header .wrap{position:relative}
+body>header h1{letter-spacing:.01em;text-shadow:0 1px 0 rgb(255 255 255/.45),0 -1px 0 rgb(40 25 80/.25)}
+body>header .sub{color:light-dark(#4f4670,#b6acd0)}
+.theme{position:absolute;top:0;right:max(4vw,16px);font:inherit;font-size:14px;font-weight:800;border:0;border-radius:999px;min-height:40px;padding:8px 14px;cursor:pointer;background:var(--card);color:var(--ink);display:flex;gap:6px;align-items:center}
+@media(max-width:600px){.theme span{display:none}.theme{padding:8px 11px}body>header h1{padding-right:52px}}
 h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 4px;font-weight:800}
 .sub{color:var(--mute);margin:0 0 18px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
@@ -58,9 +73,8 @@ th{background:var(--lav);position:sticky;top:0;cursor:pointer;user-select:none}
 td.n,th.n{text-align:right}tr.own td{background:var(--mint)}
 td a{color:inherit}
 .pbar{width:110px;display:inline-block;vertical-align:middle}
-dialog{border:0;border-radius:20px;padding:0;background:transparent;max-width:min(92vw,480px)}
+dialog{border:0}
 dialog::backdrop{background:rgb(20 15 30/.7)}
-dialog img{width:100%;border-radius:18px;display:block}
 .sync{background:var(--card);border-radius:20px;padding:16px;margin:24px 0 40px}
 .sync textarea{width:100%;min-height:70px;margin:8px 0}
 .newbox{background:var(--pink);border-radius:20px;padding:14px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -146,11 +160,62 @@ body.dragging{user-select:none;cursor:grabbing}
 .yb-card .tick{background:var(--lav)}.yb-card.own .tick{background:var(--mint2)}.yb-card .chip{background:var(--lav)}.yb-card .chip.SIR{background:var(--pink)}
 .yb-card .t{font-weight:800;line-height:1.2}.yb-card .m{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
 @media(max-width:600px){.yb-index{grid-template-columns:repeat(3,minmax(0,1fr))}.yb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.yb-head{grid-template-columns:80px minmax(0,1fr)}.yb-head img{width:80px}}
+/* Rarity badges: the official SV / Mega Evolution symbols, two silver stars for Ultra Rare, two gold stars for SIR */
+.rar{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px 1px 5px;white-space:nowrap;line-height:1.5;vertical-align:middle}
+.rar svg{width:11px;height:11px;flex:none;overflow:visible}.rar svg+svg{margin-left:-3px}
+.rar.ur{background:var(--ur);color:var(--ur2)}.rar.sir{background:var(--sir);color:var(--sir2)}
+/* Holo shine on owned cards: a foil sheen that follows the pointer, or the phone's tilt */
+span.holo{display:block}.yb-card .tag{z-index:2}
+.holo{position:relative;border-radius:8px;transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s ease,box-shadow .35s}
+.holo::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;mix-blend-mode:color-dodge;opacity:.18;transition:opacity .35s;
+ background:radial-gradient(farthest-corner circle at var(--mx) var(--my),rgb(255 255 255/.75) 0%,rgb(255 255 255/.15) 28%,transparent 55%),
+ repeating-linear-gradient(118deg,#ff9fd4 0%,#ffe08f 7%,#9ff5c9 14%,#93d8ff 21%,#c9a2ff 28%,#ff9fd4 35%);
+ background-size:100% 100%,260% 260%;background-position:center,var(--mx) var(--my)}
+.holo:hover::before,.holo.on::before,html.gyro .holo::before{opacity:.5}
+.holo.on{transition:transform .08s linear,box-shadow .35s;box-shadow:0 10px 24px rgb(45 38 64/.28);z-index:2}
+.pocket .holo,.yb-card .holo{border-radius:8px}.yb-card .holo{border-radius:10px}
+.holo img{display:block}
+/* Page preview: a binder spread with rings down the spine and glossy sleeves */
+.spread{position:relative;column-gap:30px;padding:14px;border-radius:20px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,var(--leather2),var(--leather) 12%,var(--leather) 88%,var(--leather2));
+ box-shadow:0 8px 22px rgb(45 38 64/.18),inset 0 0 0 2px rgb(255 255 255/.12)}
+.spread::after{content:"";position:absolute;top:14%;bottom:14%;left:50%;width:30px;transform:translateX(-50%);pointer-events:none;
+ --ring:radial-gradient(closest-side,transparent 52%,#8f95a5 58%,#f5f6fa 70%,#b9bdc9 82%,#7d8292 94%,transparent 100%);
+ background:var(--ring) 50% 12%/30px 14px no-repeat,var(--ring) 50% 50%/30px 14px no-repeat,var(--ring) 50% 88%/30px 14px no-repeat}
+.page{background:light-dark(rgb(255 255 255/.92),rgb(34 30 45/.94));box-shadow:0 2px 6px rgb(30 20 60/.12)}
+.slot.full::after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;z-index:1;
+ background:linear-gradient(118deg,transparent 30%,rgb(255 255 255/.32) 40%,rgb(255 255 255/.08) 47%,transparent 52%),linear-gradient(180deg,rgb(255 255 255/.35),transparent 7%);
+ box-shadow:inset 0 0 0 1px rgb(255 255 255/.35)}
+.slot .x{z-index:3}
+@media(max-width:600px){.spread::after{display:none}}
+/* Card zoom */
+#big{max-width:min(94vw,880px);width:100%;max-height:94vh;background:var(--card);color:var(--ink);border-radius:24px;padding:0;overflow:auto}
+.zoom{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;padding:20px}
+.zoom .holo,.zoom>.zimg>img{border-radius:16px}.zoom img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:16px;display:block;background:var(--line)}
+.zoom h2{margin:0;font-size:26px;line-height:1.1}.zoom .m{color:var(--mute);margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zclose{position:sticky;top:0;float:right;margin:10px 10px -50px 0;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:var(--lav);color:var(--ink);font-size:20px;cursor:pointer}
+.zstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}
+.zstats div{background:var(--lav);border-radius:12px;padding:8px 10px}.zstats b{display:block;font-size:18px}.zstats span{font-size:12px;color:var(--mute);font-weight:700}
+.zchart{margin-top:6px}.zchart svg{width:100%;height:auto;display:block;overflow:visible}
+.zchart .ln{fill:none;stroke:var(--mint2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.zchart .ar{fill:var(--mint);opacity:.7}.zchart .gd{stroke:var(--line);stroke-width:1}.zchart text{fill:var(--mute);font-size:11px;font-family:inherit}
+.zchart .dt{fill:var(--mint2);stroke:var(--card);stroke-width:2}.zchart .hit{fill:transparent;cursor:default}.zchart .hit:hover+.dt,.zchart .dt.hot{r:6}
+.ztip{font-size:13px;font-weight:700;min-height:20px;margin:4px 0}
+.zoom .tick{width:100%;margin-top:12px;background:var(--lav)}.zoom.own .tick{background:var(--mint2);color:var(--card)}
+.zoom .links a{font-size:14px;font-weight:700;color:var(--peach2);margin-right:12px}
+@media(max-width:700px){.zoom{grid-template-columns:1fr;padding:14px}.zoom .zimg{max-width:320px;margin:0 auto;width:100%}}
+@media(prefers-reduced-motion:reduce){.holo,.holo.on{transform:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="g-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c3c8d4"/><stop offset=".55" stop-color="#9aa1b1"/><stop offset="1" stop-color="#eef0f5"/></linearGradient>
+ <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f2c444"/><stop offset=".55" stop-color="#c98f12"/><stop offset="1" stop-color="#ffe58a"/></linearGradient>
+ <path id="star" d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z"/>
+</defs></svg>
 <header><div class="wrap">
+ <button class="theme" id="theme" type="button"></button>
  <h1>Yearbook Binder</h1>
  <p class="sub">English Trainer Ultra Rares &amp; SIRs, Scarlet &amp; Violet era onward. Tap a card to see it big, tick it when it's yours.</p>
  <div class="stats" id="stats"></div>
@@ -183,7 +248,7 @@ body.dragging{user-select:none;cursor:grabbing}
   <button class="btn" id="copy">Copy my code</button> <button class="btn" id="load">Load pasted code</button> <span class="note" id="syncmsg"></span>
  </section>
 </main>
-<dialog id="big"><img id="bigimg" alt=""></dialog>
+<dialog id="big" aria-label="Card details"><button class="zclose" id="zclose" aria-label="Close">×</button><div id="zbody"></div></dialog>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -198,6 +263,9 @@ const isNew=c=>c.added&&(Date.now()-new Date(c.added+'T12:00'))<NEW_DAYS*864e5;
 let ybSel=null; // trainer shown on the Trainer pages view, null = index
 let layout=[],firstRight=store.get('yb-first-right',true),realistic=false,sel=null;
 function p(c){return prices[c.id]||c}
+// Official rarity symbols: Ultra Rare = two silver stars, Special Illustration Rare = two gold stars
+const STAR=g=>`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="url(#g-${g})" stroke="${g==='gold'?'#8a5a00':'#4d5568'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+function rar(r){const sir=r==='SIR';return `<span class="rar ${sir?'sir':'ur'}" title="${sir?'Special Illustration Rare, two gold stars':'Ultra Rare, two silver stars'}">${STAR(sir?'gold':'silver').repeat(2)}${sir?'SIR':'Ultra Rare'}</span>`}
 function filtered(){
  const q=$('#q').value.trim().toLowerCase(),fs=$('#fset').value,fr=$('#frar').value,fo=$('#fown').value;
  return cards.filter(c=>(!q||(c.trainer+' '+c.card+' '+c.set).toLowerCase().includes(q))&&(!fs||c.set===fs)&&(!fr||c.rarity===fr)&&(!fo||(fo==='yes')===owned.has(c.id))&&(!newOnly||isNew(c)));
@@ -212,9 +280,9 @@ function stats(){
 }
 function pocket(c){
  const own=owned.has(c.id),pr=p(c);
- return `<div class="pocket${own?' own':''}"><img loading="lazy" src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}">
+ return `<div class="pocket${own?' own':''}">${own?'<span class="holo">':''}<img loading="lazy" src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}">${own?'</span>':''}
  <div class="t">${esc(c.card)}</div><div class="m"><span>${esc(c.set)} · ${esc(c.num)}</span></div>
- <div class="m"><span><span class="chip ${c.rarity==='SIR'?'SIR':''}">${esc(c.rarity)}</span>${isNew(c)?' <span class="chip new">New</span>':''}</span><span>${eur(pr.avg)}</span></div>
+ <div class="m"><span>${rar(c.rarity)}${isNew(c)?' <span class="chip new">New</span>':''}</span><span>${eur(pr.avg)}</span></div>
  <button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button></div>`;
 }
 function binder(list){
@@ -228,7 +296,7 @@ function pricesView(list){
  const val=(c,k)=>k==='own'?(owned.has(c.id)?1:0):['avg','trend','usd'].includes(k)?(p(c)[k]??-1):k==='set'?setOrder.indexOf(c.set):String(c[k]).toLowerCase();
  const rows=[...list].sort((a,b)=>{const x=val(a,sortKey),y=val(b,sortKey);return (x>y?1:x<y?-1:0)*sortDir});
  return `<div class="scroll"><table><thead><tr>${cols.map(([k,l,n])=>`<th class="${n?'n':''}" data-k="${k}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(c=>{const pr=p(c);
-  return `<tr class="${owned.has(c.id)?'own':''}"><td>${esc(c.trainer)}</td><td><a href="${esc(c.img)}/high.png" target="_blank" rel="noopener">${esc(c.card)}</a></td><td>${esc(c.set)}</td><td>${esc(c.num)}</td><td>${esc(c.rarity)}</td><td class="n">${eur(pr.avg)}</td><td class="n">${eur(pr.trend)}</td><td class="n">${usd(pr.usd)}</td><td>${owned.has(c.id)?'✓':''}</td></tr>`}).join('')}</tbody></table></div>`;
+  return `<tr class="${owned.has(c.id)?'own':''}"><td>${esc(c.trainer)}</td><td><a href="${esc(c.img)}/high.png" target="_blank" rel="noopener">${esc(c.card)}</a></td><td>${esc(c.set)}</td><td>${esc(c.num)}</td><td>${rar(c.rarity)}</td><td class="n">${eur(pr.avg)}</td><td class="n">${eur(pr.trend)}</td><td class="n">${usd(pr.usd)}</td><td>${owned.has(c.id)?'✓':''}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 function group(key,order){
  const m=new Map();cards.forEach(c=>{const k=c[key];if(!m.has(k))m.set(k,{n:0,o:0,cost:0});const g=m.get(k);g.n++;if(owned.has(c.id))g.o++;else g.cost+=p(c).avg||0});
@@ -264,12 +332,12 @@ async function refresh(btn=$('#refresh'),label='Refresh prices'){
   try{const r=await fetch('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(c.id));const j=await r.json();
    const cm=j.pricing?.cardmarket||{},tp=j.pricing?.tcgplayer||{};const u=Object.values(tp).find(v=>v&&typeof v==='object'&&v.marketPrice);
    const num=v=>typeof v==='number'&&v>0?v:null,prev=p(c).avg;
-   if(num(cm.avg30))prices[c.id]={avg:cm.avg30,trend:num(cm.trend),usd:u?u.marketPrice:p(c).usd,a1:num(cm.avg1),a7:num(cm.avg7),tLow:u?num(u.lowPrice):null,tpId:u?u.productId:null,prev};else fail++;
+   if(num(cm.avg30)){addHist(c.id,cm.avg30);prices[c.id]={avg:cm.avg30,trend:num(cm.trend),usd:u?u.marketPrice:p(c).usd,a1:num(cm.avg1),a7:num(cm.avg7),tLow:u?num(u.lowPrice):null,tpId:u?u.productId:null,prev}}else fail++;
   }catch(e){fail++}
   done++;btn.textContent=`Refreshing ${done} / ${todo.length}`;}}
  await Promise.all(Array.from({length:6},worker));
  const d=new Date();asOf=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
- store.set('yb-prices',{asOf,prices});btn.textContent=label;btn.disabled=false;busy=false;
+ store.set('yb-prices',{asOf,prices});saveHist();btn.textContent=label;btn.disabled=false;busy=false;
  render();$('#asof').textContent=`Prices as of ${asOf}. Updated ${todo.length-fail} cards you don't own`+(fail?`, ${fail} couldn't be reached`:'');
  return true;
 }
@@ -280,7 +348,7 @@ function ensurePages(){while(layout.length%9)layout.push(null);if(!layout.length
 function slotHtml(i){
  const id=layout[i],c=id&&byId.get(id),pg=Math.floor(i/9)+1,k=i%9+1,isSel=sel&&sel.slot===i;
  if(!c)return `<div class="slot${isSel?' sel':''}" data-slot="${i}" tabindex="0" role="button" aria-label="Page ${pg}, pocket ${k}, empty">${k}</div>`;
- return `<div class="slot full${isSel?' sel':''}" data-slot="${i}" tabindex="0" role="button" aria-label="Page ${pg}, pocket ${k}: ${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}" title="${esc(c.card)} · ${esc(c.set)} ${esc(c.num)}">
+ return `<div class="slot full${isSel?' sel':''}${owned.has(id)?' holo flat':''}" data-slot="${i}" tabindex="0" role="button" aria-label="Page ${pg}, pocket ${k}: ${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}" title="${esc(c.card)} · ${esc(c.set)} ${esc(c.num)}">
  <img class="dcard${owned.has(id)?'':' not'}" src="${esc(c.img)}/low.webp" data-id="${esc(id)}" alt="" draggable="false"><button class="x" data-unslot="${i}" aria-label="Take ${esc(c.card)} out">×</button></div>`;
 }
 function pageHtml(p){
@@ -350,7 +418,7 @@ document.addEventListener('pointerup',()=>endDrag(true));
 document.addEventListener('pointercancel',()=>endDrag(false));
 document.addEventListener('touchmove',e=>{if(drag&&drag.ghost)e.preventDefault()},{passive:false});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.dcard'))e.preventDefault()});
-document.addEventListener('dblclick',e=>{const im=e.target.closest('.dcard');if(im){const c=byId.get(im.dataset.id);$('#bigimg').src=c.img+'/high.png';$('#bigimg').alt=c.card;$('#big').showModal()}});
+document.addEventListener('dblclick',e=>{const im=e.target.closest('.dcard');if(im)openZoom(im.dataset.id)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.slot,.titem')){e.preventDefault();e.target.click()}
  if(e.key==='Escape'&&sel){sel=null;render()}});
 document.addEventListener('click',e=>{
@@ -394,8 +462,8 @@ function trainerPage(t){
  <article class="yb-page"><div class="yb-head"><img src="${esc(portrait(cs))}" alt=""><div><h2>${esc(t)}</h2>
  <p>${cs.length} card${cs.length>1?'s':''}, ${y1===y2?y1:y1+' to '+y2} · ${o} owned${o===cs.length?', page complete!':`, ${cs.length-o} to go (${eur(cost)})`}</p>
  <div class="bar" style="max-width:260px"><i style="width:${Math.round(o/cs.length*100)}%"></i></div></div></div>
- <div class="yb-cards">${cs.map(c=>{const own=owned.has(c.id);return `<div class="yb-card ${own?'own':'miss'}"><div class="ph"><img loading="lazy" src="${esc(c.img)}/high.png" data-big="${esc(c.img)}/high.png" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}${own?'':', not owned yet'}"><span class="tag">${own?'✓ Owned':'Missing'}</span></div>
-  <div class="t">${esc(c.card)}</div><div class="m"><span>${esc(c.set)} · ${esc(c.num)}</span><span class="chip ${c.rarity==='SIR'?'SIR':''}">${esc(c.rarity)}</span></div>
+ <div class="yb-cards">${cs.map(c=>{const own=owned.has(c.id);return `<div class="yb-card ${own?'own':'miss'}"><div class="ph${own?' holo':''}"><img loading="lazy" src="${esc(c.img)}/high.png" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}${own?'':', not owned yet'}"><span class="tag">${own?'✓ Owned':'Missing'}</span></div>
+  <div class="t">${esc(c.card)}</div><div class="m"><span>${esc(c.set)} · ${esc(c.num)}</span>${rar(c.rarity)}</div>
   <div class="m"><span>${esc(new Date(c.release+'T12:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}))}</span><span>${eur(p(c).avg)}</span></div>
   <button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button></div>`}).join('')}</div></article>`;
 }
@@ -424,8 +492,8 @@ function shopView(list){
   <span class="note" id="shopmsg" style="flex-basis:100%">Cards you don't own, newest set first, at the Cardmarket 30-day average. Tick a card when it goes in your basket, then mark the basket as owned when you're home. The search, set and rarity filters above apply here too.</span></div>`;
  if(!groups.length)return head+`<div class="empty">${cards.every(c=>owned.has(c.id))?'Nothing left to buy. The binder is complete!':'No missing cards match.'}</div>`;
  return head+groups.map(([s,cs])=>`<section class="shopset"><h2>${esc(s)} <small>${cs.length} card${cs.length===1?'':'s'} · ${eur(sum(cs))}</small></h2>${cs.map(c=>{const pr=p(c),b=basket.has(c.id);
-  return `<div class="sitem${b?' got':''}"><input type="checkbox" data-bk="${esc(c.id)}"${b?' checked':''} aria-label="${esc(c.card)} ${esc(c.num)} in basket"><img loading="lazy" src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}">
-  <div><div class="t">${esc(c.card)}</div><div class="m">${esc(c.num)} · ${esc(c.rarity)}<a href="${esc(cmLink(c))}" target="_blank" rel="noopener">Cardmarket</a></div></div>
+  return `<div class="sitem${b?' got':''}"><input type="checkbox" data-bk="${esc(c.id)}"${b?' checked':''} aria-label="${esc(c.card)} ${esc(c.num)} in basket"><img loading="lazy" src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}">
+  <div><div class="t">${esc(c.card)}</div><div class="m">${esc(c.num)} ${rar(c.rarity)}<a href="${esc(cmLink(c))}" target="_blank" rel="noopener">Cardmarket</a></div></div>
   <div class="pr">${eur(pr.avg)}<small>trend ${eur(pr.trend)}</small></div></div>`}).join('')}</section>`).join('');
 }
 function shopText(){
@@ -465,29 +533,100 @@ function showChase(){
  const list=cards.filter(c=>!owned.has(c.id)).map(signals).filter(Boolean).sort((a,b)=>b.rank-a.rank).slice(0,6);
  const head=`<h2>Chase next <button id="closechase" aria-label="Hide">Hide</button></h2><p class="note" style="margin:0">Cards you don't own that are selling below their usual price right now, biggest opportunities first. Based on Cardmarket and TCGplayer, the two biggest card markets.</p>`;
  $('#chasebox').innerHTML=`<section class="chasebox">${head}${list.length?`<div class="picks">${list.map((s,i)=>{const c=s.c,q=encodeURIComponent(c.card+' '+c.num.split('/')[0]);
-  return `<div class="pick"><img src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" alt="${esc(c.card)}"><div><div class="rank">#${i+1} pick</div><div class="t">${esc(c.card)}</div><div class="m">${esc(c.set)} · ${esc(c.num)} · ${esc(c.rarity)}</div>
+  return `<div class="pick"><img src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}"><div><div class="rank">#${i+1} pick</div><div class="t">${esc(c.card)}</div><div class="m">${esc(c.set)} · ${esc(c.num)} ${rar(c.rarity)}</div>
   <div class="pr">${eur(s.now)} <s>${eur(s.pr.avg)}</s></div><div class="m">selling now, usually</div><ul>${s.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
   <a href="https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=${q}" target="_blank" rel="noopener">Cardmarket</a><a href="${s.pr.tpId?'https://www.tcgplayer.com/product/'+encodeURIComponent(s.pr.tpId):'https://www.tcgplayer.com/search/pokemon/product?q='+q}" target="_blank" rel="noopener">TCGplayer</a></div></div>`}).join('')}</div>`:'<div class="empty">No clear dips right now. Prices for your missing cards look steady.</div>'}</section>`;
  $('#chasebox').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
 async function chase(){const b=$('#chase');if(await refresh(b,'Find my next chase'))showChase()}
 document.addEventListener('click',e=>{
- const t=e.target.closest('.tick');if(t){const id=t.dataset.id;owned.has(id)?owned.delete(id):owned.add(id);saveOwned();render();return}
- const im=e.target.closest('img[data-big]');if(im){$('#bigimg').src=im.dataset.big;$('#bigimg').alt=im.alt;$('#big').showModal();return}
- if(e.target.id==='big')$('#big').close();
+ const t=e.target.closest('.tick');if(t){const id=t.dataset.id;owned.has(id)?owned.delete(id):owned.add(id);saveOwned();render();if($('#big').open)drawZoom();return}
+ const im=e.target.closest('img[data-big]');if(im&&!im.closest('#big')){openZoom(im.dataset.id);return}
+ if(e.target.id==='big'||e.target.id==='zclose')$('#big').close();
  if(e.target.id==='closechase'){$('#chasebox').innerHTML='';return}
  const th=e.target.closest('th[data-k]');if(th){const k=th.dataset.k;sortDir=sortKey===k?-sortDir:(['avg','trend','usd'].includes(k)?-1:1);sortKey=k;render();return}
  const nb=e.target.closest('#nav button');if(nb){view=nb.dataset.v;if(view==='trainers')ybSel=null;setHash();render()}
 });
-$('#big').addEventListener('click',()=>$('#big').close());
 ['q','fset','frar','fown'].forEach(id=>$('#'+id).addEventListener('input',render));
 $('#refresh').addEventListener('click',()=>refresh());
 $('#chase').addEventListener('click',chase);
 $('#copy').addEventListener('click',async()=>{const code=btoa(JSON.stringify({o:[...owned],l:layout}));$('#code').value=code;try{await navigator.clipboard.writeText(code);$('#syncmsg').textContent='Copied.'}catch(e){$('#syncmsg').textContent='Code is in the box, copy it from there.'}});
 $('#load').addEventListener('click',()=>{try{const d=JSON.parse(atob($('#code').value.trim())),ids=Array.isArray(d)?d:d&&d.o;if(!Array.isArray(ids))throw 0;const valid=new Set(cards.map(c=>c.id));owned=new Set(ids.filter(i=>valid.has(i)));saveOwned();if(Array.isArray(d&&d.l)){layout=d.l.map(i=>valid.has(i)?i:null);saveLayout()}render();$('#syncmsg').textContent=`Loaded ${owned.size} owned cards`+(Array.isArray(d&&d.l)?` and your page layout.`:'.')}catch(e){$('#syncmsg').textContent="That code doesn't look right."}});
+// ---- Card zoom: big picture, live prices and your saved price history ----
+let zId=null,hist=store.get('yb-hist',{}),pricesAsOfISO='';const live={};
+const today=()=>new Date().toISOString().slice(0,10);
+function addHist(id,v){const h=hist[id]||(hist[id]=[]),d=today(),last=h[h.length-1];if(last&&last[0]===d)last[1]=v;else h.push([d,v]);if(h.length>120)h.splice(0,h.length-120)}
+const saveHist=()=>store.set('yb-hist',hist);
+const dshort=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}),dlong=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function histPoints(c){const m=new Map();if(pricesAsOfISO&&c.avg!=null)m.set(pricesAsOfISO,c.avg);(hist[c.id]||[]).forEach(([d,v])=>m.set(d,v));return [...m].sort((a,b)=>a[0].localeCompare(b[0]))}
+function chart(c){
+ const pts=histPoints(c);
+ if(pts.length<2)return `<p class="note">${pts.length?`Saved price: ${eur(pts[0][1])} on ${esc(dlong(pts[0][0]))}. `:''}A line appears here once there are two days of prices. Each Refresh prices, or opening this card, adds today's Cardmarket 30-day average.</p>`;
+ const W=420,H=150,L=46,R=10,T=10,B=24,t=pts.map(([d])=>+new Date(d+'T12:00')),v=pts.map(q=>q[1]);
+ let lo=Math.min(...v),hi=Math.max(...v);const pad=(hi-lo)*.15||hi*.1||1;lo=Math.max(0,lo-pad);hi+=pad;
+ const x=i=>L+(t[i]-t[0])/((t[t.length-1]-t[0])||1)*(W-L-R),y=q=>T+(hi-q)/(hi-lo)*(H-T-B);
+ const line=pts.map((q,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(q[1]).toFixed(1)}`).join('');
+ const grid=[lo,(lo+hi)/2,hi].map(g=>`<line class="gd" x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}"/><text x="${L-6}" y="${y(g)+4}" text-anchor="end">€${hi-lo<6?g.toFixed(2):Math.round(g)}</text>`).join('');
+ const dots=pts.map((q,i)=>`<circle class="hit" r="12" cx="${x(i)}" cy="${y(q[1])}" data-tip="${esc(dlong(q[0]))}: ${esc(eur(q[1]))}"><title>${esc(dlong(q[0]))}: ${esc(eur(q[1]))}</title></circle><circle class="dt" r="4" cx="${x(i)}" cy="${y(q[1])}"/>`).join('');
+ const first=pts[0][1],last=pts[pts.length-1][1],ch=(last-first)/first;
+ return `<div class="zchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cardmarket 30-day average from ${esc(dlong(pts[0][0]))} to ${esc(dlong(pts[pts.length-1][0]))}, ${esc(eur(first))} to ${esc(eur(last))}">${grid}
+ <path class="ar" d="${line}L${x(pts.length-1)},${H-B}L${L},${H-B}Z"/><path class="ln" d="${line}"/>${dots}
+ <text x="${L}" y="${H-6}">${esc(dshort(pts[0][0]))}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${esc(dshort(pts[pts.length-1][0]))}</text></svg>
+ <div class="ztip" id="ztip">${ch?`${ch>0?'▲ Up':'▼ Down'} ${esc(eur(Math.abs(last-first)))} (${Math.abs(ch*100).toFixed(1)}%) since ${esc(dshort(pts[0][0]))}`:'No change since '+esc(dshort(pts[0][0]))} <span class="note">(Cardmarket 30-day average, ${pts.length} saved days)</span></div></div>`;
+}
+function drawZoom(){
+ const c=byId.get(zId);if(!c)return;const own=owned.has(c.id),pr=p(c),L=live[c.id],cm=L&&L.cm||{},tp=L&&L.tp||{};
+ const img=`<img src="${esc(c.img)}/high.png" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}">`,q=encodeURIComponent(c.card+' '+c.num.split('/')[0]);
+ const tiles=[['30-day average',cm.avg30??pr.avg,eur],['Last 7 days',cm.avg7??pr.a7,eur],['Yesterday',cm.avg1??pr.a1,eur],['Trend',cm.trend??pr.trend,eur],['Cheapest listing',cm.low,eur],['TCGplayer market',tp.marketPrice??pr.usd,usd]].filter(t=>typeof t[1]==='number'&&t[1]>0);
+ $('#zbody').innerHTML=`<div class="zoom${own?' own':''}"><div class="zimg">${own?`<span class="holo">${img}</span>`:img}</div><div>
+ <h2>${esc(c.card)}</h2><div class="m"><span>${esc(c.set)} · ${esc(c.num)}</span>${rar(c.rarity)}<span>${esc(new Date(c.release+'T12:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'}))}</span></div>
+ <h3 style="margin:14px 0 0;font-size:16px">Prices <small class="note">${L?'live from Cardmarket and TCGplayer':L===false?"saved prices, couldn't reach the live ones":'loading live prices…'}</small></h3>
+ <div class="zstats">${tiles.map(([l,v,f])=>`<div><b>${f(v)}</b><span>${l}</span></div>`).join('')}</div>
+ <h3 style="margin:14px 0 4px;font-size:16px">Price history</h3>${chart(c)}
+ <p class="links"><a href="https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=${q}" target="_blank" rel="noopener">Cardmarket</a><a href="${tp.productId?'https://www.tcgplayer.com/product/'+encodeURIComponent(tp.productId):'https://www.tcgplayer.com/search/pokemon/product?q='+q}" target="_blank" rel="noopener">TCGplayer</a></p>
+ <button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button></div></div>`;
+}
+async function openZoom(id){
+ if(!byId.has(id))return;zId=id;drawZoom();if(!$('#big').open)$('#big').showModal();$('#big').scrollTop=0;
+ if(live[id]!==undefined)return;
+ try{const j=await (await fetch('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(id))).json(),cm=j.pricing?.cardmarket||{},tp=Object.values(j.pricing?.tcgplayer||{}).find(v=>v&&typeof v==='object'&&v.marketPrice)||{};
+  live[id]={cm,tp};if(typeof cm.avg30==='number'&&cm.avg30>0){addHist(id,cm.avg30);saveHist()}}catch(e){live[id]=false}
+ if(zId===id&&$('#big').open)drawZoom();
+}
+document.addEventListener('pointerover',e=>{const h=e.target.closest?.('.zchart .hit');if(h){$('#ztip').dataset.def??=$('#ztip').innerHTML;$('#ztip').textContent=h.dataset.tip;document.querySelectorAll('.zchart .dt.hot').forEach(d=>d.classList.remove('hot'));h.nextElementSibling.classList.add('hot')}});
+document.addEventListener('pointerout',e=>{const h=e.target.closest?.('.zchart .hit');if(h&&$('#ztip')?.dataset.def!=null){$('#ztip').innerHTML=$('#ztip').dataset.def;delete $('#ztip').dataset.def;h.nextElementSibling.classList.remove('hot')}});
+// ---- Holo shine: follows the mouse or finger, and the phone's tilt where it can ----
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');let holoEl=null;
+function holoReset(){if(!holoEl)return;holoEl.classList.remove('on');['--mx','--my','--rx','--ry'].forEach(k=>holoEl.style.removeProperty(k));holoEl=null}
+document.addEventListener('pointermove',e=>{
+ if(document.body.classList.contains('dragging'))return holoReset();
+ const h=e.target.closest?.('.holo');if(h!==holoEl)holoReset();if(!h)return;
+ const r=h.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+ holoEl=h;h.classList.add('on');h.style.setProperty('--mx',(x*100).toFixed(1)+'%');h.style.setProperty('--my',(y*100).toFixed(1)+'%');
+ if(!reduceMotion.matches&&!h.classList.contains('flat')){const k=h.closest('#big')?10:16;h.style.setProperty('--ry',((x-.5)*k).toFixed(2)+'deg');h.style.setProperty('--rx',((.5-y)*k).toFixed(2)+'deg')}
+},{passive:true});
+document.addEventListener('pointerout',e=>{if(holoEl&&!holoEl.contains(e.relatedTarget))holoReset()});
+document.addEventListener('pointercancel',holoReset);
+let tiltQ=null;
+function onTilt(e){if(e.gamma==null||e.beta==null)return;if(!tiltQ)requestAnimationFrame(()=>{const R=document.documentElement,x=Math.max(-1,Math.min(1,tiltQ.gamma/30)),y=Math.max(-1,Math.min(1,(tiltQ.beta-45)/30));
+ R.style.setProperty('--mx',(50+x*50).toFixed(1)+'%');R.style.setProperty('--my',(50+y*50).toFixed(1)+'%');R.classList.add('gyro');tiltQ=null});tiltQ=e}
+if(matchMedia('(pointer:coarse)').matches&&typeof DeviceOrientationEvent!=='undefined'){
+ if(typeof DeviceOrientationEvent.requestPermission==='function'){ // iPhone asks once, on the first tap of an owned card
+  addEventListener('click',function ask(e){if(!e.target.closest('.holo'))return;removeEventListener('click',ask,true);DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',onTilt)}).catch(()=>{})},true);
+ }else addEventListener('deviceorientation',onTilt);
+}
+// ---- Dark mode: follow the device, or pick light or dark ----
+let theme=store.get('yb-theme','auto');
+const ico=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
+const ICONS={auto:ico('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'),light:ico('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),dark:ico('<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>')};
+function applyTheme(){const R=document.documentElement;if(theme==='auto')delete R.dataset.theme;else R.dataset.theme=theme;
+ const b=$('#theme');b.innerHTML=ICONS[theme]+`<span>${{auto:'Auto',light:'Light',dark:'Dark'}[theme]}</span>`;b.setAttribute('aria-label',`Colour theme: ${theme==='auto'?'follows your device':theme}. Change theme`);b.title='Switch between auto, light and dark';
+ document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>m.content=theme==='auto'?(i?'#251e36':'#cbbcf0'):theme==='dark'?'#251e36':'#cbbcf0')}
+$('#theme').addEventListener('click',()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];store.set('yb-theme',theme);applyTheme()});
+applyTheme();
 addEventListener('hashchange',()=>{if(readHash())render()});
 fetch('cards.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
- cards=d.cards;[...cards].sort((a,b)=>a.release.localeCompare(b.release)).forEach(c=>{if(!setOrder.includes(c.set))setOrder.push(c.set)});
+ cards=d.cards;pricesAsOfISO=d.pricesAsOf||'';[...cards].sort((a,b)=>a.release.localeCompare(b.release)).forEach(c=>{if(!setOrder.includes(c.set))setOrder.push(c.set)});
  setOrder.forEach(s=>$('#fset').insertAdjacentHTML('beforeend',`<option>${esc(s)}</option>`));
  byId=new Map(cards.map(c=>[c.id,c]));{const seen=new Set();layout=store.get('yb-layout',[]).map(i=>byId.has(i)&&!seen.has(i)&&seen.add(i)?i:null)}
  const so=store.get('yb-owned',null);owned=new Set(so||cards.filter(c=>c.owned).map(c=>c.id));
