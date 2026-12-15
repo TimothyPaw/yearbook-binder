@@ -102,6 +102,19 @@ dialog img{width:100%;border-radius:18px;display:block}
 .titem{border-radius:8px;position:relative}.titem span{position:absolute;inset:auto 0 0 0;font-size:10px;font-weight:800;background:rgb(20 15 30/.65);color:#fff;padding:1px 4px;border-radius:0 0 8px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .ghost{position:fixed;z-index:50;width:90px;aspect-ratio:63/88;pointer-events:none;border-radius:8px;box-shadow:0 10px 30px rgb(0 0 0/.35);transform:translate(-50%,-60%) rotate(-4deg);object-fit:cover}
 body.dragging{user-select:none;cursor:grabbing}
+.shophead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border-radius:20px;padding:12px 16px;margin-bottom:16px}
+.shophead .tot{font-size:22px;font-weight:800;margin-right:auto}.shophead .tot small{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+.shophead .btn{background:var(--lav)}.shophead label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700}
+.shophead input[type=number]{width:96px}
+.shopset{background:var(--card);border-radius:20px;padding:12px 16px;margin-bottom:14px;break-inside:avoid}
+.shopset h2{font-size:18px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.shopset h2 small{font-size:14px;color:var(--mute);font-weight:700;white-space:nowrap}
+.sitem{display:grid;grid-template-columns:44px 40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.sitem input{width:22px;height:22px;min-height:0;accent-color:var(--mint2);justify-self:center;margin:0}
+.sitem img{width:40px;overflow:hidden;font-size:0;aspect-ratio:63/88;object-fit:cover;border-radius:4px;cursor:zoom-in;background:var(--line)}
+.sitem .t{font-weight:700;line-height:1.25}.sitem .m{font-size:13px;color:var(--mute)}.sitem .m a{color:var(--peach2);font-weight:700;margin-left:6px}
+.sitem .pr{text-align:right;font-weight:800;white-space:nowrap}.sitem .pr small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.sitem.got{background:var(--mint);border-radius:10px}.sitem.got .t{text-decoration:line-through}
+@media print{header nav,.tools,.sync,#chasebox,.shophead .btn,.shophead label,.sitem .m a{display:none!important}header{padding:8px 0}.stats{display:none}body{background:#fff;color:#000}.shopset,.shophead{padding:4px 0;border-radius:0}}
 @media(max-width:860px){.lay{grid-template-columns:1fr}.trayw{position:sticky;top:auto;bottom:0;order:2;max-height:none;border-radius:20px 20px 0 0;box-shadow:0 -6px 18px rgb(45 38 64/.18);z-index:5}
  .tray{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64px;overflow-x:auto;min-height:100px}.spreads{order:1}.layhead{order:0}}
 @media(max-width:600px){.spread{grid-template-columns:1fr;gap:10px}.page.blank{display:none}}
@@ -119,6 +132,7 @@ body.dragging{user-select:none;cursor:grabbing}
   <button data-v="prices" aria-pressed="false">Prices</button>
   <button data-v="progress" aria-pressed="false">Progress</button>
   <button data-v="layout" aria-pressed="false">Page preview</button>
+  <button data-v="shop" aria-pressed="false">Shopping list</button>
  </nav>
 </div></header>
 <main class="wrap">
@@ -149,7 +163,7 @@ const fmt=new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFraction
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let cards=[],owned=new Set(),prices={},asOf='',view=location.hash.slice(1)||'binder',sortKey='avg',sortDir=-1,busy=false;
 const setOrder=[];
-const VIEWS=['binder','prices','progress','layout'];
+const VIEWS=['binder','prices','progress','layout','shop'];
 let layout=[],firstRight=store.get('yb-first-right',true),realistic=false,sel=null;
 function p(c){return prices[c.id]||c}
 function filtered(){
@@ -194,7 +208,7 @@ function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
  const list=filtered();
  const tr=$('#tray'),ts=tr?[tr.scrollTop,tr.scrollLeft]:null;
- $('#view').innerHTML=view==='layout'?layoutView(list):view==='prices'?pricesView(list):view==='progress'?'<h2>By set</h2>'+group('set',setOrder)+'<h2>By trainer</h2>'+group('trainer'):binder(list);
+ $('#view').innerHTML=view==='shop'?shopView(list):view==='layout'?layoutView(list):view==='prices'?pricesView(list):view==='progress'?'<h2>By set</h2>'+group('set',setOrder)+'<h2>By trainer</h2>'+group('trainer'):binder(list);
  stats();
  const tr2=$('#tray');if(tr2&&ts){tr2.scrollTop=ts[0];tr2.scrollLeft=ts[1]}
 }
@@ -315,6 +329,50 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
  if(e.target.id==='firstright'){firstRight=e.target.checked;store.set('yb-first-right',firstRight);render()}
  if(e.target.id==='realistic'){realistic=e.target.checked;render()}
+});
+// ---- Shopping list: missing cards grouped by set, with a running total ----
+let basket=new Set(store.get('yb-basket',[])),maxPrice=store.get('yb-shop-max',null),shopSort=store.get('yb-shop-sort','num'),markArm=0;
+const saveBasket=()=>store.set('yb-basket',[...basket]);
+const cmLink=c=>'https://www.cardmarket.com/en/Pokemon/Products/Search?searchString='+encodeURIComponent(c.card+' '+c.num.split('/')[0]);
+function shopList(list){
+ const todo=list.filter(c=>!owned.has(c.id)&&(maxPrice==null||(p(c).avg??0)<=maxPrice));
+ const m=new Map();setOrder.slice().reverse().forEach(s=>m.set(s,[]));todo.forEach(c=>m.get(c.set).push(c));
+ const by=k=>(a,b)=>k==='price'?(p(b).avg??0)-(p(a).avg??0):parseInt(a.num)-parseInt(b.num);
+ return [...m].filter(([,cs])=>cs.length).map(([s,cs])=>[s,cs.sort(by(shopSort))]);
+}
+function shopView(list){
+ const groups=shopList(list),all=groups.flatMap(g=>g[1]),sum=cs=>cs.reduce((t,c)=>t+(p(c).avg||0),0),sumU=cs=>cs.reduce((t,c)=>t+(p(c).usd||0),0);
+ const got=all.filter(c=>basket.has(c.id)),filt=list.length<cards.length||maxPrice!=null;
+ const head=`<div class="shophead"><div class="tot">${eur(sum(all))} <small>${all.length} missing card${all.length===1?'':'s'}${filt?' (filtered)':''} · about ${usd(sumU(all))} on TCGplayer</small></div>
+  ${got.length?`<div class="tot">${eur(sum(got))} <small>in basket, ${got.length} card${got.length===1?'':'s'}</small></div>`:''}
+  <label>Up to €<input type="number" id="shopmax" min="0" step="1" inputmode="decimal" value="${maxPrice??''}" placeholder="any" aria-label="Maximum price per card in euros"></label>
+  <label>Sort <select id="shopsort" aria-label="Sort cards within each set"><option value="num"${shopSort==='num'?' selected':''}>Set number</option><option value="price"${shopSort==='price'?' selected':''}>Most expensive first</option></select></label>
+  <button class="btn" id="shopcopy">Copy list</button><button class="btn" id="shopprint">Print</button>
+  ${got.length?`<button class="btn" id="shopmark">${markArm>Date.now()?'Tap again to confirm':`Mark ${got.length} in basket as owned`}</button><button class="btn" id="shopclear">Empty basket</button>`:''}
+  <span class="note" id="shopmsg" style="flex-basis:100%">Cards you don't own, newest set first, at the Cardmarket 30-day average. Tick a card when it goes in your basket, then mark the basket as owned when you're home. The search, set and rarity filters above apply here too.</span></div>`;
+ if(!groups.length)return head+`<div class="empty">${cards.every(c=>owned.has(c.id))?'Nothing left to buy. The binder is complete!':'No missing cards match.'}</div>`;
+ return head+groups.map(([s,cs])=>`<section class="shopset"><h2>${esc(s)} <small>${cs.length} card${cs.length===1?'':'s'} · ${eur(sum(cs))}</small></h2>${cs.map(c=>{const pr=p(c),b=basket.has(c.id);
+  return `<div class="sitem${b?' got':''}"><input type="checkbox" data-bk="${esc(c.id)}"${b?' checked':''} aria-label="${esc(c.card)} ${esc(c.num)} in basket"><img loading="lazy" src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}">
+  <div><div class="t">${esc(c.card)}</div><div class="m">${esc(c.num)} · ${esc(c.rarity)}<a href="${esc(cmLink(c))}" target="_blank" rel="noopener">Cardmarket</a></div></div>
+  <div class="pr">${eur(pr.avg)}<small>trend ${eur(pr.trend)}</small></div></div>`}).join('')}</section>`).join('');
+}
+function shopText(){
+ const groups=shopList(filtered());let t=`Yearbook Binder shopping list (prices as of ${asOf}, Cardmarket 30-day average)\n`;
+ groups.forEach(([s,cs])=>{t+=`\n${s} (${cs.length})\n`;cs.forEach(c=>t+=`- ${c.card} ${c.num} ${c.rarity} ${eur(p(c).avg)}${basket.has(c.id)?' [in basket]':''}\n`)});
+ const all=groups.flatMap(g=>g[1]);return t+`\nTotal: ${all.length} cards, ${eur(all.reduce((a,c)=>a+(p(c).avg||0),0))}\n`;
+}
+document.addEventListener('change',e=>{
+ if(view!=='shop')return;const t=e.target;
+ if(t.dataset.bk){t.checked?basket.add(t.dataset.bk):basket.delete(t.dataset.bk);saveBasket();render()}
+ if(t.id==='shopsort'){shopSort=t.value;store.set('yb-shop-sort',shopSort);render()}
+ if(t.id==='shopmax'){const v=parseFloat(t.value);maxPrice=t.value===''||isNaN(v)?null:v;store.set('yb-shop-max',maxPrice);render()}
+});
+document.addEventListener('click',async e=>{
+ if(view!=='shop')return;const t=e.target;
+ if(t.id==='shopprint')print();
+ if(t.id==='shopclear'){basket.clear();saveBasket();render()}
+ if(t.id==='shopmark'){if(markArm>Date.now()){basket.forEach(id=>owned.add(id));basket.clear();markArm=0;saveOwned();saveBasket()}else markArm=Date.now()+4000;render()}
+ if(t.id==='shopcopy'){const txt=shopText();try{await navigator.clipboard.writeText(txt);$('#shopmsg').textContent='Copied. Paste it into a note or message.'}catch(err){$('#shopmsg').textContent="Couldn't copy here, try Print instead."}}
 });
 const pct=v=>Math.round(v*100)+'%';
 function signals(c){
