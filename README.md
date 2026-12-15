@@ -5,6 +5,7 @@ A tracker for English Trainer (Supporter) Ultra Rare (full art) and Special Illu
 - `index.html`: the site (binder view with card images, price table, progress by set and trainer).
 - `cards.json`: the card list, with prices as of the date in `pricesAsOf`.
 - "Refresh prices" fetches live Cardmarket and TCGplayer prices from the TCGdex API for every card not marked owned.
+- "Trainer pages" is a yearbook: an index of every trainer, then one page per trainer with all their cards side by side, owned in colour and missing greyed out. Each page has its own link (e.g. `#trainers/Iono`) and Previous/Next buttons.
 - "Page preview" lays the cards out on 9-pocket binder pages. Drag cards from the tray into pockets (press and hold on a phone), swap them, or tap a card then a pocket. "Fill with cards shown" places the cards matching the filters. The layout is saved in the browser and travels with the sync code.
 - Owned ticks are stored in the browser (localStorage). Use "Sync between devices" to copy them to another device.
 

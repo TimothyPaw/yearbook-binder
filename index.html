@@ -106,6 +106,30 @@ body.dragging{user-select:none;cursor:grabbing}
  .tray{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64px;overflow-x:auto;min-height:100px}.spreads{order:1}.layhead{order:0}}
 @media(max-width:600px){.spread{grid-template-columns:1fr;gap:10px}.page.blank{display:none}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:8px}table{font-size:13px}}
+/* Trainer pages: a yearbook index of portraits, then one page per trainer */
+.yb-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.yb-face{font:inherit;color:inherit;text-align:center;border:0;cursor:pointer;background:var(--card);border-radius:16px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.yb-face:hover{background:var(--lav)}
+.yb-face img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 22%;border-radius:50%;border:4px solid var(--lav2);background:var(--line)}
+.yb-face.done img{border-color:var(--mint2)}.yb-face.none img{filter:grayscale(1) opacity(.6)}
+.yb-face b{font-size:15px;line-height:1.2}.yb-face span{font-size:13px;color:var(--mute)}
+.yb-page{background:var(--card);border-radius:24px;padding:clamp(16px,3vw,32px);box-shadow:0 6px 18px rgb(45 38 64/.12)}
+.yb-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.yb-top .btn{background:var(--lav)}
+.yb-head{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;border-bottom:2px dashed var(--line);padding-bottom:18px;margin-bottom:20px}
+.yb-head img{width:120px;aspect-ratio:1;object-fit:cover;object-position:50% 22%;border-radius:50%;border:5px solid var(--lav2)}
+.yb-head h2{font-size:clamp(28px,4vw,40px);margin:0;line-height:1.05}
+.yb-head p{margin:4px 0 0;color:var(--mute)}
+.yb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.yb-card{display:flex;flex-direction:column;gap:6px}
+.yb-card .ph{position:relative}
+.yb-card img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:10px;cursor:zoom-in;background:var(--line);box-shadow:0 4px 12px rgb(45 38 64/.18)}
+.yb-card.miss img{filter:grayscale(1) opacity(.45);box-shadow:none}
+.yb-card .tag{position:absolute;top:8px;left:8px;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--ink);color:var(--bg);pointer-events:none}
+.yb-card.own .tag{background:var(--mint2);color:var(--card)}
+.yb-card .tick{background:var(--lav)}.yb-card.own .tick{background:var(--mint2)}.yb-card .chip{background:var(--lav)}.yb-card .chip.SIR{background:var(--pink)}
+.yb-card .t{font-weight:800;line-height:1.2}.yb-card .m{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+@media(max-width:600px){.yb-index{grid-template-columns:repeat(3,minmax(0,1fr))}.yb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.yb-head{grid-template-columns:80px minmax(0,1fr)}.yb-head img{width:80px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -116,6 +140,7 @@ body.dragging{user-select:none;cursor:grabbing}
  <div class="stats" id="stats"></div>
  <nav id="nav">
   <button data-v="binder" aria-pressed="true">Binder</button>
+  <button data-v="trainers" aria-pressed="false">Trainer pages</button>
   <button data-v="prices" aria-pressed="false">Prices</button>
   <button data-v="progress" aria-pressed="false">Progress</button>
   <button data-v="layout" aria-pressed="false">Page preview</button>
@@ -147,9 +172,10 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});const eur=v=>v==null?'–':'€'+fmt.format(v), usd=v=>v==null?'–':'$'+fmt.format(v);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let cards=[],owned=new Set(),prices={},asOf='',view=location.hash.slice(1)||'binder',sortKey='avg',sortDir=-1,busy=false;
+let cards=[],owned=new Set(),prices={},asOf='',view='binder',sortKey='avg',sortDir=-1,busy=false;
 const setOrder=[];
-const VIEWS=['binder','prices','progress','layout'];
+const VIEWS=['binder','prices','progress','layout','trainers'];
+let ybSel=null; // trainer shown on the Trainer pages view, null = index
 let layout=[],firstRight=store.get('yb-first-right',true),realistic=false,sel=null;
 function p(c){return prices[c.id]||c}
 function filtered(){
@@ -194,7 +220,7 @@ function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
  const list=filtered();
  const tr=$('#tray'),ts=tr?[tr.scrollTop,tr.scrollLeft]:null;
- $('#view').innerHTML=view==='layout'?layoutView(list):view==='prices'?pricesView(list):view==='progress'?'<h2>By set</h2>'+group('set',setOrder)+'<h2>By trainer</h2>'+group('trainer'):binder(list);
+ $('#view').innerHTML=view==='trainers'?trainersView(list):view==='layout'?layoutView(list):view==='prices'?pricesView(list):view==='progress'?'<h2>By set</h2>'+group('set',setOrder)+'<h2>By trainer</h2>'+group('trainer'):binder(list);
  stats();
  const tr2=$('#tray');if(tr2&&ts){tr2.scrollTop=ts[0];tr2.scrollLeft=ts[1]}
 }
@@ -316,6 +342,34 @@ document.addEventListener('change',e=>{
  if(e.target.id==='firstright'){firstRight=e.target.checked;store.set('yb-first-right',firstRight);render()}
  if(e.target.id==='realistic'){realistic=e.target.checked;render()}
 });
+// ---- Trainer pages: one yearbook page per character ----
+const trainerNames=()=>[...new Set(cards.map(c=>c.trainer))].sort((a,b)=>a.localeCompare(b));
+const byRelease=(a,b)=>a.release.localeCompare(b.release)||parseInt(a.num)-parseInt(b.num);
+const year=c=>c.release.slice(0,4);
+function portrait(cs){return (cs.find(c=>owned.has(c.id))||cs[0]).img+'/low.webp'}
+function trainersView(list){
+ if(ybSel&&cards.some(c=>c.trainer===ybSel))return trainerPage(ybSel);
+ const shown=new Set(list.map(c=>c.trainer)),names=trainerNames().filter(t=>shown.has(t));
+ if(!names.length)return '<div class="empty">No trainers match.</div>';
+ return `<p class="note" style="margin:0 0 14px">${names.length} trainers. Pick one to open their yearbook page.</p><div class="yb-index">${names.map(t=>{const cs=cards.filter(c=>c.trainer===t).sort(byRelease),o=cs.filter(c=>owned.has(c.id)).length;
+  return `<button class="yb-face${o===cs.length?' done':o?'':' none'}" data-trainer="${esc(t)}"><img loading="lazy" src="${esc(portrait(cs))}" alt=""><b>${esc(t)}</b><span>${o} of ${cs.length}${o===cs.length?' ✓':''}</span></button>`}).join('')}</div>`;
+}
+function trainerPage(t){
+ const names=trainerNames(),i=names.indexOf(t),prev=names[(i-1+names.length)%names.length],next=names[(i+1)%names.length];
+ const cs=cards.filter(c=>c.trainer===t).sort(byRelease),o=cs.filter(c=>owned.has(c.id)).length,cost=cs.filter(c=>!owned.has(c.id)).reduce((s,c)=>s+(p(c).avg||0),0);
+ const y1=year(cs[0]),y2=year(cs[cs.length-1]);
+ return `<div class="yb-top"><button class="btn" data-trainer="">← All trainers</button><span><button class="btn" data-trainer="${esc(prev)}" aria-label="Previous trainer, ${esc(prev)}">‹ ${esc(prev)}</button> <button class="btn" data-trainer="${esc(next)}" aria-label="Next trainer, ${esc(next)}">${esc(next)} ›</button></span></div>
+ <article class="yb-page"><div class="yb-head"><img src="${esc(portrait(cs))}" alt=""><div><h2>${esc(t)}</h2>
+ <p>${cs.length} card${cs.length>1?'s':''}, ${y1===y2?y1:y1+' to '+y2} · ${o} owned${o===cs.length?', page complete!':`, ${cs.length-o} to go (${eur(cost)})`}</p>
+ <div class="bar" style="max-width:260px"><i style="width:${Math.round(o/cs.length*100)}%"></i></div></div></div>
+ <div class="yb-cards">${cs.map(c=>{const own=owned.has(c.id);return `<div class="yb-card ${own?'own':'miss'}"><div class="ph"><img loading="lazy" src="${esc(c.img)}/high.png" data-big="${esc(c.img)}/high.png" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}${own?'':', not owned yet'}"><span class="tag">${own?'✓ Owned':'Missing'}</span></div>
+  <div class="t">${esc(c.card)}</div><div class="m"><span>${esc(c.set)} · ${esc(c.num)}</span><span class="chip ${c.rarity==='SIR'?'SIR':''}">${esc(c.rarity)}</span></div>
+  <div class="m"><span>${esc(new Date(c.release+'T12:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}))}</span><span>${eur(p(c).avg)}</span></div>
+  <button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button></div>`}).join('')}</div></article>`;
+}
+function setHash(){const h=view==='trainers'&&ybSel?'trainers/'+encodeURIComponent(ybSel):view;if(location.hash.slice(1)!==h)location.hash=h}
+function readHash(){const [v,t]=location.hash.slice(1).split('/');if(!VIEWS.includes(v))return false;view=v;ybSel=v==='trainers'&&t?decodeURIComponent(t):null;return true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-trainer]');if(!b||view!=='trainers')return;ybSel=b.dataset.trainer||null;setHash();render();scrollTo({top:$('#view').offsetTop-12,behavior:'auto'})});
 const pct=v=>Math.round(v*100)+'%';
 function signals(c){
  const pr=p(c);if(!pr.avg||pr.avg<1||!pr.a7)return null;
@@ -347,7 +401,7 @@ document.addEventListener('click',e=>{
  if(e.target.id==='big')$('#big').close();
  if(e.target.id==='closechase'){$('#chasebox').innerHTML='';return}
  const th=e.target.closest('th[data-k]');if(th){const k=th.dataset.k;sortDir=sortKey===k?-sortDir:(['avg','trend','usd'].includes(k)?-1:1);sortKey=k;render();return}
- const nb=e.target.closest('#nav button');if(nb){view=nb.dataset.v;location.hash=view;render()}
+ const nb=e.target.closest('#nav button');if(nb){view=nb.dataset.v;if(view==='trainers')ybSel=null;setHash();render()}
 });
 $('#big').addEventListener('click',()=>$('#big').close());
 ['q','fset','frar','fown'].forEach(id=>$('#'+id).addEventListener('input',render));
@@ -355,14 +409,14 @@ $('#refresh').addEventListener('click',()=>refresh());
 $('#chase').addEventListener('click',chase);
 $('#copy').addEventListener('click',async()=>{const code=btoa(JSON.stringify({o:[...owned],l:layout}));$('#code').value=code;try{await navigator.clipboard.writeText(code);$('#syncmsg').textContent='Copied.'}catch(e){$('#syncmsg').textContent='Code is in the box, copy it from there.'}});
 $('#load').addEventListener('click',()=>{try{const d=JSON.parse(atob($('#code').value.trim())),ids=Array.isArray(d)?d:d&&d.o;if(!Array.isArray(ids))throw 0;const valid=new Set(cards.map(c=>c.id));owned=new Set(ids.filter(i=>valid.has(i)));saveOwned();if(Array.isArray(d&&d.l)){layout=d.l.map(i=>valid.has(i)?i:null);saveLayout()}render();$('#syncmsg').textContent=`Loaded ${owned.size} owned cards`+(Array.isArray(d&&d.l)?` and your page layout.`:'.')}catch(e){$('#syncmsg').textContent="That code doesn't look right."}});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)){view=h;render()}});
+addEventListener('hashchange',()=>{if(readHash())render()});
 fetch('cards.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  cards=d.cards;[...cards].sort((a,b)=>a.release.localeCompare(b.release)).forEach(c=>{if(!setOrder.includes(c.set))setOrder.push(c.set)});
  setOrder.forEach(s=>$('#fset').insertAdjacentHTML('beforeend',`<option>${esc(s)}</option>`));
  byId=new Map(cards.map(c=>[c.id,c]));{const seen=new Set();layout=store.get('yb-layout',[]).map(i=>byId.has(i)&&!seen.has(i)&&seen.add(i)?i:null)}
  const so=store.get('yb-owned',null);owned=new Set(so||cards.filter(c=>c.owned).map(c=>c.id));
  const sp=store.get('yb-prices',null);if(sp){prices=sp.prices||{};asOf=sp.asOf}else asOf=new Date(d.pricesAsOf+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
- if(!VIEWS.includes(view))view='binder';render();
+ readHash();render();
 }).catch(()=>{$('#view').innerHTML='<div class="empty">Couldn\'t load the card list.</div>'});
 }
 </script>
