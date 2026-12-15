@@ -63,6 +63,9 @@ dialog::backdrop{background:rgb(20 15 30/.7)}
 dialog img{width:100%;border-radius:18px;display:block}
 .sync{background:var(--card);border-radius:20px;padding:16px;margin:24px 0 40px}
 .sync textarea{width:100%;min-height:70px;margin:8px 0}
+.newbox{background:var(--pink);border-radius:20px;padding:14px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.newbox p{margin:0;flex:1 1 280px}.newbox .btn{min-height:40px;padding:8px 16px}
+.chip.new{background:var(--ink);color:var(--bg)}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 .btn.chase{background:var(--mint);color:var(--mint2)}
 .chasebox{background:var(--card);border-radius:20px;padding:16px;margin-bottom:16px}
@@ -131,6 +134,7 @@ body.dragging{user-select:none;cursor:grabbing}
   <button class="btn chase" id="chase">Find my next chase</button>
   <span class="note" id="asof"></span>
  </div>
+ <div id="newbox"></div>
  <div id="chasebox"></div>
  <div id="view"></div>
  <section class="sync">
@@ -150,11 +154,13 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 let cards=[],owned=new Set(),prices={},asOf='',view=location.hash.slice(1)||'binder',sortKey='avg',sortDir=-1,busy=false;
 const setOrder=[];
 const VIEWS=['binder','prices','progress','layout'];
+let newOnly=false;const NEW_DAYS=30;
+const isNew=c=>c.added&&(Date.now()-new Date(c.added+'T12:00'))<NEW_DAYS*864e5;
 let layout=[],firstRight=store.get('yb-first-right',true),realistic=false,sel=null;
 function p(c){return prices[c.id]||c}
 function filtered(){
  const q=$('#q').value.trim().toLowerCase(),fs=$('#fset').value,fr=$('#frar').value,fo=$('#fown').value;
- return cards.filter(c=>(!q||(c.trainer+' '+c.card+' '+c.set).toLowerCase().includes(q))&&(!fs||c.set===fs)&&(!fr||c.rarity===fr)&&(!fo||(fo==='yes')===owned.has(c.id)));
+ return cards.filter(c=>(!q||(c.trainer+' '+c.card+' '+c.set).toLowerCase().includes(q))&&(!fs||c.set===fs)&&(!fr||c.rarity===fr)&&(!fo||(fo==='yes')===owned.has(c.id))&&(!newOnly||isNew(c)));
 }
 function stats(){
  const n=cards.length,o=cards.filter(c=>owned.has(c.id)).length,left=cards.filter(c=>!owned.has(c.id)).reduce((s,c)=>s+(p(c).avg||0),0);
@@ -168,7 +174,7 @@ function pocket(c){
  const own=owned.has(c.id),pr=p(c);
  return `<div class="pocket${own?' own':''}"><img loading="lazy" src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}">
  <div class="t">${esc(c.card)}</div><div class="m"><span>${esc(c.set)} · ${esc(c.num)}</span></div>
- <div class="m"><span class="chip ${c.rarity==='SIR'?'SIR':''}">${esc(c.rarity)}</span><span>${eur(pr.avg)}</span></div>
+ <div class="m"><span><span class="chip ${c.rarity==='SIR'?'SIR':''}">${esc(c.rarity)}</span>${isNew(c)?' <span class="chip new">New</span>':''}</span><span>${eur(pr.avg)}</span></div>
  <button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button></div>`;
 }
 function binder(list){
@@ -190,12 +196,24 @@ function group(key,order){
  return `<div class="scroll" style="margin-bottom:16px"><table><thead><tr><th>${key==='set'?'Set':'Trainer'}</th><th class="n">Cards</th><th class="n">Owned</th><th>Complete</th><th class="n">Cost to complete</th></tr></thead><tbody>${ks.map(k=>{const g=m.get(k),pc=Math.round(g.o/g.n*100);
   return `<tr class="${g.o===g.n?'own':''}"><td>${esc(k)}</td><td class="n">${g.n}</td><td class="n">${g.o}</td><td><span class="bar pbar"><i style="width:${pc}%"></i></span> ${pc}%</td><td class="n">${eur(g.cost)}</td></tr>`}).join('')}</tbody></table></div>`;
 }
+function newNotice(){
+ const fresh=cards.filter(isNew),seen=store.get('yb-seen-new','');
+ if(!fresh.length){newOnly=false;$('#newbox').innerHTML='';return}
+ const latest=fresh.map(c=>c.added).sort().pop();
+ if(seen>=latest&&!newOnly){$('#newbox').innerHTML='';return}
+ const sets=[...new Set(fresh.map(c=>c.set))].join(', ');
+ const when=new Date(latest+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+ $('#newbox').innerHTML=`<div class="newbox" role="status"><p><b>${fresh.length} new card${fresh.length>1?'s':''} added</b> on ${esc(when)} from ${esc(sets)}.</p>
+ <button class="btn" id="newshow">${newOnly?'Show all cards':'Show new cards'}</button><button class="btn" id="newhide">Dismiss</button></div>`;
+ $('#newshow').onclick=()=>{newOnly=!newOnly;render()};
+ $('#newhide').onclick=()=>{store.set('yb-seen-new',latest);newOnly=false;render()};
+}
 function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
  const list=filtered();
  const tr=$('#tray'),ts=tr?[tr.scrollTop,tr.scrollLeft]:null;
  $('#view').innerHTML=view==='layout'?layoutView(list):view==='prices'?pricesView(list):view==='progress'?'<h2>By set</h2>'+group('set',setOrder)+'<h2>By trainer</h2>'+group('trainer'):binder(list);
- stats();
+ stats();newNotice();
  const tr2=$('#tray');if(tr2&&ts){tr2.scrollTop=ts[0];tr2.scrollLeft=ts[1]}
 }
 function saveOwned(){store.set('yb-owned',[...owned])}

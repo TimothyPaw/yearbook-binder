@@ -1,0 +1,50 @@
+name: Check for new cards
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # every Monday, 07:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: new-cards
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Look for new Trainer Ultra Rares and SIRs on TCGdex
+        run: SUMMARY_FILE="$RUNNER_TEMP/summary.md" python3 scripts/check_new_cards.py
+
+      - name: Open or update a pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet cards.json; then
+            echo "No new cards, nothing to do."
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          branch=auto/new-cards
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add cards.json
+          git commit -m "Add new Trainer cards from TCGdex"
+          git push --force origin "$branch"
+          existing=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --body-file "$RUNNER_TEMP/summary.md"
+          else
+            gh pr create --head "$branch" --base main \
+              --title "New Trainer cards to add to the binder" \
+              --body-file "$RUNNER_TEMP/summary.md"
+          fi
