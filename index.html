@@ -72,7 +72,6 @@ th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white
 th{background:var(--lav);position:sticky;top:0;cursor:pointer;user-select:none}
 td.n,th.n{text-align:right}tr.own td{background:var(--mint)}
 td a{color:inherit}
-.pbar{width:110px;display:inline-block;vertical-align:middle}
 dialog{border:0}
 dialog::backdrop{background:rgb(20 15 30/.7)}
 .sync{background:var(--card);border-radius:20px;padding:16px;margin:24px 0 40px}
@@ -137,12 +136,49 @@ body.dragging{user-select:none;cursor:grabbing}
 @media(max-width:600px){.spread{grid-template-columns:1fr;gap:10px}.page.blank{display:none}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:8px}table{font-size:13px}}
 /* Trainer pages: a yearbook index of portraits, then one page per trainer */
-.yb-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
-.yb-face{font:inherit;color:inherit;text-align:center;border:0;cursor:pointer;background:var(--card);border-radius:16px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:6px;align-items:center}
-.yb-face:hover{background:var(--lav)}
+.eras{display:flex;flex-direction:column;gap:28px;margin-bottom:24px}
+.era>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin:0 0 12px;padding:0;background:none;box-shadow:none}
+.era>header::before{display:none}
+.era h2{margin:0;font-size:22px}.era header span{color:var(--mute);font-size:14px;font-weight:700}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.set{position:relative;background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgb(45 38 64/.07);border:2px solid transparent}
+.set .logo{height:118px;display:flex;align-items:center;justify-content:center;padding:26px 22px 10px;background:radial-gradient(90% 120% at 50% 0%,var(--lav),transparent 75%)}
+.set .logo img{max-width:100%;max-height:84px;object-fit:contain;filter:drop-shadow(0 3px 6px rgb(30 20 60/.2))}
+.set .logo .lt{display:none;font-size:24px;font-weight:800;color:var(--ink);opacity:.8;letter-spacing:.02em;text-align:center;line-height:1.1}
+.set .logo.nologo img{display:none}.set .logo.nologo .lt{display:block}
+.set .body{padding:6px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.set .nm{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.set .nm b{font-size:16px;line-height:1.2}.set .nm span{font-size:13px;color:var(--mute);white-space:nowrap}
+.set .bar{height:12px;margin:0}
+.set .pc{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--mute)}
+.set dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr);gap:6px;margin:2px 0 0}
+.set dl div{background:var(--bg);border-radius:12px;padding:6px 8px;text-align:center}
+.set dt{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;color:var(--mute)}
+.set dd{margin:0;font-size:17px;font-weight:800;white-space:nowrap}
+.set.done{border-color:var(--mint2)}.set.done .logo{background:radial-gradient(90% 120% at 50% 0%,var(--mint),transparent 75%)}
+.set.done .badge{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:3px;font-size:11px;font-weight:800;text-transform:uppercase;border-radius:999px;padding:2px 8px 2px 6px;background:var(--mint2);color:var(--card)}
+.set.done .badge svg{width:12px;height:12px}
+.yb-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.yb-filter button{font:inherit;font-size:14px;font-weight:800;border:0;border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer;background:var(--card);color:var(--ink)}
+.yb-filter button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.yb-filter button small{font-weight:600;opacity:.7;margin-left:4px}
+.yb-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.yb-face{position:relative;font:inherit;color:inherit;text-align:center;border:2px solid transparent;cursor:pointer;background:var(--card);border-radius:18px;padding:12px 10px 10px;display:flex;flex-direction:column;gap:6px;align-items:center;transition:transform .15s,box-shadow .15s}
+.yb-face:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgb(45 38 64/.14)}
 .yb-face img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 22%;border-radius:50%;border:4px solid var(--lav2);background:var(--line)}
-.yb-face.done img{border-color:var(--mint2)}.yb-face.none img{filter:grayscale(1) opacity(.6)}
-.yb-face b{font-size:15px;line-height:1.2}.yb-face span{font-size:13px;color:var(--mute)}
+.yb-face b{font-size:15px;line-height:1.2}
+.yb-face .fp{width:100%;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mute)}
+.yb-face .fp .bar{flex:1;height:8px;margin:0}
+.yb-face .fp .bar i{background:var(--peach2)}
+.yb-face.none{background:transparent;border:2px dashed var(--line)}
+.yb-face.none img{filter:grayscale(1) opacity(.55)}.yb-face.none b{color:var(--mute)}
+.yb-face.done{background:linear-gradient(160deg,var(--mint),var(--card) 85%);border-color:var(--mint2)}
+.yb-face.done img{border-color:var(--sir2);box-shadow:0 0 0 3px var(--sir),0 4px 14px rgb(138 90 0/.25)}
+.yb-face.done .fp{color:var(--mint2)}.yb-face.done .fp .bar i{background:var(--mint2)}
+.yb-face .badge{position:absolute;top:8px;right:8px;z-index:1;display:flex;align-items:center;gap:3px;font-size:11px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;border-radius:999px;padding:2px 8px 2px 6px;background:var(--mint2);color:var(--card);box-shadow:0 2px 6px rgb(30 60 40/.25)}
+.yb-face .badge svg{width:12px;height:12px}
+.yb-stamp{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;text-transform:uppercase;border-radius:999px;padding:3px 12px;background:var(--mint2);color:var(--card);vertical-align:middle;margin-left:8px}
+.yb-head.done img{border-color:var(--sir2);box-shadow:0 0 0 4px var(--sir)}
 .yb-page{background:var(--card);border-radius:24px;padding:clamp(16px,3vw,32px);box-shadow:0 6px 18px rgb(45 38 64/.12)}
 .yb-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
 .yb-top .btn{background:var(--lav)}
@@ -159,7 +195,7 @@ body.dragging{user-select:none;cursor:grabbing}
 .yb-card.own .tag{background:var(--mint2);color:var(--card)}
 .yb-card .tick{background:var(--lav)}.yb-card.own .tick{background:var(--mint2)}.yb-card .chip{background:var(--lav)}.yb-card .chip.SIR{background:var(--pink)}
 .yb-card .t{font-weight:800;line-height:1.2}.yb-card .m{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
-@media(max-width:600px){.yb-index{grid-template-columns:repeat(3,minmax(0,1fr))}.yb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.yb-head{grid-template-columns:80px minmax(0,1fr)}.yb-head img{width:80px}}
+@media(max-width:600px){.yb-index{grid-template-columns:repeat(2,minmax(0,1fr))}.yb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.yb-head{grid-template-columns:80px minmax(0,1fr)}.yb-head img{width:80px}}
 /* Rarity badges: the official SV / Mega Evolution symbols, two silver stars for Ultra Rare, two gold stars for SIR */
 .rar{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px 1px 5px;white-space:nowrap;line-height:1.5;vertical-align:middle}
 .rar svg{width:11px;height:11px;flex:none;overflow:visible}.rar svg+svg{margin-left:-3px}
@@ -298,11 +334,22 @@ function pricesView(list){
  return `<div class="scroll"><table><thead><tr>${cols.map(([k,l,n])=>`<th class="${n?'n':''}" data-k="${k}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(c=>{const pr=p(c);
   return `<tr class="${owned.has(c.id)?'own':''}"><td>${esc(c.trainer)}</td><td><a href="${esc(c.img)}/high.png" target="_blank" rel="noopener">${esc(c.card)}</a></td><td>${esc(c.set)}</td><td>${esc(c.num)}</td><td>${rar(c.rarity)}</td><td class="n">${eur(pr.avg)}</td><td class="n">${eur(pr.trend)}</td><td class="n">${usd(pr.usd)}</td><td>${owned.has(c.id)?'✓':''}</td></tr>`}).join('')}</tbody></table></div>`;
 }
-function group(key,order){
- const m=new Map();cards.forEach(c=>{const k=c[key];if(!m.has(k))m.set(k,{n:0,o:0,cost:0});const g=m.get(k);g.n++;if(owned.has(c.id))g.o++;else g.cost+=p(c).avg||0});
- const ks=order?order.filter(k=>m.has(k)):[...m.keys()].sort((a,b)=>a.localeCompare(b));
- return `<div class="scroll" style="margin-bottom:16px"><table><thead><tr><th>${key==='set'?'Set':'Trainer'}</th><th class="n">Cards</th><th class="n">Owned</th><th>Complete</th><th class="n">Cost to complete</th></tr></thead><tbody>${ks.map(k=>{const g=m.get(k),pc=Math.round(g.o/g.n*100);
-  return `<tr class="${g.o===g.n?'own':''}"><td>${esc(k)}</td><td class="n">${g.n}</td><td class="n">${g.o}</td><td><span class="bar pbar"><i style="width:${pc}%"></i></span> ${pc}%</td><td class="n">${eur(g.cost)}</td></tr>`}).join('')}</tbody></table></div>`;
+// Progress: one tile per set, with the set's official logo from TCGdex
+const ERAS=[['me','Mega Evolution era'],['sv','Scarlet & Violet era']];
+function setsView(){
+ const m=new Map();cards.forEach(c=>{if(!m.has(c.set))m.set(c.set,{n:0,o:0,cost:0,c});const g=m.get(c.set);g.n++;if(owned.has(c.id))g.o++;else g.cost+=p(c).avg||0});
+ const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const tile=s=>{const g=m.get(s),pc=Math.round(g.o/g.n*100),logo=g.c.img.replace(/\/[^/]+$/,'')+'/logo.png',done=g.o===g.n;
+  const when=new Date(g.c.release+'T12:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+  return `<article class="set${done?' done':''}">${done?`<span class="badge">${CHK}Complete</span>`:''}<div class="logo"><img src="${esc(logo)}" alt="${esc(s)} logo" loading="lazy" onerror="this.parentNode.classList.add('nologo')"><span class="lt" aria-hidden="true">${esc(s)}</span></div>
+  <div class="body"><div class="nm"><b>${esc(s)}</b><span>${esc(when)}</span></div>
+  <div class="bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(s)} complete"><i style="width:${pc}%"></i></div>
+  <div class="pc"><span>${pc}% complete</span><span>${g.n-g.o} to go</span></div>
+  <dl><div><dt>Cards</dt><dd>${g.n}</dd></div><div><dt>Owned</dt><dd>${g.o}</dd></div><div><dt>To complete</dt><dd>${eur(g.cost)}</dd></div></dl></div></article>`};
+ const newest=setOrder.filter(s=>m.has(s)).reverse();
+ return `<div class="eras">${ERAS.map(([k,label])=>{const ss=newest.filter(s=>m.get(s).c.id.startsWith(k));if(!ss.length)return '';
+  const n=ss.reduce((a,s)=>a+m.get(s).n,0),o=ss.reduce((a,s)=>a+m.get(s).o,0),cost=ss.reduce((a,s)=>a+m.get(s).cost,0);
+  return `<section class="era"><header><h2>${label}</h2><span>${ss.length} sets · ${o} of ${n} owned · ${eur(cost)} to complete</span></header><div class="sets">${ss.map(tile).join('')}</div></section>`}).join('')}</div>`;
 }
 function newNotice(){
  const fresh=cards.filter(isNew),seen=store.get('yb-seen-new','');
@@ -320,7 +367,7 @@ function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
  const list=filtered();
  const tr=$('#tray'),ts=tr?[tr.scrollTop,tr.scrollLeft]:null;
- $('#view').innerHTML=view==='trainers'?trainersView(list):view==='shop'?shopView(list):view==='layout'?layoutView(list):view==='prices'?pricesView(list):view==='progress'?'<h2>By set</h2>'+group('set',setOrder)+'<h2>By trainer</h2>'+group('trainer'):binder(list);
+ $('#view').innerHTML=view==='trainers'?trainersView(list):view==='shop'?shopView(list):view==='layout'?layoutView(list):view==='prices'?pricesView(list):view==='progress'?setsView():binder(list);
  stats();newNotice();
  const tr2=$('#tray');if(tr2&&ts){tr2.scrollTop=ts[0];tr2.scrollLeft=ts[1]}
 }
@@ -447,19 +494,28 @@ const trainerNames=()=>[...new Set(cards.map(c=>c.trainer))].sort((a,b)=>a.local
 const byRelease=(a,b)=>a.release.localeCompare(b.release)||parseInt(a.num)-parseInt(b.num);
 const year=c=>c.release.slice(0,4);
 function portrait(cs){return (cs.find(c=>owned.has(c.id))||cs[0]).img+'/low.webp'}
+let ybFilter='all';
+const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function trainersView(list){
  if(ybSel&&cards.some(c=>c.trainer===ybSel))return trainerPage(ybSel);
- const shown=new Set(list.map(c=>c.trainer)),names=trainerNames().filter(t=>shown.has(t));
- if(!names.length)return '<div class="empty">No trainers match.</div>';
- return `<p class="note" style="margin:0 0 14px">${names.length} trainers. Pick one to open their yearbook page.</p><div class="yb-index">${names.map(t=>{const cs=cards.filter(c=>c.trainer===t).sort(byRelease),o=cs.filter(c=>owned.has(c.id)).length;
-  return `<button class="yb-face${o===cs.length?' done':o?'':' none'}" data-trainer="${esc(t)}"><img loading="lazy" src="${esc(portrait(cs))}" alt=""><b>${esc(t)}</b><span>${o} of ${cs.length}${o===cs.length?' ✓':''}</span></button>`}).join('')}</div>`;
+ const shown=new Set(list.map(c=>c.trainer));
+ const all=trainerNames().filter(t=>shown.has(t)).map(t=>{const cs=cards.filter(c=>c.trainer===t).sort(byRelease),o=cs.filter(c=>owned.has(c.id)).length;return {t,cs,o,st:o===cs.length?'done':o?'part':'none'}});
+ if(!all.length)return '<div class="empty">No trainers match.</div>';
+ const cnt=k=>k==='all'?all.length:all.filter(x=>x.st===k).length;
+ const names=all.filter(x=>ybFilter==='all'||x.st===ybFilter);
+ const fl=[['all','All'],['done','Complete'],['part','In progress'],['none','Not started']];
+ return `<div class="yb-filter" role="group" aria-label="Show trainers">${fl.map(([k,l])=>`<button data-ybf="${k}" aria-pressed="${ybFilter===k}">${l}<small>${cnt(k)}</small></button>`).join('')}</div>
+ <div class="yb-index">${names.map(({t,cs,o,st})=>{const pc=Math.round(o/cs.length*100);
+  return `<button class="yb-face ${st}" data-trainer="${esc(t)}" aria-label="${esc(t)}, ${o} of ${cs.length} cards${st==='done'?', complete':''}">${st==='done'?`<span class="badge">${CHECK}Complete</span>`:''}<img loading="lazy" src="${esc(portrait(cs))}" alt=""><b>${esc(t)}</b>
+  <span class="fp"><span class="bar"><i style="width:${pc}%"></i></span>${o}/${cs.length}</span></button>`}).join('')||'<p class="note">No trainers in this group.</p>'}</div>`;
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ybf]');if(!b)return;ybFilter=b.dataset.ybf;render()});
 function trainerPage(t){
  const names=trainerNames(),i=names.indexOf(t),prev=names[(i-1+names.length)%names.length],next=names[(i+1)%names.length];
  const cs=cards.filter(c=>c.trainer===t).sort(byRelease),o=cs.filter(c=>owned.has(c.id)).length,cost=cs.filter(c=>!owned.has(c.id)).reduce((s,c)=>s+(p(c).avg||0),0);
  const y1=year(cs[0]),y2=year(cs[cs.length-1]);
  return `<div class="yb-top"><button class="btn" data-trainer="">← All trainers</button><span><button class="btn" data-trainer="${esc(prev)}" aria-label="Previous trainer, ${esc(prev)}">‹ ${esc(prev)}</button> <button class="btn" data-trainer="${esc(next)}" aria-label="Next trainer, ${esc(next)}">${esc(next)} ›</button></span></div>
- <article class="yb-page"><div class="yb-head"><img src="${esc(portrait(cs))}" alt=""><div><h2>${esc(t)}</h2>
+ <article class="yb-page"><div class="yb-head${o===cs.length?' done':''}"><img src="${esc(portrait(cs))}" alt=""><div><h2>${esc(t)}${o===cs.length?`<span class="yb-stamp">${CHECK.replace('<svg','<svg width="14" height="14"')}Complete</span>`:''}</h2>
  <p>${cs.length} card${cs.length>1?'s':''}, ${y1===y2?y1:y1+' to '+y2} · ${o} owned${o===cs.length?', page complete!':`, ${cs.length-o} to go (${eur(cost)})`}</p>
  <div class="bar" style="max-width:260px"><i style="width:${Math.round(o/cs.length*100)}%"></i></div></div></div>
  <div class="yb-cards">${cs.map(c=>{const own=owned.has(c.id);return `<div class="yb-card ${own?'own':'miss'}"><div class="ph${own?' holo':''}"><img loading="lazy" src="${esc(c.img)}/high.png" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}${own?'':', not owned yet'}"><span class="tag">${own?'✓ Owned':'Missing'}</span></div>
