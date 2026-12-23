@@ -13,8 +13,9 @@ A tracker for English Trainer (Supporter) Ultra Rare (full art) and Special Illu
 - Owned cards get a holo shine that follows the mouse or finger (and the phone's tilt where the browser allows it). Rarity badges use the official symbols: two silver stars for Ultra Rare, two gold stars for SIR.
 - The theme button (top right) switches between Auto (follows the device), Light and Dark.
 - "Ordered" cards are on their way: they still count as missing, but are left out of the shopping list and the "still to buy" total. Marking one as owned clears it. The Prices table shows what you paid next to today's average.
-- On Progress, tap a set to see its missing cards.
-- Ticks, orders, prices paid and the page preview are stored in the browser (localStorage). "Backup and sync" saves them to a file or a code. Loading one asks whether to merge or replace, and can be undone.
+- On Progress, tap a set to open its missing cards right below it. Your filters on the other tabs don't change.
+- Ticks, orders, prices paid and the page preview are stored in the browser (localStorage). "Backup and sync" saves them to a file or a code. Loading one asks whether to merge or replace. Undo takes back only what the load changed. The site reminds you to back up when something changed and the last backup is over two weeks old. Open tabs pick up each other's changes.
+- `manifest.webmanifest` lets phones add the site to the Home Screen as an app. In Safari that also stops the ticks being cleared after a week of use without a visit.
 
 Card data, images and prices come from [TCGdex](https://tcgdex.dev).
 
