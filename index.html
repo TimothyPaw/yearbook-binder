@@ -141,7 +141,7 @@ body.dragging{user-select:none;cursor:grabbing}
 .era>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin:0 0 12px;padding:0;background:none;box-shadow:none}
 .era>header::before{display:none}
 .era h2{margin:0;font-size:22px}.era header span{color:var(--mute);font-size:14px;font-weight:700}
-.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;grid-auto-flow:row dense}
 .set{position:relative;background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgb(45 38 64/.07);border:2px solid transparent}
 .set .logo{height:118px;display:flex;align-items:center;justify-content:center;padding:26px 22px 10px;background:radial-gradient(90% 120% at 50% 0%,var(--lav),transparent 75%)}
 .set .logo img{max-width:100%;max-height:84px;object-fit:contain;filter:drop-shadow(0 3px 6px rgb(30 20 60/.2))}
@@ -249,6 +249,12 @@ body[data-nofilter] :is(#q,.filtbtn,.filters,.clearbtn){display:none!important}
 .pocket.ord{background:var(--peach)}.chip.ord,.yb-card.ord .tag{background:var(--peach2);color:var(--card)}
 .set .open{font:inherit;font-size:14px;font-weight:800;border:0;border-radius:12px;min-height:44px;cursor:pointer;background:var(--lav);color:var(--ink)}
 .set .open::after{content:"";position:absolute;inset:0}
+.set.opened{border-color:var(--lav2)}
+.setcards{grid-column:1/-1;background:var(--card);border:2px solid var(--lav2);border-radius:20px;padding:14px 16px}
+.setcards h3{margin:0 0 10px;font-size:16px}.setcards ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+.setcards img{display:block;width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:8px;background:var(--line);margin-bottom:6px}
+.setcards b{display:block;font-size:14px;line-height:1.25}.setcards .m{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.setcards ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .set:has(.open:hover){box-shadow:0 6px 18px rgb(45 38 64/.16)}
 .zact{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}
 .zact button{flex:1 1 130px;min-height:44px}.zoom .ordbtn{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;cursor:pointer;background:var(--lav);color:var(--ink)}
@@ -264,7 +270,7 @@ body[data-nofilter] :is(#q,.filtbtn,.filters,.clearbtn){display:none!important}
 .syncbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sync .btn{background:var(--lav)}
 .askbox{background:var(--peach);border-radius:16px;padding:12px 16px;margin-top:12px}.askbox p{margin:0 0 10px}.askbox .btn{background:var(--card)}
 @media(max-width:700px){
- body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom))}body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
  body>header{padding:20px 0 16px}body>header .sub,.stat.x{display:none}body>header h1{font-size:26px;margin-bottom:12px}
  .theme{top:-6px}.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:8px 12px;border-radius:12px}.stat b{font-size:19px}.stat span{font-size:12px;display:block;line-height:1.3}.stat .bar{height:6px;margin-top:4px}
  #nav{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgb(45 38 64/.12)}
@@ -404,17 +410,22 @@ const LOGO2={"Scarlet & Violet":"https://images.pokemontcg.io/sv1/logo.png","Pal
 function logoErr(im){const b=im.dataset.alt;if(b){im.dataset.alt='';im.src=b}else im.parentNode.classList.add('nologo')}
 window.logoErr=logoErr;
 const ERAS=[['me','Mega Evolution era'],['sv','Scarlet & Violet era']];
+let openSet=null; // the set whose cards are shown on Progress
+function setCards(s,done){
+ const cs=cards.filter(c=>c.set===s&&(done||!owned.has(c.id))).sort(byRelease);
+ return `<section class="setcards" id="setcards" aria-label="${esc(s)}, ${done?'all cards':'missing cards'}"><h3>${done?'All':'Missing'} from ${esc(s)}</h3><ul>${cs.map(c=>`<li><img loading="lazy" src="${esc(c.img)}/low.webp" alt=""><b>${esc(c.card)}</b><div class="m"><span>${esc(c.num)}</span><span>${eur(p(c).avg)}</span></div><div class="m"><span>${rar(c.rarity)}${isOrd(c.id)?' <span class="chip ord">Ordered</span>':''}</span></div></li>`).join('')}</ul></section>`;
+}
 function setsView(){
  const m=new Map();cards.forEach(c=>{if(!m.has(c.set))m.set(c.set,{n:0,o:0,cost:0,c});const g=m.get(c.set);g.n++;if(owned.has(c.id))g.o++;else if(!isOrd(c.id))g.cost+=p(c).avg||0});
  const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const tile=s=>{const g=m.get(s),pc=Math.round(g.o/g.n*100),logo=g.c.img.replace(/\/[^/]+$/,'')+'/logo.png',done=g.o===g.n;
   const when=new Date(g.c.release+'T12:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
-  return `<article class="set${done?' done':''}">${done?`<span class="badge">${CHK}Complete</span>`:''}<div class="logo"><img src="${esc(logo)}" alt="${esc(s)} logo" loading="lazy" data-alt="${esc(LOGO2[s]||'')}" onerror="logoErr(this)"><span class="lt" aria-hidden="true">${esc(s)}</span></div>
+  return `<article class="set${done?' done':''}${openSet===s?' opened':''}">${done?`<span class="badge">${CHK}Complete</span>`:''}<div class="logo"><img src="${esc(logo)}" alt="${esc(s)} logo" loading="lazy" data-alt="${esc(LOGO2[s]||'')}" onerror="logoErr(this)"><span class="lt" aria-hidden="true">${esc(s)}</span></div>
   <div class="body"><div class="nm"><b>${esc(s)}</b><span>${esc(when)}</span></div>
   <div class="bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(s)} complete"><i style="width:${pc}%"></i></div>
   <div class="pc"><span>${pc}% complete</span><span>${g.n-g.o} to go</span></div>
   <dl><div><dt>Cards</dt><dd>${g.n}</dd></div><div><dt>Owned</dt><dd>${g.o}</dd></div><div><dt>To complete</dt><dd>${eur(g.cost)}</dd></div></dl>
-  <button class="open" data-openset="${esc(s)}" aria-label="${done?`See all ${esc(s)} cards`:`See ${g.n-g.o} missing from ${esc(s)}`}">${done?'See all cards':`See ${g.n-g.o} missing`}</button></div></article>`};
+  <button class="open" data-openset="${esc(s)}" aria-expanded="${openSet===s}" aria-label="${openSet===s?'Hide':'See'} ${done?`all ${esc(s)} cards`:`${g.n-g.o} missing from ${esc(s)}`}">${openSet===s?'Hide cards':done?'See all cards':`See ${g.n-g.o} missing`}</button></div></article>${openSet===s?setCards(s,done):''}`};
  const newest=setOrder.filter(s=>m.has(s)).reverse();
  return `<div class="eras">${ERAS.map(([k,label])=>{const ss=newest.filter(s=>m.get(s).c.id.startsWith(k));if(!ss.length)return '';
   const n=ss.reduce((a,s)=>a+m.get(s).n,0),o=ss.reduce((a,s)=>a+m.get(s).o,0),cost=ss.reduce((a,s)=>a+m.get(s).cost,0);
@@ -694,7 +705,9 @@ async function chase(){const b=$('#chase');const hist=loadHistory();if(await ref
 document.addEventListener('click',e=>{
  const t=e.target.closest('.tick');if(t){const id=t.dataset.id;setOwned(id,!owned.has(id));saveOwned();saveInfo();render();remind();if($('#big').open)drawZoom();return}
  const ob=e.target.closest('.ordbtn');if(ob){const id=ob.dataset.id;setInfo(id,'ordered',isOrd(id)?null:isoDay());if(isOrd(id)){basket.delete(id);saveBasket()}saveInfo();render();drawZoom();return}
- const os=e.target.closest('[data-openset]');if(os){const st=os.dataset.openset;clearFilters();$('#fset').value=st;if(cards.some(c=>c.set===st&&!owned.has(c.id)))$('#fown').value='no';view='binder';setHash();render();scrollTo(0,0);return}
+ const os=e.target.closest('[data-openset]');if(os){const st=os.dataset.openset;openSet=openSet===st?null:st;render();
+  [...document.querySelectorAll('[data-openset]')].find(b=>b.dataset.openset===st)?.focus({preventScroll:true});
+  $('#setcards')?.scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'nearest'});return}
  if(e.target.id==='clearf'){clearFilters();render();return}
  if(e.target.id==='filtbtn'){const o=$('#filters').classList.toggle('open');e.target.setAttribute('aria-expanded',o);return}
  const im=e.target.closest('img[data-big]');if(im&&!im.closest('#big')){openZoom(im.dataset.id);return}
