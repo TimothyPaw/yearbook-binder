@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yearbook Binder</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#cbbcf0" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#251e36" media="(prefers-color-scheme: dark)">
@@ -67,8 +67,9 @@ input[type=search]{flex:1 1 220px}
 .tick{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;min-height:40px;cursor:pointer;background:var(--card);color:var(--ink)}
 .own .tick{background:var(--mint2);color:var(--card)}
 .scroll{overflow-x:auto;background:var(--card);border-radius:20px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+@media(min-width:701px){td:nth-child(-n+2){white-space:normal}}
 th{background:var(--lav);position:sticky;top:0;cursor:pointer;user-select:none}
 td.n,th.n{text-align:right}tr.own td{background:var(--mint)}
 td a{color:inherit}
@@ -235,11 +236,41 @@ span.holo{display:block}.yb-card .tag{z-index:2}
 .zchart{margin-top:6px}.zchart svg{width:100%;height:auto;display:block;overflow:visible}
 .zchart .ln{fill:none;stroke:var(--mint2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .zchart .ar{fill:var(--mint);opacity:.7}.zchart .gd{stroke:var(--line);stroke-width:1}.zchart text{fill:var(--mute);font-size:11px;font-family:inherit}
-.zchart .dt{fill:var(--mint2);stroke:var(--card);stroke-width:2}.zchart .hit{fill:transparent;cursor:default}.zchart .hit:hover+.dt,.zchart .dt.hot{r:6}
+.zchart .many{opacity:0}.zchart .many.hot{opacity:1}.zchart .dt{fill:var(--mint2);stroke:var(--card);stroke-width:2}.zchart .hit{fill:transparent;cursor:default}.zchart .hit:hover+.dt,.zchart .dt.hot{r:6}
 .ztip{font-size:13px;font-weight:700;min-height:20px;margin:4px 0}
 .zoom .tick{width:100%;margin-top:12px;background:var(--lav)}.zoom.own .tick{background:var(--mint2);color:var(--card)}
 .zoom .links a{font-size:14px;font-weight:700;color:var(--peach2);margin-right:12px}
 @media(max-width:700px){.zoom{grid-template-columns:1fr;padding:14px}.zoom .zimg{max-width:320px;margin:0 auto;width:100%}}
+.filtbtn,.clearbtn{display:none}.clearbtn.on{display:inline-block}
+.btn.filtbtn,.btn.clearbtn{background:var(--lav)}
+nav svg{display:none}nav .s{display:none}
+body[data-nofilter] :is(#q,.filtbtn,.filters,.clearbtn){display:none!important}
+.filters{display:contents}.stat .lg{font-style:normal}
+.pocket.ord{background:var(--peach)}.chip.ord,.yb-card.ord .tag{background:var(--peach2);color:var(--card)}
+.set .open{font:inherit;font-size:14px;font-weight:800;border:0;border-radius:12px;min-height:44px;cursor:pointer;background:var(--lav);color:var(--ink)}
+.set .open::after{content:"";position:absolute;inset:0}
+.set:has(.open:hover){box-shadow:0 6px 18px rgb(45 38 64/.16)}
+.zact{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}
+.zact button{flex:1 1 130px;min-height:44px}.zoom .ordbtn{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;cursor:pointer;background:var(--lav);color:var(--ink)}
+.zoom .ordbtn[aria-pressed=true]{background:var(--peach2);color:var(--card)}
+.zpaid{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-weight:700}.zpaid input{width:110px;background:var(--bg)}
+.paidbox{background:var(--card);border-radius:20px;padding:12px 16px;margin-bottom:16px}.paidbox b{font-size:18px}
+.syncbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sync .btn{background:var(--lav)}
+.askbox{background:var(--peach);border-radius:16px;padding:12px 16px;margin-top:12px}.askbox p{margin:0 0 10px}.askbox .btn{background:var(--card)}
+@media(max-width:700px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ body>header{padding:20px 0 16px}body>header .sub,.stat.x{display:none}body>header h1{font-size:26px;margin-bottom:12px}
+ .theme{top:-6px}.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:8px 12px;border-radius:12px}.stat b{font-size:19px}.stat span{font-size:12px;display:block;line-height:1.3}.stat .bar{height:6px;margin-top:4px}
+ #nav{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgb(45 38 64/.12)}
+ #nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0;min-height:54px;border-radius:12px;font-size:12px;line-height:1.2;background:none;color:var(--mute)}
+ #nav button[aria-pressed=true]{background:var(--lav);color:var(--ink)}
+ nav svg{display:block}nav .l{display:none}nav .s{display:inline}
+ .tools{padding:12px 0;gap:8px}.tools input[type=search]{flex:1 1 160px}.filtbtn{display:inline-block}.clearbtn{order:5;margin-left:auto}.stat .lg{display:none}
+ .filters{display:none}.filters.open{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex-basis:100%}.filters #fset{grid-column:1/-1}
+ .tools .refresh,.tools .chase{flex:1 1 auto;padding:8px 12px;font-size:15px}
+ .trayw{bottom:calc(63px + env(safe-area-inset-bottom))}
+}
+@media print{body{padding-bottom:0}#nav{display:none!important}}
 @media(prefers-reduced-motion:reduce){.holo,.holo.on{transform:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -256,20 +287,24 @@ span.holo{display:block}.yb-card .tag{z-index:2}
  <p class="sub">English Trainer Ultra Rares &amp; SIRs, Scarlet &amp; Violet era onward. Tap a card to see it big, tick it when it's yours.</p>
  <div class="stats" id="stats"></div>
  <nav id="nav">
-  <button data-v="binder" aria-pressed="true">Binder</button>
-  <button data-v="trainers" aria-pressed="false">Trainer pages</button>
-  <button data-v="prices" aria-pressed="false">Prices</button>
-  <button data-v="progress" aria-pressed="false">Progress</button>
-  <button data-v="layout" aria-pressed="false">Page preview</button>
-  <button data-v="shop" aria-pressed="false">Shopping list</button>
+  <button data-v="binder" aria-pressed="true" aria-label="Binder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18"/></svg><span class="l">Binder</span><span class="s">Binder</span></button>
+  <button data-v="trainers" aria-pressed="false" aria-label="Trainer pages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span class="l">Trainer pages</span><span class="s">Trainers</span></button>
+  <button data-v="prices" aria-pressed="false" aria-label="Prices"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span class="l">Prices</span><span class="s">Prices</span></button>
+  <button data-v="progress" aria-pressed="false" aria-label="Progress"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg><span class="l">Progress</span><span class="s">Progress</span></button>
+  <button data-v="layout" aria-pressed="false" aria-label="Page preview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg><span class="l">Page preview</span><span class="s">Pages</span></button>
+  <button data-v="shop" aria-pressed="false" aria-label="Shopping list"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.5 12h-13zM8 8a4 4 0 0 1 8 0"/></svg><span class="l">Shopping list</span><span class="s">Shop</span></button>
  </nav>
 </div></header>
 <main class="wrap">
  <div class="tools">
   <input type="search" id="q" placeholder="Search trainer, card or set" aria-label="Search">
+  <button class="btn filtbtn" id="filtbtn" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+  <div class="filters" id="filters">
   <select id="fset" aria-label="Set"><option value="">All sets</option></select>
   <select id="frar" aria-label="Rarity"><option value="">Ultra Rare &amp; SIR</option><option>Ultra Rare</option><option>SIR</option></select>
-  <select id="fown" aria-label="Owned"><option value="">All cards</option><option value="no">Still to get</option><option value="yes">Owned</option></select>
+  <select id="fown" aria-label="Owned"><option value="">All cards</option><option value="no">Still to get</option><option value="ordered">Ordered</option><option value="yes">Owned</option></select>
+  </div>
+  <button class="btn clearbtn" id="clearf" type="button">Clear filters</button>
   <button class="btn refresh" id="refresh">Refresh prices</button>
   <button class="btn chase" id="chase">Find my next chase</button>
   <span class="note" id="asof"></span>
@@ -278,10 +313,13 @@ span.holo{display:block}.yb-card .tag{z-index:2}
  <div id="chasebox"></div>
  <div id="view"></div>
  <section class="sync">
-  <h2 style="margin:0 0 4px;font-size:20px">Sync between devices</h2>
-  <p class="note" style="margin:0">Your ticks are saved in this browser. Copy your code here and paste it on another device to bring them over. The code also carries your page preview layout.</p>
-  <textarea id="code" aria-label="Sync code"></textarea>
-  <button class="btn" id="copy">Copy my code</button> <button class="btn" id="load">Load pasted code</button> <span class="note" id="syncmsg"></span>
+  <h2 style="margin:0 0 4px;font-size:20px">Backup and sync</h2>
+  <p class="note" style="margin:0 0 10px">Your ticks, orders, prices paid and page preview are saved only in this browser. Keep a backup file somewhere safe, or use a code to bring them to another device.</p>
+  <div class="syncbtns"><button class="btn" id="bkdown">Download backup</button><button class="btn" id="bkup">Restore from a file</button><button class="btn" id="undo" hidden>Undo last load</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
+  <textarea id="code" aria-label="Sync code" placeholder="Paste a sync code here"></textarea>
+  <div class="syncbtns"><button class="btn" id="copy">Copy my code</button><button class="btn" id="load">Load pasted code</button></div>
+  <div id="askbox"></div>
+  <p class="note" id="syncmsg" role="status" style="margin:8px 0 0"></p>
  </section>
 </main>
 <dialog id="big" aria-label="Card details"><button class="zclose" id="zclose" aria-label="Close">×</button><div id="zbody"></div></dialog>
@@ -299,26 +337,33 @@ const isNew=c=>c.added&&(Date.now()-new Date(c.added+'T12:00'))<NEW_DAYS*864e5;
 let ybSel=null; // trainer shown on the Trainer pages view, null = index
 let layout=[],firstRight=store.get('yb-first-right',true),realistic=false,sel=null;
 function p(c){return prices[c.id]||c}
+// What you paid and what's on its way: {cardId:{paid:12.5,ordered:'2026-12-23'}}
+let info=store.get('yb-info',{});
+const saveInfo=()=>store.set('yb-info',info);
+const paidOf=id=>info[id]?.paid??null,isOrd=id=>!owned.has(id)&&!!info[id]?.ordered,toBuy=c=>!owned.has(c.id)&&!isOrd(c.id);
+function setInfo(id,k,v){const o={...info[id]};if(v==null)delete o[k];else o[k]=v;if(Object.keys(o).length)info[id]=o;else delete info[id]}
+function setOwned(id,on){if(on){owned.add(id);setInfo(id,'ordered',null)}else owned.delete(id)}
+const isoDay=()=>new Date().toISOString().slice(0,10);
 // Official rarity symbols: Ultra Rare = two silver stars, Special Illustration Rare = two gold stars
 const STAR=g=>`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="url(#g-${g})" stroke="${g==='gold'?'#8a5a00':'#4d5568'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 function rar(r){const sir=r==='SIR';return `<span class="rar ${sir?'sir':'ur'}" title="${sir?'Special Illustration Rare, two gold stars':'Ultra Rare, two silver stars'}">${STAR(sir?'gold':'silver').repeat(2)}${sir?'SIR':'Ultra Rare'}</span>`}
 function filtered(){
  const q=$('#q').value.trim().toLowerCase(),fs=$('#fset').value,fr=$('#frar').value,fo=$('#fown').value;
- return cards.filter(c=>(!q||(c.trainer+' '+c.card+' '+c.set).toLowerCase().includes(q))&&(!fs||c.set===fs)&&(!fr||c.rarity===fr)&&(!fo||(fo==='yes')===owned.has(c.id))&&(!newOnly||isNew(c)));
+ return cards.filter(c=>(!q||(c.trainer+' '+c.card+' '+c.set).toLowerCase().includes(q))&&(!fs||c.set===fs)&&(!fr||c.rarity===fr)&&(!fo||(fo==='ordered'?isOrd(c.id):(fo==='yes')===owned.has(c.id)))&&(!newOnly||isNew(c)));
 }
 function stats(){
- const n=cards.length,o=cards.filter(c=>owned.has(c.id)).length,left=cards.filter(c=>!owned.has(c.id)).reduce((s,c)=>s+(p(c).avg||0),0);
+ const n=cards.length,o=cards.filter(c=>owned.has(c.id)).length,ord=cards.filter(c=>isOrd(c.id)).length,left=cards.filter(toBuy).reduce((s,c)=>s+(p(c).avg||0),0);
  const pct=n?Math.round(o/n*100):0;
  $('#stats').innerHTML=`<div class="stat"><b>${o} / ${n}</b><span>cards owned</span><div class="bar"><i style="width:${pct}%"></i></div></div>
- <div class="stat"><b>${pct}%</b><span>complete</span></div><div class="stat"><b>${n-o}</b><span>still to get</span></div>
- <div class="stat"><b>${eur(left)}</b><span>still to buy (Cardmarket avg)</span></div>`;
+ <div class="stat x"><b>${pct}%</b><span>complete</span></div><div class="stat x"><b>${n-o}</b><span>still to get${ord?`, ${ord} ordered`:''}</span></div>
+ <div class="stat"><b>${eur(left)}</b><span>still to buy<i class="lg"> (Cardmarket avg)</i></span></div>`;
  $('#asof').textContent=asOf?'Prices as of '+asOf:'';
 }
 function pocket(c){
  const own=owned.has(c.id),pr=p(c);
- return `<div class="pocket${own?' own':''}">${own?'<span class="holo">':''}<img loading="lazy" src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}">${own?'</span>':''}
+ return `<div class="pocket${own?' own':isOrd(c.id)?' ord':''}">${own?'<span class="holo">':''}<img loading="lazy" src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}">${own?'</span>':''}
  <div class="t">${esc(c.card)}</div><div class="m"><span>${esc(c.set)} · ${esc(c.num)}</span></div>
- <div class="m"><span>${rar(c.rarity)}${isNew(c)?' <span class="chip new">New</span>':''}</span><span>${eur(pr.avg)}</span></div>
+ <div class="m"><span>${rar(c.rarity)}${isNew(c)?' <span class="chip new">New</span>':''}${isOrd(c.id)?' <span class="chip ord">Ordered</span>':''}</span><span>${eur(pr.avg)}</span></div>
  <button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button></div>`;
 }
 function binder(list){
@@ -328,11 +373,13 @@ function binder(list){
   return `<section class="trainer${o===all.length?' done':''}"><h2>${esc(t)} <small>${o} of ${all.length}</small></h2><div class="grid">${cs.map(pocket).join('')}</div></section>`}).join('');
 }
 function pricesView(list){
- const cols=[['trainer','Trainer'],['card','Card'],['set','Set'],['num','No.'],['rarity','Rarity'],['avg','Avg € (30 days)',1],['trend','Trend €',1],['usd','Market $',1],['own','Owned']];
- const val=(c,k)=>k==='own'?(owned.has(c.id)?1:0):['avg','trend','usd'].includes(k)?(p(c)[k]??-1):k==='set'?setOrder.indexOf(c.set):String(c[k]).toLowerCase();
+ const cols=[['trainer','Trainer'],['card','Card'],['set','Set'],['num','No.'],['rarity','Rarity'],['avg','30-day avg €',1],['trend','Trend €',1],['usd','Market $',1],['paid','Paid €',1],['own','Status']];
+ const val=(c,k)=>k==='own'?(owned.has(c.id)?2:isOrd(c.id)?1:0):k==='paid'?(paidOf(c.id)??-1):['avg','trend','usd'].includes(k)?(p(c)[k]??-1):k==='set'?setOrder.indexOf(c.set):String(c[k]).toLowerCase();
  const rows=[...list].sort((a,b)=>{const x=val(a,sortKey),y=val(b,sortKey);return (x>y?1:x<y?-1:0)*sortDir});
- return `<div class="scroll"><table><thead><tr>${cols.map(([k,l,n])=>`<th class="${n?'n':''}" data-k="${k}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(c=>{const pr=p(c);
-  return `<tr class="${owned.has(c.id)?'own':''}"><td>${esc(c.trainer)}</td><td><a href="${esc(c.img)}/high.png" target="_blank" rel="noopener">${esc(c.card)}</a></td><td>${esc(c.set)}</td><td>${esc(c.num)}</td><td>${rar(c.rarity)}</td><td class="n">${eur(pr.avg)}</td><td class="n">${eur(pr.trend)}</td><td class="n">${usd(pr.usd)}</td><td>${owned.has(c.id)?'✓':''}</td></tr>`}).join('')}</tbody></table></div>`;
+ const pd=list.filter(c=>paidOf(c.id)!=null&&(owned.has(c.id)||isOrd(c.id))),tot=pd.reduce((t,c)=>t+paidOf(c.id),0),now=pd.reduce((t,c)=>t+(p(c).avg||0),0);
+ const box=pd.length?`<div class="paidbox"><b>${eur(tot)} paid</b> <span class="note">for ${pd.length} card${pd.length===1?'':'s'}, now averaging ${eur(now)} on Cardmarket</span></div>`:'';
+ return box+`<div class="scroll"><table><thead><tr>${cols.map(([k,l,n])=>`<th class="${n?'n':''}" data-k="${k}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(c=>{const pr=p(c);
+  return `<tr class="${owned.has(c.id)?'own':''}"><td>${esc(c.trainer)}</td><td><a href="${esc(c.img)}/high.png" target="_blank" rel="noopener">${esc(c.card)}</a></td><td>${esc(c.set)}</td><td>${esc(c.num)}</td><td>${rar(c.rarity)}</td><td class="n">${eur(pr.avg)}</td><td class="n">${eur(pr.trend)}</td><td class="n">${usd(pr.usd)}</td><td class="n">${eur(paidOf(c.id))}</td><td>${owned.has(c.id)?'✓ Owned':isOrd(c.id)?'Ordered':''}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 // Progress: one tile per set, with the set's official logo from TCGdex
 // Backup logos (pokemontcg.io / Scrydex) for sets where TCGdex has no logo file
@@ -341,7 +388,7 @@ function logoErr(im){const b=im.dataset.alt;if(b){im.dataset.alt='';im.src=b}els
 window.logoErr=logoErr;
 const ERAS=[['me','Mega Evolution era'],['sv','Scarlet & Violet era']];
 function setsView(){
- const m=new Map();cards.forEach(c=>{if(!m.has(c.set))m.set(c.set,{n:0,o:0,cost:0,c});const g=m.get(c.set);g.n++;if(owned.has(c.id))g.o++;else g.cost+=p(c).avg||0});
+ const m=new Map();cards.forEach(c=>{if(!m.has(c.set))m.set(c.set,{n:0,o:0,cost:0,c});const g=m.get(c.set);g.n++;if(owned.has(c.id))g.o++;else if(!isOrd(c.id))g.cost+=p(c).avg||0});
  const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const tile=s=>{const g=m.get(s),pc=Math.round(g.o/g.n*100),logo=g.c.img.replace(/\/[^/]+$/,'')+'/logo.png',done=g.o===g.n;
   const when=new Date(g.c.release+'T12:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
@@ -349,7 +396,8 @@ function setsView(){
   <div class="body"><div class="nm"><b>${esc(s)}</b><span>${esc(when)}</span></div>
   <div class="bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(s)} complete"><i style="width:${pc}%"></i></div>
   <div class="pc"><span>${pc}% complete</span><span>${g.n-g.o} to go</span></div>
-  <dl><div><dt>Cards</dt><dd>${g.n}</dd></div><div><dt>Owned</dt><dd>${g.o}</dd></div><div><dt>To complete</dt><dd>${eur(g.cost)}</dd></div></dl></div></article>`};
+  <dl><div><dt>Cards</dt><dd>${g.n}</dd></div><div><dt>Owned</dt><dd>${g.o}</dd></div><div><dt>To complete</dt><dd>${eur(g.cost)}</dd></div></dl>
+  <button class="open" data-openset="${esc(s)}" aria-label="${done?`See all ${esc(s)} cards`:`See ${g.n-g.o} missing from ${esc(s)}`}">${done?'See all cards':`See ${g.n-g.o} missing`}</button></div></article>`};
  const newest=setOrder.filter(s=>m.has(s)).reverse();
  return `<div class="eras">${ERAS.map(([k,label])=>{const ss=newest.filter(s=>m.get(s).c.id.startsWith(k));if(!ss.length)return '';
   const n=ss.reduce((a,s)=>a+m.get(s).n,0),o=ss.reduce((a,s)=>a+m.get(s).o,0),cost=ss.reduce((a,s)=>a+m.get(s).cost,0);
@@ -369,6 +417,8 @@ function newNotice(){
 }
 function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+ document.body.toggleAttribute('data-nofilter',view==='progress'||(view==='trainers'&&!!ybSel));
+ const nf=['fset','frar','fown'].filter(i=>$('#'+i).value).length;$('#filtbtn').textContent=nf?`Filters (${nf})`:'Filters';$('#clearf').classList.toggle('on',!!(nf||$('#q').value.trim()));
  const list=filtered();
  const tr=$('#tray'),ts=tr?[tr.scrollTop,tr.scrollLeft]:null;
  $('#view').innerHTML=view==='trainers'?trainersView(list):view==='shop'?shopView(list):view==='layout'?layoutView(list):view==='prices'?pricesView(list):view==='progress'?setsView():binder(list);
@@ -376,20 +426,22 @@ function render(){
  const tr2=$('#tray');if(tr2&&ts){tr2.scrollTop=ts[0];tr2.scrollLeft=ts[1]}
 }
 function saveOwned(){store.set('yb-owned',[...owned])}
+const dayName=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 async function refresh(btn=$('#refresh'),label='Refresh prices'){
  if(busy)return false;busy=true;const todo=cards.filter(c=>!owned.has(c.id));let done=0,fail=0,i=0;
  btn.disabled=true;
  async function worker(){while(i<todo.length){const c=todo[i++];
-  try{const r=await fetch('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(c.id));const j=await r.json();
+  try{const r=await fetch('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(c.id));if(!r.ok)throw 0;const j=await r.json();
    const cm=j.pricing?.cardmarket||{},tp=j.pricing?.tcgplayer||{};const u=Object.values(tp).find(v=>v&&typeof v==='object'&&v.marketPrice);
    const num=v=>typeof v==='number'&&v>0?v:null,prev=p(c).avg;
-   if(num(cm.avg30)){addHist(c.id,cm.avg30);prices[c.id]={avg:cm.avg30,trend:num(cm.trend),usd:u?u.marketPrice:p(c).usd,a1:num(cm.avg1),a7:num(cm.avg7),tLow:u?num(u.lowPrice):null,tpId:u?u.productId:null,prev}}else fail++;
+   if(num(cm.avg30)){addHist(c.id,cm.avg30);prices[c.id]={avg:cm.avg30,trend:num(cm.trend),usd:u?u.marketPrice:p(c).usd,a1:num(cm.avg1),a7:num(cm.avg7),tLow:u?num(u.lowPrice):null,tpId:u?u.productId:null,prev,at:Date.now()}}else fail++;
   }catch(e){fail++}
   done++;btn.textContent=`Refreshing ${done} / ${todo.length}`;}}
  await Promise.all(Array.from({length:6},worker));
- const d=new Date();asOf=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
- store.set('yb-prices',{asOf,prices});saveHist();btn.textContent=label;btn.disabled=false;busy=false;
- render();$('#asof').textContent=`Prices as of ${asOf}. Updated ${todo.length-fail} cards you don't own`+(fail?`, ${fail} couldn't be reached`:'');
+ btn.textContent=label;btn.disabled=false;busy=false;
+ if(todo.length&&fail===todo.length){render();$('#asof').textContent=`Couldn't update prices. Still showing prices${asOf?' from '+asOf:' you had'}. Check your connection and try again.`;return false}
+ asOf=dayName(new Date());store.set('yb-prices',{asOf,prices});saveHist();
+ render();$('#asof').textContent=`Prices as of ${asOf}. Updated ${todo.length-fail} cards you don't own`+(fail?`, ${fail} couldn't be updated`:'');
  return true;
 }
 // ---- Page preview: 9-pocket binder pages with drag and drop ----
@@ -448,7 +500,7 @@ function endDrag(drop){
 function startDrag(){
  const g=document.createElement('img');g.className='ghost';g.src=drag.img.src;g.alt='';document.body.appendChild(g);drag.ghost=g;
  document.body.classList.add('dragging');moveGhost();
- const scroll=()=>{if(!drag||!drag.ghost)return;const m=60,y=drag.y;if(y<m)scrollBy(0,-14);else if(y>innerHeight-m)scrollBy(0,14);
+ const scroll=()=>{if(!drag||!drag.ghost)return;const m=60,y=drag.y;if(y<m)scrollBy(0,-14);else if(y>innerHeight-m-(innerWidth<=700?64:0))scrollBy(0,14);
   const tr=$('#tray');if(tr){const r=tr.getBoundingClientRect();if(drag.y>r.top&&drag.y<r.bottom){if(drag.y<r.top+30)tr.scrollTop-=10;else if(drag.y>r.bottom-30)tr.scrollTop+=10}}
   requestAnimationFrame(scroll)};requestAnimationFrame(scroll);
 }
@@ -516,13 +568,13 @@ function trainersView(list){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ybf]');if(!b)return;ybFilter=b.dataset.ybf;render()});
 function trainerPage(t){
  const names=trainerNames(),i=names.indexOf(t),prev=names[(i-1+names.length)%names.length],next=names[(i+1)%names.length];
- const cs=cards.filter(c=>c.trainer===t).sort(byRelease),o=cs.filter(c=>owned.has(c.id)).length,cost=cs.filter(c=>!owned.has(c.id)).reduce((s,c)=>s+(p(c).avg||0),0);
+ const cs=cards.filter(c=>c.trainer===t).sort(byRelease),o=cs.filter(c=>owned.has(c.id)).length,cost=cs.filter(toBuy).reduce((s,c)=>s+(p(c).avg||0),0);
  const y1=year(cs[0]),y2=year(cs[cs.length-1]);
  return `<div class="yb-top"><button class="btn" data-trainer="">← All trainers</button><span><button class="btn" data-trainer="${esc(prev)}" aria-label="Previous trainer, ${esc(prev)}">‹ ${esc(prev)}</button> <button class="btn" data-trainer="${esc(next)}" aria-label="Next trainer, ${esc(next)}">${esc(next)} ›</button></span></div>
  <article class="yb-page"><div class="yb-head${o===cs.length?' done':''}"><img src="${esc(portrait(cs))}" alt=""><div><h2>${esc(t)}${o===cs.length?`<span class="yb-stamp">${CHECK.replace('<svg','<svg width="14" height="14"')}Complete</span>`:''}</h2>
  <p>${cs.length} card${cs.length>1?'s':''}, ${y1===y2?y1:y1+' to '+y2} · ${o} owned${o===cs.length?', page complete!':`, ${cs.length-o} to go (${eur(cost)})`}</p>
  <div class="bar" style="max-width:260px"><i style="width:${Math.round(o/cs.length*100)}%"></i></div></div></div>
- <div class="yb-cards">${cs.map(c=>{const own=owned.has(c.id);return `<div class="yb-card ${own?'own':'miss'}"><div class="ph${own?' holo':''}"><img loading="lazy" src="${esc(c.img)}/high.png" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}${own?'':', not owned yet'}"><span class="tag">${own?'✓ Owned':'Missing'}</span></div>
+ <div class="yb-cards">${cs.map(c=>{const own=owned.has(c.id);return `<div class="yb-card ${own?'own':isOrd(c.id)?'miss ord':'miss'}"><div class="ph${own?' holo':''}"><img loading="lazy" src="${esc(c.img)}/high.png" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}${own?'':', not owned yet'}"><span class="tag">${own?'✓ Owned':isOrd(c.id)?'Ordered':'Missing'}</span></div>
   <div class="t">${esc(c.card)}</div><div class="m"><span>${esc(c.set)} · ${esc(c.num)}</span>${rar(c.rarity)}</div>
   <div class="m"><span>${esc(new Date(c.release+'T12:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}))}</span><span>${eur(p(c).avg)}</span></div>
   <button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button></div>`}).join('')}</div></article>`;
@@ -535,22 +587,22 @@ let basket=new Set(store.get('yb-basket',[])),maxPrice=store.get('yb-shop-max',n
 const saveBasket=()=>store.set('yb-basket',[...basket]);
 const cmLink=c=>'https://www.cardmarket.com/en/Pokemon/Products/Search?searchString='+encodeURIComponent(c.card+' '+c.num.split('/')[0]);
 function shopList(list){
- const todo=list.filter(c=>!owned.has(c.id)&&(maxPrice==null||(p(c).avg??0)<=maxPrice));
+ const todo=list.filter(c=>toBuy(c)&&(maxPrice==null||(p(c).avg??0)<=maxPrice));
  const m=new Map();setOrder.slice().reverse().forEach(s=>m.set(s,[]));todo.forEach(c=>m.get(c.set).push(c));
  const by=k=>(a,b)=>k==='price'?(p(b).avg??0)-(p(a).avg??0):parseInt(a.num)-parseInt(b.num);
  return [...m].filter(([,cs])=>cs.length).map(([s,cs])=>[s,cs.sort(by(shopSort))]);
 }
 function shopView(list){
  const groups=shopList(list),all=groups.flatMap(g=>g[1]),sum=cs=>cs.reduce((t,c)=>t+(p(c).avg||0),0),sumU=cs=>cs.reduce((t,c)=>t+(p(c).usd||0),0);
- const got=all.filter(c=>basket.has(c.id)),filt=list.length<cards.length||maxPrice!=null;
+ const got=all.filter(c=>basket.has(c.id)),filt=list.length<cards.length||maxPrice!=null,ord=cards.filter(c=>isOrd(c.id));
  const head=`<div class="shophead"><div class="tot">${eur(sum(all))} <small>${all.length} missing card${all.length===1?'':'s'}${filt?' (filtered)':''} · about ${usd(sumU(all))} on TCGplayer</small></div>
   ${got.length?`<div class="tot">${eur(sum(got))} <small>in basket, ${got.length} card${got.length===1?'':'s'}</small></div>`:''}
   <label>Up to €<input type="number" id="shopmax" min="0" step="1" inputmode="decimal" value="${maxPrice??''}" placeholder="any" aria-label="Maximum price per card in euros"></label>
   <label>Sort <select id="shopsort" aria-label="Sort cards within each set"><option value="num"${shopSort==='num'?' selected':''}>Set number</option><option value="price"${shopSort==='price'?' selected':''}>Most expensive first</option></select></label>
   <button class="btn" id="shopcopy">Copy list</button><button class="btn" id="shopprint">Print</button>
-  ${got.length?`<button class="btn" id="shopmark">${markArm>Date.now()?'Tap again to confirm':`Mark ${got.length} in basket as owned`}</button><button class="btn" id="shopclear">Empty basket</button>`:''}
-  <span class="note" id="shopmsg" style="flex-basis:100%">Cards you don't own, newest set first, at the Cardmarket 30-day average. Tick a card when it goes in your basket, then mark the basket as owned when you're home. The search, set and rarity filters above apply here too.</span></div>`;
- if(!groups.length)return head+`<div class="empty">${cards.every(c=>owned.has(c.id))?'Nothing left to buy. The binder is complete!':'No missing cards match.'}</div>`;
+  ${got.length?`<button class="btn" id="shopmark">${markArm>Date.now()?'Tap again to confirm':`Mark ${got.length} in basket as owned`}</button><button class="btn" id="shopord">Mark as ordered</button><button class="btn" id="shopclear">Empty basket</button>`:''}
+  <span class="note" id="shopmsg" style="flex-basis:100%">Cards you don't own, newest set first, at the Cardmarket 30-day average. Tick a card when it goes in your basket, then mark the basket as owned when you're home. The search, set and rarity filters above apply here too.${ord.length?` ${ord.length} ordered card${ord.length===1?' is':'s are'} on the way and left out of this list.`:''}</span></div>`;
+ if(!groups.length)return head+`<div class="empty">${cards.every(c=>owned.has(c.id))?'Nothing left to buy. The binder is complete!':cards.every(c=>!toBuy(c))?'Nothing left to buy. The rest are on their way.':'No missing cards match.'}</div>`;
  return head+groups.map(([s,cs])=>`<section class="shopset"><h2>${esc(s)} <small>${cs.length} card${cs.length===1?'':'s'} · ${eur(sum(cs))}</small></h2>${cs.map(c=>{const pr=p(c),b=basket.has(c.id);
   return `<div class="sitem${b?' got':''}"><input type="checkbox" data-bk="${esc(c.id)}"${b?' checked':''} aria-label="${esc(c.card)} ${esc(c.num)} in basket"><img loading="lazy" src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}">
   <div><div class="t">${esc(c.card)}</div><div class="m">${esc(c.num)} ${rar(c.rarity)}<a href="${esc(cmLink(c))}" target="_blank" rel="noopener">Cardmarket</a></div></div>
@@ -571,7 +623,8 @@ document.addEventListener('click',async e=>{
  if(view!=='shop')return;const t=e.target;
  if(t.id==='shopprint')print();
  if(t.id==='shopclear'){basket.clear();saveBasket();render()}
- if(t.id==='shopmark'){if(markArm>Date.now()){basket.forEach(id=>owned.add(id));basket.clear();markArm=0;saveOwned();saveBasket()}else markArm=Date.now()+4000;render()}
+ if(t.id==='shopmark'){if(markArm>Date.now()){shopList(filtered()).flatMap(g=>g[1]).filter(c=>basket.has(c.id)).forEach(c=>{setOwned(c.id,true);basket.delete(c.id)});markArm=0;saveOwned();saveInfo();saveBasket()}else markArm=Date.now()+4000;render()}
+ if(t.id==='shopord'){shopList(filtered()).flatMap(g=>g[1]).filter(c=>basket.has(c.id)).forEach(c=>{setInfo(c.id,'ordered',isoDay());basket.delete(c.id)});saveInfo();saveBasket();render()}
  if(t.id==='shopcopy'){const txt=shopText();try{await navigator.clipboard.writeText(txt);$('#shopmsg').textContent='Copied. Paste it into a note or message.'}catch(err){$('#shopmsg').textContent="Couldn't copy here, try Print instead."}}
 });
 const pct=v=>Math.round(v*100)+'%';
@@ -590,8 +643,8 @@ function signals(c){
  return {c,pr,score,rank:score*Math.sqrt(pr.avg),why,now};
 }
 function showChase(){
- const list=cards.filter(c=>!owned.has(c.id)).map(signals).filter(Boolean).sort((a,b)=>b.rank-a.rank).slice(0,6);
- const head=`<h2>Chase next <button id="closechase" aria-label="Hide">Hide</button></h2><p class="note" style="margin:0">Cards you don't own that are selling below their usual price right now, biggest opportunities first. Based on Cardmarket and TCGplayer, the two biggest card markets.</p>`;
+ const list=cards.filter(toBuy).map(signals).filter(Boolean).sort((a,b)=>b.rank-a.rank).slice(0,6);
+ const head=`<h2>Chase next <button id="closechase" aria-label="Hide">Hide</button></h2><p class="note" style="margin:0">Cards you still need to buy that are selling below their usual price right now, biggest opportunities first. Based on Cardmarket and TCGplayer, the two biggest card markets.</p>`;
  $('#chasebox').innerHTML=`<section class="chasebox">${head}${list.length?`<div class="picks">${list.map((s,i)=>{const c=s.c,q=encodeURIComponent(c.card+' '+c.num.split('/')[0]);
   return `<div class="pick"><img src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}"><div><div class="rank">#${i+1} pick</div><div class="t">${esc(c.card)}</div><div class="m">${esc(c.set)} · ${esc(c.num)} ${rar(c.rarity)}</div>
   <div class="pr">${eur(s.now)} <s>${eur(s.pr.avg)}</s></div><div class="m">selling now, usually</div><ul>${s.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
@@ -600,41 +653,103 @@ function showChase(){
 }
 async function chase(){const b=$('#chase');if(await refresh(b,'Find my next chase'))showChase()}
 document.addEventListener('click',e=>{
- const t=e.target.closest('.tick');if(t){const id=t.dataset.id;owned.has(id)?owned.delete(id):owned.add(id);saveOwned();render();if($('#big').open)drawZoom();return}
+ const t=e.target.closest('.tick');if(t){const id=t.dataset.id;setOwned(id,!owned.has(id));saveOwned();saveInfo();render();if($('#big').open)drawZoom();return}
+ const ob=e.target.closest('.ordbtn');if(ob){const id=ob.dataset.id;setInfo(id,'ordered',isOrd(id)?null:isoDay());if(isOrd(id)){basket.delete(id);saveBasket()}saveInfo();render();drawZoom();return}
+ const os=e.target.closest('[data-openset]');if(os){const st=os.dataset.openset;clearFilters();$('#fset').value=st;if(cards.some(c=>c.set===st&&!owned.has(c.id)))$('#fown').value='no';view='binder';setHash();render();scrollTo(0,0);return}
+ if(e.target.id==='clearf'){clearFilters();render();return}
+ if(e.target.id==='filtbtn'){const o=$('#filters').classList.toggle('open');e.target.setAttribute('aria-expanded',o);return}
  const im=e.target.closest('img[data-big]');if(im&&!im.closest('#big')){openZoom(im.dataset.id);return}
  if(e.target.id==='big'||e.target.id==='zclose')$('#big').close();
  if(e.target.id==='closechase'){$('#chasebox').innerHTML='';return}
- const th=e.target.closest('th[data-k]');if(th){const k=th.dataset.k;sortDir=sortKey===k?-sortDir:(['avg','trend','usd'].includes(k)?-1:1);sortKey=k;render();return}
- const nb=e.target.closest('#nav button');if(nb){view=nb.dataset.v;if(view==='trainers')ybSel=null;setHash();render()}
+ const th=e.target.closest('th[data-k]');if(th){const k=th.dataset.k;sortDir=sortKey===k?-sortDir:(['avg','trend','usd','paid'].includes(k)?-1:1);sortKey=k;render();return}
+ const nb=e.target.closest('#nav button');if(nb){view=nb.dataset.v;if(view==='trainers')ybSel=null;setHash();render();scrollTo(0,0)}
 });
+function clearFilters(){['q','fset','frar','fown'].forEach(i=>$('#'+i).value='');newOnly=false}
 ['q','fset','frar','fown'].forEach(id=>$('#'+id).addEventListener('input',render));
 $('#refresh').addEventListener('click',()=>refresh());
 $('#chase').addEventListener('click',chase);
-$('#copy').addEventListener('click',async()=>{const code=btoa(JSON.stringify({o:[...owned],l:layout}));$('#code').value=code;try{await navigator.clipboard.writeText(code);$('#syncmsg').textContent='Copied.'}catch(e){$('#syncmsg').textContent='Code is in the box, copy it from there.'}});
-$('#load').addEventListener('click',()=>{try{const d=JSON.parse(atob($('#code').value.trim())),ids=Array.isArray(d)?d:d&&d.o;if(!Array.isArray(ids))throw 0;const valid=new Set(cards.map(c=>c.id));owned=new Set(ids.filter(i=>valid.has(i)));saveOwned();if(Array.isArray(d&&d.l)){layout=d.l.map(i=>valid.has(i)?i:null);saveLayout()}render();$('#syncmsg').textContent=`Loaded ${owned.size} owned cards`+(Array.isArray(d&&d.l)?` and your page layout.`:'.')}catch(e){$('#syncmsg').textContent="That code doesn't look right."}});
+// ---- Backup and sync: a code or a file, with merge or replace, and undo ----
+const snapshot=()=>({o:[...owned],l:layout,i:info});
+const say=t=>{$('#syncmsg').textContent=t};
+let incoming=null;
+// Accepts today's codes and files, and the older ones: a plain list of ids, or {o,l}
+function readBackup(d){
+ const o=Array.isArray(d)?d:d&&d.o;if(!Array.isArray(o))throw new Error('not a backup');
+ const ok=i=>byId.has(i),i={};
+ for(const [id,v] of Object.entries(d.i&&typeof d.i==='object'?d.i:{}))if(ok(id)&&v&&typeof v==='object'){const e={};
+  if(typeof v.paid==='number'&&isFinite(v.paid)&&v.paid>=0)e.paid=v.paid;if(/^\d{4}-\d\d-\d\d$/.test(v.ordered))e.ordered=v.ordered;if(Object.keys(e).length)i[id]=e}
+ const seen=new Set();
+ return {o:[...new Set(o.filter(ok))],l:Array.isArray(d.l)?d.l.map(x=>ok(x)&&!seen.has(x)&&seen.add(x)?x:null):null,i:Array.isArray(d)||!d.i?null:i};
+}
+function apply(d){
+ owned=new Set(d.o);if(d.l)layout=d.l;if(d.i)info=d.i;owned.forEach(id=>setInfo(id,'ordered',null));sel=null;
+ saveOwned();saveLayout();saveInfo();render();
+}
+function merged(d){
+ const i={};for(const id of new Set([...Object.keys(d.i||{}),...Object.keys(info)]))i[id]={...(d.i||{})[id],...info[id]};
+ return {o:[...new Set([...owned,...d.o])],l:layout.some(Boolean)?null:d.l,i};
+}
+const nCards=n=>`${n} owned card${n===1?'':'s'}`;
+function offer(d){
+ incoming=d;const add=d.o.filter(i=>!owned.has(i)).length,lose=[...owned].filter(i=>!d.o.includes(i)).length;
+ if(store.get('yb-owned',null)===null&&!layout.some(Boolean)&&!Object.keys(info).length)return finish('replace');
+ say('');$('#askbox').innerHTML=`<div class="askbox" role="group" aria-label="Merge or replace"><p><b>This has ${nCards(d.o.length)}. This device has ${owned.size}.</b><br>
+ Merge keeps everything here and adds ${add} more. Replace makes this device match it${lose?`, which removes ${lose} tick${lose===1?'':'s'} you have here`:''}.</p>
+ <div class="syncbtns"><button class="btn" data-in="merge">Merge</button><button class="btn" data-in="replace">Replace</button><button class="btn" data-in="cancel">Cancel</button></div></div>`;
+ $('#askbox [data-in=merge]').focus();
+}
+function finish(how){
+ const d=incoming;incoming=null;$('#askbox').innerHTML='';if(!d)return;if(how==='cancel'){say('Nothing was changed.');return}
+ store.set('yb-undo',snapshot());apply(how==='merge'?merged(d):d);showUndo();say(`Done. This device now has ${nCards(owned.size)}.`);
+}
+const showUndo=()=>{$('#undo').hidden=!store.get('yb-undo',null)};
+$('#askbox').addEventListener('click',e=>{const b=e.target.closest('[data-in]');if(b)finish(b.dataset.in)});
+$('#undo').addEventListener('click',()=>{const u=store.get('yb-undo',null);if(!u)return;apply(readBackup(u));store.set('yb-undo',null);showUndo();say(`Undone. This device is back to ${nCards(owned.size)}.`)});
+$('#copy').addEventListener('click',async()=>{const code=btoa(JSON.stringify(snapshot()));$('#code').value=code;try{await navigator.clipboard.writeText(code);say('Copied.')}catch(e){say('Code is in the box, copy it from there.')}});
+$('#load').addEventListener('click',()=>{try{offer(readBackup(JSON.parse(atob($('#code').value.trim()))))}catch(e){say("That code doesn't look right. Nothing was changed.")}});
+$('#bkdown').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'yearbook-binder',saved:new Date().toISOString(),...snapshot()})],{type:'application/json'}));
+ a.download=`yearbook-binder-backup-${isoDay()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);say('Backup downloaded. Keep it somewhere safe, such as your cloud drive.')});
+$('#bkup').addEventListener('click',()=>$('#bkfile').click());
+$('#bkfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{offer(readBackup(JSON.parse(await f.text())))}catch(err){say("That file isn't a binder backup. Nothing was changed.")}});
 // ---- Card zoom: big picture, live prices and your saved price history ----
 let zId=null,hist=store.get('yb-hist',{}),pricesAsOfISO='';const live={};
-const today=()=>new Date().toISOString().slice(0,10);
-function addHist(id,v){const h=hist[id]||(hist[id]=[]),d=today(),last=h[h.length-1];if(last&&last[0]===d)last[1]=v;else h.push([d,v]);if(h.length>120)h.splice(0,h.length-120)}
+function addHist(id,v){const h=hist[id]||(hist[id]=[]),d=isoDay(),last=h[h.length-1];if(last&&last[0]===d)last[1]=v;else h.push([d,v]);if(h.length>120)h.splice(0,h.length-120)}
 const saveHist=()=>store.set('yb-hist',hist);
 const dshort=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}),dlong=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-function histPoints(c){const m=new Map();if(pricesAsOfISO&&c.avg!=null)m.set(pricesAsOfISO,c.avg);(hist[c.id]||[]).forEach(([d,v])=>m.set(d,v));return [...m].sort((a,b)=>a[0].localeCompare(b[0]))}
+function histPoints(c){const m=new Map();if(pricesAsOfISO&&c.avg!=null)m.set(pricesAsOfISO,c.avg);(hist[c.id]||[]).forEach(([d,v])=>m.set(d,v));if(daily)daily.dates.forEach((d,i)=>{const v=daily.avg[c.id]?.[i];if(v!=null)m.set(d,v)});return [...m].sort((a,b)=>a[0].localeCompare(b[0]))}
 function chart(c){
  const pts=histPoints(c);
- if(pts.length<2)return `<p class="note">${pts.length?`Saved price: ${eur(pts[0][1])} on ${esc(dlong(pts[0][0]))}. `:''}A line appears here once there are two days of prices. Each Refresh prices, or opening this card, adds today's Cardmarket 30-day average.</p>`;
+ if(pts.length<2)return `<p class="note">${pts.length?`Saved price: ${eur(pts[0][1])} on ${esc(dlong(pts[0][0]))}. `:''}A line appears here once there are two days of prices. They are saved automatically every day.</p>`;
  const W=420,H=150,L=46,R=10,T=10,B=24,t=pts.map(([d])=>+new Date(d+'T12:00')),v=pts.map(q=>q[1]);
  let lo=Math.min(...v),hi=Math.max(...v);const pad=(hi-lo)*.15||hi*.1||1;lo=Math.max(0,lo-pad);hi+=pad;
  const x=i=>L+(t[i]-t[0])/((t[t.length-1]-t[0])||1)*(W-L-R),y=q=>T+(hi-q)/(hi-lo)*(H-T-B);
  const line=pts.map((q,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(q[1]).toFixed(1)}`).join('');
  const grid=[lo,(lo+hi)/2,hi].map(g=>`<line class="gd" x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}"/><text x="${L-6}" y="${y(g)+4}" text-anchor="end">€${hi-lo<6?g.toFixed(2):Math.round(g)}</text>`).join('');
- const dots=pts.map((q,i)=>`<circle class="hit" r="12" cx="${x(i)}" cy="${y(q[1])}" data-tip="${esc(dlong(q[0]))}: ${esc(eur(q[1]))}"><title>${esc(dlong(q[0]))}: ${esc(eur(q[1]))}</title></circle><circle class="dt" r="4" cx="${x(i)}" cy="${y(q[1])}"/>`).join('');
+ const dots=pts.map((q,i)=>`<circle class="hit" r="12" cx="${x(i)}" cy="${y(q[1])}" data-tip="${esc(dlong(q[0]))}: ${esc(eur(q[1]))}"><title>${esc(dlong(q[0]))}: ${esc(eur(q[1]))}</title></circle><circle class="dt${pts.length>31?' many':''}" r="4" cx="${x(i)}" cy="${y(q[1])}"/>`).join('');
  const first=pts[0][1],last=pts[pts.length-1][1],ch=(last-first)/first;
  return `<div class="zchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cardmarket 30-day average from ${esc(dlong(pts[0][0]))} to ${esc(dlong(pts[pts.length-1][0]))}, ${esc(eur(first))} to ${esc(eur(last))}">${grid}
  <path class="ar" d="${line}L${x(pts.length-1)},${H-B}L${L},${H-B}Z"/><path class="ln" d="${line}"/>${dots}
  <text x="${L}" y="${H-6}">${esc(dshort(pts[0][0]))}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${esc(dshort(pts[pts.length-1][0]))}</text></svg>
  <div class="ztip" id="ztip">${ch?`${ch>0?'▲ Up':'▼ Down'} ${esc(eur(Math.abs(last-first)))} (${Math.abs(ch*100).toFixed(1)}%) since ${esc(dshort(pts[0][0]))}`:'No change since '+esc(dshort(pts[0][0]))} <span class="note">(Cardmarket 30-day average, ${pts.length} saved days)</span></div></div>`;
 }
+// ---- Daily prices: saved every morning by a GitHub Action on the price-data branch ----
+const DATA='https://raw.githubusercontent.com/TimothyPaw/yearbook-binder/price-data/';
+let daily=null,dailyAsked=false;
+async function loadHistory(){
+ if(dailyAsked)return;dailyAsked=true;
+ try{const r=await fetch(DATA+'history.json');if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.dates)||!j.avg)throw 0;daily=j;if($('#big').open)drawZoom()}catch(e){dailyAsked=false}
+}
+async function loadDaily(){
+ try{const r=await fetch(DATA+'prices.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json(),at=Date.parse(j.updated);if(!at||!j.prices)return;
+  let used=0;for(const [id,v] of Object.entries(j.prices))if(byId.has(id)&&v.avg&&(prices[id]?.at||0)<at){prices[id]={...v,prev:prices[id]?.prev,at};used++}
+  if(!used||busy)return;
+  asOf=dayName(new Date(Math.max(at,...cards.map(c=>prices[c.id]?.at||0))));store.set('yb-prices',{asOf,prices});
+  // Don't redraw under someone who is typing or dragging
+  if(!drag&&!document.activeElement?.matches('#view input'))render();else stats();
+ }catch(e){}
+}
 function drawZoom(){
+ const ae=document.activeElement,typing=ae&&ae.id==='paid'?[ae.value,ae.selectionStart]:null;
  const c=byId.get(zId);if(!c)return;const own=owned.has(c.id),pr=p(c),L=live[c.id],cm=L&&L.cm||{},tp=L&&L.tp||{};
  const img=`<img src="${esc(c.img)}/high.png" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}">`,q=encodeURIComponent(c.card+' '+c.num.split('/')[0]);
  const tiles=[['30-day average',cm.avg30??pr.avg,eur],['Last 7 days',cm.avg7??pr.a7,eur],['Yesterday',cm.avg1??pr.a1,eur],['Trend',cm.trend??pr.trend,eur],['Cheapest listing',cm.low,eur],['TCGplayer market',tp.marketPrice??pr.usd,usd]].filter(t=>typeof t[1]==='number'&&t[1]>0);
@@ -644,13 +759,22 @@ function drawZoom(){
  <div class="zstats">${tiles.map(([l,v,f])=>`<div><b>${f(v)}</b><span>${l}</span></div>`).join('')}</div>
  <h3 style="margin:14px 0 4px;font-size:16px">Price history</h3>${chart(c)}
  <p class="links"><a href="https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=${q}" target="_blank" rel="noopener">Cardmarket</a><a href="${tp.productId?'https://www.tcgplayer.com/product/'+encodeURIComponent(tp.productId):'https://www.tcgplayer.com/search/pokemon/product?q='+q}" target="_blank" rel="noopener">TCGplayer</a></p>
- <button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button></div></div>`;
+ <label class="zpaid">Price paid € <input id="paid" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${paidOf(c.id)?.toFixed(2)??''}"> <span class="note" id="paidmsg" role="status"></span></label>
+ <div class="zact"><button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button>${own?'':`<button class="ordbtn" data-id="${esc(c.id)}" aria-pressed="${isOrd(c.id)}">${isOrd(c.id)?`Ordered ${esc(dshort(info[c.id].ordered))}`:'Mark ordered'}</button>`}</div></div></div>`;
+ if(typing){const i=$('#paid');i.value=typing[0];i.focus({preventScroll:true});i.setSelectionRange(typing[1],typing[1])}
 }
-async function openZoom(id){
- if(!byId.has(id))return;zId=id;drawZoom();if(!$('#big').open)$('#big').showModal();$('#big').scrollTop=0;
+$('#big').addEventListener('input',e=>{
+ if(e.target.id!=='paid')return;const t=e.target.value.trim().replace('€','').trim().replace(',','.'),v=t===''?null:Number(t),bad=t!==''&&(!/^\d*\.?\d*$/.test(t)||!isFinite(v)||t==='.');
+ $('#paidmsg').textContent=bad?'Use a number, such as 12.50':'';if(bad)return;setInfo(zId,'paid',v);saveInfo();
+});
+// The open card is a step in the browser history, so the phone's Back button closes it
+$('#big').addEventListener('close',()=>{if(history.state?.zoom)history.back();if(view==='prices')render()});
+addEventListener('popstate',e=>{const z=e.state?.zoom;if(z)openZoom(z,true);else if($('#big').open)$('#big').close()});
+async function openZoom(id,fromHistory){
+ if(!byId.has(id))return;zId=id;drawZoom();if(!$('#big').open){$('#big').showModal();if(!fromHistory)history.pushState({zoom:id},'')}$('#big').scrollTop=0;loadHistory();
  if(live[id]!==undefined)return;
  try{const j=await (await fetch('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(id))).json(),cm=j.pricing?.cardmarket||{},tp=Object.values(j.pricing?.tcgplayer||{}).find(v=>v&&typeof v==='object'&&v.marketPrice)||{};
-  live[id]={cm,tp};if(typeof cm.avg30==='number'&&cm.avg30>0){addHist(id,cm.avg30);saveHist()}}catch(e){live[id]=false}
+  if(!j.id)throw 0;live[id]={cm,tp};if(typeof cm.avg30==='number'&&cm.avg30>0){addHist(id,cm.avg30);saveHist()}}catch(e){live[id]=false}
  if(zId===id&&$('#big').open)drawZoom();
 }
 document.addEventListener('pointerover',e=>{const h=e.target.closest?.('.zchart .hit');if(h){$('#ztip').dataset.def??=$('#ztip').innerHTML;$('#ztip').textContent=h.dataset.tip;document.querySelectorAll('.zchart .dt.hot').forEach(d=>d.classList.remove('hot'));h.nextElementSibling.classList.add('hot')}});
@@ -691,7 +815,7 @@ fetch('cards.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  byId=new Map(cards.map(c=>[c.id,c]));{const seen=new Set();layout=store.get('yb-layout',[]).map(i=>byId.has(i)&&!seen.has(i)&&seen.add(i)?i:null)}
  const so=store.get('yb-owned',null);owned=new Set(so||cards.filter(c=>c.owned).map(c=>c.id));
  const sp=store.get('yb-prices',null);if(sp){prices=sp.prices||{};asOf=sp.asOf}else asOf=new Date(d.pricesAsOf+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
- readHash();render();
+ readHash();if(history.state?.zoom)history.replaceState(null,'');render();showUndo();loadDaily();
 }).catch(()=>{$('#view').innerHTML='<div class="empty">Couldn\'t load the card list.</div>'});
 }
 </script>

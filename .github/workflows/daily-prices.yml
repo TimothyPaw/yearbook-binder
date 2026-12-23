@@ -1,0 +1,54 @@
+name: Daily prices
+
+on:
+  schedule:
+    - cron: "23 5 * * *"   # every day, 05:23 UTC
+  workflow_dispatch:
+  push:                    # first run as soon as this is merged
+    branches: [main]
+    paths: [scripts/update_prices.py, .github/workflows/daily-prices.yml]
+
+permissions:
+  contents: write
+
+concurrency: daily-prices
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Prices live on their own branch, so main and the Pages site aren't rebuilt every day
+      - name: Get the price-data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          status=0
+          git ls-remote --exit-code --heads origin price-data > /dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
+            git fetch origin price-data
+            git worktree add -B price-data ../price-data origin/price-data
+          elif [ "$status" -eq 2 ]; then
+            git worktree add --detach ../price-data
+            cd ../price-data
+            git checkout --orphan price-data
+            git rm -rfq .
+          else
+            echo "Couldn't check the price-data branch." >&2
+            exit 1
+          fi
+
+      - name: Fetch today's prices
+        run: python3 scripts/update_prices.py ../price-data
+
+      - name: Save them
+        run: |
+          cd ../price-data
+          git add prices.json history.json
+          git commit -m "Prices for $(date -u +%F)"
+          git push origin price-data
