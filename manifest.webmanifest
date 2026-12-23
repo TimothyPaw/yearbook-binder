@@ -1,0 +1,13 @@
+{
+  "name": "Yearbook Binder",
+  "short_name": "Yearbook",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7ff",
+  "theme_color": "#cbbcf0",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

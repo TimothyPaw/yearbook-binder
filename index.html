@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yearbook Binder</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Yearbook">
 <meta name="theme-color" content="#cbbcf0" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#251e36" media="(prefers-color-scheme: dark)">
 <script>try{const t=JSON.parse(localStorage.getItem('yb-theme'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,9 +16,9 @@
    COLOUR and TYPE: lavender ground, mint for owned, peach for prices; Nunito
    LAYOUT: stats strip, toolbar, then binder pages / price table / progress */
 :root{color-scheme:light dark;
- --bg:light-dark(#faf7ff,#17141f);--card:light-dark(#ffffff,#221e2d);--ink:light-dark(#2d2640,#eee9fb);--mute:light-dark(#6f6787,#a9a1bf);
- --lav:light-dark(#ece4ff,#302845);--lav2:light-dark(#d9ccff,#463a66);--mint:light-dark(#d8f5e5,#1f3b2e);--mint2:light-dark(#2f8a5b,#8fe0b4);
- --peach:light-dark(#ffe6d6,#3d2a20);--peach2:light-dark(#b45a22,#ffb88c);--pink:light-dark(#ffe0ec,#3d2030);--line:light-dark(#e6e0f2,#332d42);
+ --bg:light-dark(#faf7ff,#17141f);--card:light-dark(#ffffff,#221e2d);--ink:light-dark(#2d2640,#eee9fb);--mute:light-dark(#625a7a,#a9a1bf);
+ --lav:light-dark(#ece4ff,#302845);--lav2:light-dark(#d9ccff,#463a66);--mint:light-dark(#d8f5e5,#1f3b2e);--mint2:light-dark(#23704a,#8fe0b4);
+ --peach:light-dark(#ffe6d6,#3d2a20);--peach2:light-dark(#9a4614,#ffb88c);--pink:light-dark(#ffe0ec,#3d2030);--line:light-dark(#e6e0f2,#332d42);
  --leather:light-dark(#cbbcf0,#3d3260);--leather2:light-dark(#b7a3e8,#2b2345);--stitch:light-dark(rgb(255 255 255/.75),rgb(214 200 255/.28));
  --ur:light-dark(#eceef5,#2a2d38);--ur2:light-dark(#4d5568,#c9cfdc);--sir:light-dark(#fff1c9,#3a2f17);--sir2:light-dark(#8a5a00,#ffd77a);
  --mx:50%;--my:35%;--rx:0deg;--ry:0deg}
@@ -255,6 +255,12 @@ body[data-nofilter] :is(#q,.filtbtn,.filters,.clearbtn){display:none!important}
 .zoom .ordbtn[aria-pressed=true]{background:var(--peach2);color:var(--card)}
 .zpaid{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-weight:700}.zpaid input{width:110px;background:var(--bg)}
 .paidbox{background:var(--card);border-radius:20px;padding:12px 16px;margin-bottom:16px}.paidbox b{font-size:18px}
+.psub{display:none}
+.trayw.none .tray{display:block;min-height:0;padding:0}.trayw.none .note{margin:0}
+.bkbox{background:var(--peach);border-radius:20px;padding:12px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bkbox p{margin:0;flex:1 1 240px}.bkbox .btn{min-height:44px;padding:8px 14px}
+@media(max-width:700px){.ptable :is(th,td):is(:nth-child(1),:nth-child(3),:nth-child(4),:nth-child(5)){display:none}.ptable td:nth-child(2){white-space:normal;min-width:150px}.psub{display:block;font-size:12px;color:var(--mute);line-height:1.5}}
+@media print{.bkbox{display:none}}
 .syncbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sync .btn{background:var(--lav)}
 .askbox{background:var(--peach);border-radius:16px;padding:12px 16px;margin-top:12px}.askbox p{margin:0 0 10px}.askbox .btn{background:var(--card)}
 @media(max-width:700px){
@@ -297,7 +303,7 @@ body[data-nofilter] :is(#q,.filtbtn,.filters,.clearbtn){display:none!important}
 </div></header>
 <main class="wrap">
  <div class="tools">
-  <input type="search" id="q" placeholder="Search trainer, card or set" aria-label="Search">
+  <input type="search" id="q" placeholder="Search name, set or number" aria-label="Search">
   <button class="btn filtbtn" id="filtbtn" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
   <div class="filters" id="filters">
   <select id="fset" aria-label="Set"><option value="">All sets</option></select>
@@ -309,12 +315,14 @@ body[data-nofilter] :is(#q,.filtbtn,.filters,.clearbtn){display:none!important}
   <button class="btn chase" id="chase">Find my next chase</button>
   <span class="note" id="asof"></span>
  </div>
+ <div id="bkbox"></div>
  <div id="newbox"></div>
  <div id="chasebox"></div>
  <div id="view"></div>
  <section class="sync">
   <h2 style="margin:0 0 4px;font-size:20px">Backup and sync</h2>
   <p class="note" style="margin:0 0 10px">Your ticks, orders, prices paid and page preview are saved only in this browser. Keep a backup file somewhere safe, or use a code to bring them to another device.</p>
+  <p class="note" id="safari" style="margin:0 0 10px" hidden><b>Using Safari?</b> It can clear this site's saved ticks if you don't visit for a while. On iPhone or iPad, download a backup, tap Share, then "Add to Home Screen", open the site from there and restore the backup.</p>
   <div class="syncbtns"><button class="btn" id="bkdown">Download backup</button><button class="btn" id="bkup">Restore from a file</button><button class="btn" id="undo" hidden>Undo last load</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
   <textarea id="code" aria-label="Sync code" placeholder="Paste a sync code here"></textarea>
   <div class="syncbtns"><button class="btn" id="copy">Copy my code</button><button class="btn" id="load">Load pasted code</button></div>
@@ -328,7 +336,9 @@ body[data-nofilter] :is(#q,.filtbtn,.filters,.clearbtn){display:none!important}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});const eur=v=>v==null?'–':'€'+fmt.format(v), usd=v=>v==null?'–':'$'+fmt.format(v);
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{const t=JSON.stringify(v);localStorage.setItem(k,t);if(k in seen)seen[k]=t}catch(e){}}};
+// What each shared key looked like when this tab last read or wrote it (see pull)
+const seen={'yb-owned':null,'yb-info':null,'yb-layout':null,'yb-basket':null};
 let cards=[],owned=new Set(),prices={},asOf='',view='binder',sortKey='avg',sortDir=-1,busy=false;
 const setOrder=[];
 const VIEWS=['binder','prices','progress','layout','shop','trainers'];
@@ -347,9 +357,16 @@ const isoDay=()=>new Date().toISOString().slice(0,10);
 // Official rarity symbols: Ultra Rare = two silver stars, Special Illustration Rare = two gold stars
 const STAR=g=>`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="url(#g-${g})" stroke="${g==='gold'?'#8a5a00':'#4d5568'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 function rar(r){const sir=r==='SIR';return `<span class="rar ${sir?'sir':'ur'}" title="${sir?'Special Illustration Rare, two gold stars':'Ultra Rare, two silver stars'}">${STAR(sir?'gold':'silver').repeat(2)}${sir?'SIR':'Ultra Rare'}</span>`}
+// Search ignores accents, dots and apostrophes. Short words and numbers match the start of a word, longer ones match anywhere.
+const words=t=>t.normalize('NFD').replace(/[\u0300-\u036f.'’]/g,'').toLowerCase().split(/[^a-z0-9/]+/).filter(Boolean);
+const cardWords=new Map();
+function hit(c,q){
+ let w=cardWords.get(c.id);if(!w)cardWords.set(c.id,w=words(`${c.trainer} ${c.card} ${c.set} ${c.num} ${c.rarity==='SIR'?'SIR special illustration rare':'Ultra Rare full art'}`));
+ return q.every(t=>w.some(x=>t.length<3||/^\d/.test(t)?x.startsWith(t):x.includes(t)));
+}
 function filtered(){
- const q=$('#q').value.trim().toLowerCase(),fs=$('#fset').value,fr=$('#frar').value,fo=$('#fown').value;
- return cards.filter(c=>(!q||(c.trainer+' '+c.card+' '+c.set).toLowerCase().includes(q))&&(!fs||c.set===fs)&&(!fr||c.rarity===fr)&&(!fo||(fo==='ordered'?isOrd(c.id):(fo==='yes')===owned.has(c.id)))&&(!newOnly||isNew(c)));
+ const q=words($('#q').value),fs=$('#fset').value,fr=$('#frar').value,fo=$('#fown').value;
+ return cards.filter(c=>(!q.length||hit(c,q))&&(!fs||c.set===fs)&&(!fr||c.rarity===fr)&&(!fo||(fo==='ordered'?isOrd(c.id):(fo==='yes')===owned.has(c.id)))&&(!newOnly||isNew(c)));
 }
 function stats(){
  const n=cards.length,o=cards.filter(c=>owned.has(c.id)).length,ord=cards.filter(c=>isOrd(c.id)).length,left=cards.filter(toBuy).reduce((s,c)=>s+(p(c).avg||0),0);
@@ -378,8 +395,8 @@ function pricesView(list){
  const rows=[...list].sort((a,b)=>{const x=val(a,sortKey),y=val(b,sortKey);return (x>y?1:x<y?-1:0)*sortDir});
  const pd=list.filter(c=>paidOf(c.id)!=null&&(owned.has(c.id)||isOrd(c.id))),tot=pd.reduce((t,c)=>t+paidOf(c.id),0),now=pd.reduce((t,c)=>t+(p(c).avg||0),0);
  const box=pd.length?`<div class="paidbox"><b>${eur(tot)} paid</b> <span class="note">for ${pd.length} card${pd.length===1?'':'s'}, now averaging ${eur(now)} on Cardmarket</span></div>`:'';
- return box+`<div class="scroll"><table><thead><tr>${cols.map(([k,l,n])=>`<th class="${n?'n':''}" data-k="${k}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(c=>{const pr=p(c);
-  return `<tr class="${owned.has(c.id)?'own':''}"><td>${esc(c.trainer)}</td><td><a href="${esc(c.img)}/high.png" target="_blank" rel="noopener">${esc(c.card)}</a></td><td>${esc(c.set)}</td><td>${esc(c.num)}</td><td>${rar(c.rarity)}</td><td class="n">${eur(pr.avg)}</td><td class="n">${eur(pr.trend)}</td><td class="n">${usd(pr.usd)}</td><td class="n">${eur(paidOf(c.id))}</td><td>${owned.has(c.id)?'✓ Owned':isOrd(c.id)?'Ordered':''}</td></tr>`}).join('')}</tbody></table></div>`;
+ return box+`<div class="scroll"><table class="ptable"><thead><tr>${cols.map(([k,l,n])=>`<th class="${n?'n':''}" data-k="${k}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(c=>{const pr=p(c);
+  return `<tr class="${owned.has(c.id)?'own':''}"><td>${esc(c.trainer)}</td><td><a href="${esc(c.img)}/high.png" target="_blank" rel="noopener">${esc(c.card)}</a><span class="psub">${esc(c.set)} · ${esc(c.num)}<br>${rar(c.rarity)}</span></td><td>${esc(c.set)}</td><td>${esc(c.num)}</td><td>${rar(c.rarity)}</td><td class="n">${eur(pr.avg)}</td><td class="n">${eur(pr.trend)}</td><td class="n">${usd(pr.usd)}</td><td class="n">${eur(paidOf(c.id))}</td><td>${owned.has(c.id)?'✓ Owned':isOrd(c.id)?'Ordered':''}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 // Progress: one tile per set, with the set's official logo from TCGdex
 // Backup logos (pokemontcg.io / Scrydex) for sets where TCGdex has no logo file
@@ -426,6 +443,21 @@ function render(){
  const tr2=$('#tray');if(tr2&&ts){tr2.scrollTop=ts[0];tr2.scrollLeft=ts[1]}
 }
 function saveOwned(){store.set('yb-owned',[...owned])}
+const cleanLayout=l=>{const had=new Set();return l.map(i=>byId.has(i)&&!had.has(i)&&had.add(i)?i:null)};
+// Pick up what another tab saved, so two open tabs don't overwrite each other
+function pull(){
+ if(!byId.size)return false;let changed=false;
+ for(const k in seen){let raw=null;try{raw=localStorage.getItem(k)}catch(e){}
+  if(raw===null||raw===seen[k])continue;let v;try{v=JSON.parse(raw)}catch(e){continue}
+  seen[k]=raw;changed=true;
+  if(k==='yb-owned')owned=new Set(v);else if(k==='yb-info')info=v;else if(k==='yb-basket')basket=new Set(v);else{layout=cleanLayout(v);sel=null}}
+ return changed;
+}
+const pullAndDraw=()=>{if(!drag&&pull()){render();if($('#big').open)drawZoom()}};
+addEventListener('storage',e=>{if(e.key in seen)pullAndDraw()});
+addEventListener('pageshow',pullAndDraw);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullAndDraw()});
+['click','change','input'].forEach(t=>document.addEventListener(t,pull,true));
 const dayName=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 async function refresh(btn=$('#refresh'),label='Refresh prices'){
  if(busy)return false;busy=true;const todo=cards.filter(c=>!owned.has(c.id));let done=0,fail=0,i=0;
@@ -433,8 +465,8 @@ async function refresh(btn=$('#refresh'),label='Refresh prices'){
  async function worker(){while(i<todo.length){const c=todo[i++];
   try{const r=await fetch('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(c.id));if(!r.ok)throw 0;const j=await r.json();
    const cm=j.pricing?.cardmarket||{},tp=j.pricing?.tcgplayer||{};const u=Object.values(tp).find(v=>v&&typeof v==='object'&&v.marketPrice);
-   const num=v=>typeof v==='number'&&v>0?v:null,prev=p(c).avg;
-   if(num(cm.avg30)){addHist(c.id,cm.avg30);prices[c.id]={avg:cm.avg30,trend:num(cm.trend),usd:u?u.marketPrice:p(c).usd,a1:num(cm.avg1),a7:num(cm.avg7),tLow:u?num(u.lowPrice):null,tpId:u?u.productId:null,prev,at:Date.now()}}else fail++;
+   const num=v=>typeof v==='number'&&v>0?v:null;
+   if(num(cm.avg30)){addHist(c.id,cm.avg30);prices[c.id]={avg:cm.avg30,trend:num(cm.trend),usd:u?u.marketPrice:p(c).usd,a1:num(cm.avg1),a7:num(cm.avg7),tLow:u?num(u.lowPrice):null,tpId:u?u.productId:null,at:Date.now()}}else fail++;
   }catch(e){fail++}
   done++;btn.textContent=`Refreshing ${done} / ${todo.length}`;}}
  await Promise.all(Array.from({length:6},worker));
@@ -473,10 +505,11 @@ function layoutView(list){
   <label><input type="checkbox" id="realistic"${realistic?' checked':''}> Missing cards in full colour</label>
   <span class="note" style="flex-basis:100%">Drag cards from the tray into pockets, or between pockets to swap them. On a phone, press and hold a card, then drag. You can also tap a card, then tap the pocket it should go to. Double-click a card to see it big.</span></div>
  <div class="spreads">${spreads.join('')}</div>
- <aside class="trayw"><h3>Tray <small>${tray.length} not placed${list.length<cards.length?' (filtered)':''}</small></h3>
+ <aside class="trayw${tray.length?'':' none'}"><h3>Tray <small>${tray.length} not placed${list.length<cards.length?' (filtered)':''}</small></h3>
   <div class="tray" id="tray" aria-label="Cards not placed yet">${tray.map(c=>`<div class="titem${sel&&sel.slot==null&&sel.id===c.id?' sel':''}" data-tid="${esc(c.id)}" tabindex="0" role="button" aria-label="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}" title="${esc(c.card)} · ${esc(c.set)} ${esc(c.num)}"><img class="dcard${owned.has(c.id)?'':' not'}" src="${esc(c.img)}/low.webp" loading="lazy" data-id="${esc(c.id)}" alt="" draggable="false"><span>${esc(c.trainer)}</span></div>`).join('')||'<p class="note" style="grid-column:1/-1">Everything shown is placed. Drop a card here to take it out.</p>'}</div></aside></div>`;
 }
 function moveCard(src,id,dst){ // src: slot index or null (tray); dst: slot index or 'tray'
+ if(pull()&&(src!=null?layout[src]!==id:layout.includes(id))){sel=null;render();return} // another tab moved this card
  if(dst==='tray'){if(src!=null)layout[src]=null}
  else if(src==null){layout[dst]=id}
  else if(src!==dst){[layout[src],layout[dst]]=[layout[dst],layout[src]]}
@@ -628,16 +661,22 @@ document.addEventListener('click',async e=>{
  if(t.id==='shopcopy'){const txt=shopText();try{await navigator.clipboard.writeText(txt);$('#shopmsg').textContent='Copied. Paste it into a note or message.'}catch(err){$('#shopmsg').textContent="Couldn't copy here, try Print instead."}}
 });
 const pct=v=>Math.round(v*100)+'%';
+// The daily history's 30-day average from about a week ago (6 to 10 days), or null
+function weekAgo(id){
+ if(!daily)return null;const row=daily.avg[id]||[];
+ for(let i=daily.dates.length-1;i>=0;i--){const age=(Date.parse(isoDay())-Date.parse(daily.dates[i]))/864e5;if(age>10)break;if(age>=6&&row[i]!=null)return row[i]}
+ return null;
+}
 function signals(c){
  const pr=p(c);if(!pr.avg||pr.avg<1||!pr.a7)return null;
- const gap=v=>v?(pr.avg-v)/pr.avg:0,d7=gap(pr.a7),d1=gap(pr.a1),dt=gap(pr.trend),tg=pr.usd&&pr.tLow?Math.min(.3,(pr.usd-pr.tLow)/pr.usd):0,dl=pr.prev?(pr.prev-pr.avg)/pr.prev:0;
+ const gap=v=>v?(pr.avg-v)/pr.avg:0,d7=gap(pr.a7),d1=gap(pr.a1),dt=gap(pr.trend),tg=pr.usd&&pr.tLow?Math.min(.3,(pr.usd-pr.tLow)/pr.usd):0,wk=weekAgo(c.id),dl=wk?(wk-pr.avg)/wk:0;
  const score=.35*d7+.2*d1+.2*dt+.15*tg+.1*dl;if(score<=.02)return null;
  const why=[];
  if(d7>.03)why.push(`Last 7 days selling ${pct(d7)} below its 30-day average`);
  if(d1>.05)why.push(`Yesterday's sales were ${pct(d1)} below average`);
  if(dt>.03)why.push(`Cardmarket trend is ${pct(dt)} under the 30-day average`);
  if(tg>.08)why.push(`A TCGplayer listing is ${pct(tg)} under market price`);
- if(dl>.03)why.push(`Down ${pct(dl)} since your last refresh`);
+ if(dl>.03)why.push(`30-day average is down ${pct(dl)} in a week`);
  if(!why.length)return null;
  const now=Math.min(...[pr.a7,pr.trend].filter(Boolean));
  return {c,pr,score,rank:score*Math.sqrt(pr.avg),why,now};
@@ -651,9 +690,9 @@ function showChase(){
   <a href="https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=${q}" target="_blank" rel="noopener">Cardmarket</a><a href="${s.pr.tpId?'https://www.tcgplayer.com/product/'+encodeURIComponent(s.pr.tpId):'https://www.tcgplayer.com/search/pokemon/product?q='+q}" target="_blank" rel="noopener">TCGplayer</a></div></div>`}).join('')}</div>`:'<div class="empty">No clear dips right now. Prices for your missing cards look steady.</div>'}</section>`;
  $('#chasebox').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
-async function chase(){const b=$('#chase');if(await refresh(b,'Find my next chase'))showChase()}
+async function chase(){const b=$('#chase');const hist=loadHistory();if(await refresh(b,'Find my next chase')){await hist;showChase()}}
 document.addEventListener('click',e=>{
- const t=e.target.closest('.tick');if(t){const id=t.dataset.id;setOwned(id,!owned.has(id));saveOwned();saveInfo();render();if($('#big').open)drawZoom();return}
+ const t=e.target.closest('.tick');if(t){const id=t.dataset.id;setOwned(id,!owned.has(id));saveOwned();saveInfo();render();remind();if($('#big').open)drawZoom();return}
  const ob=e.target.closest('.ordbtn');if(ob){const id=ob.dataset.id;setInfo(id,'ordered',isOrd(id)?null:isoDay());if(isOrd(id)){basket.delete(id);saveBasket()}saveInfo();render();drawZoom();return}
  const os=e.target.closest('[data-openset]');if(os){const st=os.dataset.openset;clearFilters();$('#fset').value=st;if(cards.some(c=>c.set===st&&!owned.has(c.id)))$('#fown').value='no';view='binder';setHash();render();scrollTo(0,0);return}
  if(e.target.id==='clearf'){clearFilters();render();return}
@@ -700,15 +739,38 @@ function offer(d){
 }
 function finish(how){
  const d=incoming;incoming=null;$('#askbox').innerHTML='';if(!d)return;if(how==='cancel'){say('Nothing was changed.');return}
- store.set('yb-undo',snapshot());apply(how==='merge'?merged(d):d);showUndo();say(`Done. This device now has ${nCards(owned.size)}.`);
+ const before=snapshot();apply(how==='merge'?merged(d):d);store.set('yb-undo',{before,after:snapshot()});showUndo();say(`Done. This device now has ${nCards(owned.size)}.`);
 }
-const showUndo=()=>{$('#undo').hidden=!store.get('yb-undo',null)};
+const showUndo=()=>{$('#undo').hidden=!store.get('yb-undo',null)?.before};
 $('#askbox').addEventListener('click',e=>{const b=e.target.closest('[data-in]');if(b)finish(b.dataset.in)});
-$('#undo').addEventListener('click',()=>{const u=store.get('yb-undo',null);if(!u)return;apply(readBackup(u));store.set('yb-undo',null);showUndo();say(`Undone. This device is back to ${nCards(owned.size)}.`)});
+// Takes back only what the load changed: anything you did after it stays
+$('#undo').addEventListener('click',()=>{
+ const u=store.get('yb-undo',null);if(!u?.before)return;const b=readBackup(u.before),a=readBackup(u.after),same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+ const bo=new Set(b.o),ao=new Set(a.o),i={};b.i??={};a.i??={};
+ for(const id of new Set([...Object.keys(b.i),...Object.keys(a.i),...Object.keys(info)])){const v=same(info[id],a.i[id])?b.i[id]:info[id];if(v)i[id]=v}
+ apply({o:cards.map(c=>c.id).filter(id=>(owned.has(id)===ao.has(id)?bo:owned).has(id)),l:same(layout,a.l)?b.l:null,i});
+ store.set('yb-undo',null);showUndo();say(`Undone. This device now has ${nCards(owned.size)}. Anything you changed after loading was kept.`)});
 $('#copy').addEventListener('click',async()=>{const code=btoa(JSON.stringify(snapshot()));$('#code').value=code;try{await navigator.clipboard.writeText(code);say('Copied.')}catch(e){say('Code is in the box, copy it from there.')}});
 $('#load').addEventListener('click',()=>{try{offer(readBackup(JSON.parse(atob($('#code').value.trim()))))}catch(e){say("That code doesn't look right. Nothing was changed.")}});
-$('#bkdown').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'yearbook-binder',saved:new Date().toISOString(),...snapshot()})],{type:'application/json'}));
- a.download=`yearbook-binder-backup-${isoDay()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);say('Backup downloaded. Keep it somewhere safe, such as your cloud drive.')});
+const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+async function backup(){
+ const mark=stamp(),f=new File([JSON.stringify({app:'yearbook-binder',saved:new Date().toISOString(),...snapshot()})],`yearbook-binder-backup-${isoDay()}.json`,{type:'application/json'});
+ // Opened from an iPhone's Home Screen there is no download list, so use the share sheet
+ if(navigator.standalone&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){say(e.name==='AbortError'?'Backup cancelled.':"Couldn't save the file here. Copy your code instead.");return}}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
+ store.set('yb-backup',{at:Date.now(),mark});remind();say('Backup saved. Keep it somewhere safe, such as your cloud drive.');
+}
+// Remind when something changed and the last backup is over two weeks old, or there has never been one
+function stamp(){const t=JSON.stringify([[...owned].sort(),layout.some(Boolean)?layout:[],Object.entries(info).sort((a,b)=>a[0]<b[0]?-1:1)]);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))|0;return h}
+function remind(){
+ const last=store.get('yb-backup',null),used=store.get('yb-owned',null)!==null,wait=store.get('yb-backup-later',0)>Date.now();
+ const show=used&&!wait&&(!last||(Date.now()-last.at>14*864e5&&last.mark!==stamp()));
+ $('#bkbox').innerHTML=show?`<div class="bkbox" role="status"><p><b>${last?`Your last backup was on ${esc(dayName(new Date(last.at)))}.`:"You haven't backed up your binder on this device yet."}</b> Your ticks are saved only in this browser.</p><button class="btn" data-bkup="now">Download backup</button><button class="btn" data-bkup="later">Remind me in a week</button></div>`:'';
+}
+$('#bkbox').addEventListener('click',e=>{const b=e.target.closest('[data-bkup]');if(!b)return;if(b.dataset.bkup==='now')backup();else{store.set('yb-backup-later',Date.now()+7*864e5);remind()}});
+$('#bkdown').addEventListener('click',backup);
+// Safari clears a site's data after 7 days of use without a visit; a Home Screen copy is spared
+if(!standalone&&/^((?!chrome|crios|fxios|edg|android).)*safari/i.test(navigator.userAgent))$('#safari').hidden=false;
 $('#bkup').addEventListener('click',()=>$('#bkfile').click());
 $('#bkfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{offer(readBackup(JSON.parse(await f.text())))}catch(err){say("That file isn't a binder backup. Nothing was changed.")}});
 // ---- Card zoom: big picture, live prices and your saved price history ----
@@ -734,14 +796,13 @@ function chart(c){
 }
 // ---- Daily prices: saved every morning by a GitHub Action on the price-data branch ----
 const DATA='https://raw.githubusercontent.com/TimothyPaw/yearbook-binder/price-data/';
-let daily=null,dailyAsked=false;
-async function loadHistory(){
- if(dailyAsked)return;dailyAsked=true;
- try{const r=await fetch(DATA+'history.json');if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.dates)||!j.avg)throw 0;daily=j;if($('#big').open)drawZoom()}catch(e){dailyAsked=false}
+let daily=null,dailyAsk=null;
+function loadHistory(){
+ return dailyAsk??=(async()=>{try{const r=await fetch(DATA+'history.json');if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.dates)||!j.avg)throw 0;daily=j;if($('#big').open)drawZoom()}catch(e){dailyAsk=null}})();
 }
 async function loadDaily(){
  try{const r=await fetch(DATA+'prices.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json(),at=Date.parse(j.updated);if(!at||!j.prices)return;
-  let used=0;for(const [id,v] of Object.entries(j.prices))if(byId.has(id)&&v.avg&&(prices[id]?.at||0)<at){prices[id]={...v,prev:prices[id]?.prev,at};used++}
+  let used=0;for(const [id,v] of Object.entries(j.prices))if(byId.has(id)&&v.avg&&(prices[id]?.at||0)<at){prices[id]={...v,at};used++}
   if(!used||busy)return;
   asOf=dayName(new Date(Math.max(at,...cards.map(c=>prices[c.id]?.at||0))));store.set('yb-prices',{asOf,prices});
   // Don't redraw under someone who is typing or dragging
@@ -812,10 +873,11 @@ addEventListener('hashchange',()=>{if(readHash())render()});
 fetch('cards.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  cards=d.cards;pricesAsOfISO=d.pricesAsOf||'';[...cards].sort((a,b)=>a.release.localeCompare(b.release)).forEach(c=>{if(!setOrder.includes(c.set))setOrder.push(c.set)});
  setOrder.forEach(s=>$('#fset').insertAdjacentHTML('beforeend',`<option>${esc(s)}</option>`));
- byId=new Map(cards.map(c=>[c.id,c]));{const seen=new Set();layout=store.get('yb-layout',[]).map(i=>byId.has(i)&&!seen.has(i)&&seen.add(i)?i:null)}
+ byId=new Map(cards.map(c=>[c.id,c]));layout=cleanLayout(store.get('yb-layout',[]));
  const so=store.get('yb-owned',null);owned=new Set(so||cards.filter(c=>c.owned).map(c=>c.id));
  const sp=store.get('yb-prices',null);if(sp){prices=sp.prices||{};asOf=sp.asOf}else asOf=new Date(d.pricesAsOf+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
- readHash();if(history.state?.zoom)history.replaceState(null,'');render();showUndo();loadDaily();
+ for(const k in seen)try{seen[k]=localStorage.getItem(k)}catch(e){}
+ readHash();if(history.state?.zoom)history.replaceState(null,'');render();showUndo();remind();loadDaily();
 }).catch(()=>{$('#view').innerHTML='<div class="empty">Couldn\'t load the card list.</div>'});
 }
 </script>
