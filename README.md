@@ -4,16 +4,25 @@ A tracker for English Trainer (Supporter) Ultra Rare (full art) and Special Illu
 
 - `index.html`: the site (binder view with card images, price table, progress by set with official set logos).
 - `cards.json`: the card list, with prices as of the date in `pricesAsOf`.
+- Prices update by themselves every day (see "Daily prices" below).
 - "Refresh prices" fetches live Cardmarket and TCGplayer prices from the TCGdex API for every card not marked owned.
 - "Trainer pages" is a yearbook: an index of every trainer, then one page per trainer with all their cards side by side, owned in colour and missing greyed out. Each page has its own link (e.g. `#trainers/Iono`) and Previous/Next buttons. The index shows a progress bar for each trainer, marks complete trainers with a gold ring and a Complete badge, and can filter by Complete, In progress or Not started.
 - "Page preview" lays the cards out on 9-pocket binder pages. Drag cards from the tray into pockets (press and hold on a phone), swap them, or tap a card then a pocket. "Fill with cards shown" places the cards matching the filters. The layout is saved in the browser and travels with the sync code.
 - "Shopping list" shows every card you don't own, grouped by set (newest first) with a subtotal per set and a grand total at the Cardmarket 30-day average. Set a price cap, tick cards into a basket while shopping, mark the basket as owned, copy the list as text or print it. The search, set and rarity filters apply.
-- Tap any card for a zoom view: the big picture, live Cardmarket and TCGplayer prices (30-day, 7-day, yesterday, trend, cheapest listing) and a price history chart. The history is saved in the browser: every price refresh, and every time you open a card, adds that day's Cardmarket 30-day average.
+- Tap any card for a zoom view: the big picture, live Cardmarket and TCGplayer prices (30-day, 7-day, yesterday, trend, cheapest listing) and a price history chart. The daily job adds a point every day; refreshing prices or opening a card also saves that day's Cardmarket 30-day average in the browser. The card view is also where you enter the price paid and mark a card as ordered. The phone's Back button closes it.
 - Owned cards get a holo shine that follows the mouse or finger (and the phone's tilt where the browser allows it). Rarity badges use the official symbols: two silver stars for Ultra Rare, two gold stars for SIR.
 - The theme button (top right) switches between Auto (follows the device), Light and Dark.
-- Owned ticks are stored in the browser (localStorage). Use "Sync between devices" to copy them to another device.
+- "Ordered" cards are on their way: they still count as missing, but are left out of the shopping list and the "still to buy" total. Marking one as owned clears it. The Prices table shows what you paid next to today's average.
+- On Progress, tap a set to see its missing cards.
+- Ticks, orders, prices paid and the page preview are stored in the browser (localStorage). "Backup and sync" saves them to a file or a code. Loading one asks whether to merge or replace, and can be undone.
 
 Card data, images and prices come from [TCGdex](https://tcgdex.dev).
+
+## Daily prices
+
+- Every day at 05:23 UTC a GitHub Action (`.github/workflows/daily-prices.yml`) runs `scripts/update_prices.py`, which gets every card's price from TCGdex and saves `prices.json` and `history.json` on the `price-data` branch. The site reads them from there, so `main` and the Pages site aren't rebuilt every day.
+- If more than half of the cards fail, it stops and keeps the previous prices.
+- The site uses whichever price is newer for each card: the daily one or the one from your last refresh.
 
 ## New set alerts
 
