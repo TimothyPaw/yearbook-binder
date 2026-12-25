@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <defs>
-    <linearGradient id="lea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8c76d4"/><stop offset="1" stop-color="#4b3a85"/></linearGradient>
-    <linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6cbf7"/><stop offset="1" stop-color="#b3a2ea"/></linearGradient>
+    <linearGradient id="lea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6bff"/><stop offset="1" stop-color="#1c40c4"/></linearGradient>
+    <linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d6ff"/><stop offset="1" stop-color="#93adff"/></linearGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".45" stop-color="#ffc928"/><stop offset=".6" stop-color="#f0a800"/><stop offset="1" stop-color="#ffd84a"/></linearGradient>
   </defs>
-  <rect x="2.2" y=".8" width="27.6" height="30.4" rx="2.6" fill="url(#lea)" stroke="#221a36" stroke-width="1.5"/>
+  <rect x="2.2" y=".8" width="27.6" height="30.4" rx="2.6" fill="url(#lea)" stroke="#0b1540" stroke-width="1.5"/>
   <rect x="4.50" y="2.50" width="6.6" height="8.0" rx="1" fill="url(#pk)"/>
   <rect x="12.50" y="2.50" width="6.6" height="8.0" rx="1" fill="url(#pk)"/>
   <rect x="20.50" y="2.50" width="6.6" height="8.0" rx="1" fill="url(#pk)"/>
