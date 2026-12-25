@@ -102,7 +102,7 @@ body[data-nofilter] :is(#q,.filtbtn,.filters,.clearbtn){display:none!important}
 .pocket.own .pic,.yb-card.own .pic{box-shadow:0 6px 16px light-dark(rgb(20 40 130/.22),rgb(0 0 20/.5))}
 .t{font-weight:700;font-size:15px;line-height:1.25}
 .m{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:4px 6px;flex-wrap:wrap}
-.pocket .t{margin-top:6px}.pocket :is(.t,.m:first-of-type span){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pocket .t{margin-top:6px}.pocket :is(.t,.t+.m span:first-child){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pocket .t+.m{flex-wrap:nowrap}
 .pocket .pr,.yb-card .pr{font-weight:700;font-size:15px;color:var(--ink)}
 .tick{width:100%;margin-top:4px}
 .chip{font-size:12px;font-weight:700;border-radius:8px;padding:2px 7px}.chip.new{background:var(--blue);color:#fff}.chip.ord{background:var(--pink);color:var(--pinkink)}
@@ -414,7 +414,7 @@ function stats(){
 function pocket(c){
  const own=owned.has(c.id),pr=p(c);
  return `<div class="pocket${own?' own':isOrd(c.id)?' ord':''}" data-card="${esc(c.id)}"><span class="pic${own?' holo':''}"><img loading="lazy" src="${esc(c.img)}/low.webp" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}"></span>
- <div class="t" title="${esc(c.card)}">${esc(c.card)}</div><div class="m"><span>${esc(c.set)} · ${esc(c.num)}</span></div>
+ <div class="t" title="${esc(c.card)}">${esc(c.card)}</div><div class="m"><span title="${esc(c.set)}">${esc(c.set)}</span><span>${esc(c.num)}</span></div>
  <div class="m"><span>${rar(c.rarity)}${isNew(c)?' <span class="chip new">New</span>':''}${isOrd(c.id)?' <span class="chip ord">Ordered</span>':''}</span><span class="pr">${eur(pr.avg)}</span></div>
  <button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button></div>`;
 }
