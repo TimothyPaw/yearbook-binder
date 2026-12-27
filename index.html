@@ -366,9 +366,9 @@ body[data-guest] :is(.tick,.ordbtn,.zact,.zpaid,.refresh,.chase,.sync,[data-v=pr
  <div id="view"></div>
  <section class="sync" id="qsheet">
   <h2>Print your quotes</h2>
-  <p class="note" style="margin:0 0 10px">Handwritten cards the size of a Pokémon card (63 × 88 mm), so each one slides into a binder pocket. Nine fit on an A4 page, with lines to cut along.</p>
+  <p class="note" style="margin:0 0 10px">Handwritten strips to use as a footer: as wide as a Pokémon card and 14 mm tall, so each one sits in the pocket in front of the bottom of the card. Up to 54 fit on an A4 page, in the order below, with lines to cut along.</p>
   <div class="qlist" id="qlist"></div>
-  <div class="syncbtns"><button class="btn" id="qmake">Make quote cards</button><button class="btn" id="qprintb" hidden>Print</button></div>
+  <div class="syncbtns"><button class="btn" id="qmake">Make quote strips</button><button class="btn" id="qprintb" hidden>Print</button></div>
   <p class="note" id="qmsg" role="status" style="margin:8px 0 0"></p>
   <div class="qsheets" id="qsheets"></div>
  </section>
@@ -751,8 +751,8 @@ document.addEventListener('click',e=>{
  render();if($('#big').open)drawZoom();
  $(box+(k==='open'||k==='more'?'.qopts .btn':'.quote .btn'))?.focus({preventScroll:true});
 });
-// ---- Printable quote cards: A4 at 300 dpi, nine 63 x 88 mm cards a page ----
-const DPI=300,MM=DPI/25.4,qSkip=new Set();let qPages=[],qRun=0;
+// ---- Printable quote footers: A4 at 300 dpi, 3 x 18 strips a page, each as wide as a card (63 mm) ----
+const DPI=300,MM=DPI/25.4,SW=63,SH=14,PER=54,qSkip=new Set();let qPages=[],qRun=0;
 const pickedQuotes=()=>trainerNames().map(t=>[t,(QUOTES[t]||[]).find(q=>q[0]===picks[t])]).filter(x=>x[1]);
 function clearSheets(){qRun++;qPages.forEach(p=>URL.revokeObjectURL(p.url));qPages=[];$('#qsheets').innerHTML='';$('#qpaper').innerHTML='';$('#qprintb').hidden=true;$('#qmsg').textContent=''}
 function drawQlist(){
@@ -762,14 +762,10 @@ function drawQlist(){
 $('#qlist').addEventListener('change',e=>{const t=e.target.dataset.qt;if(!t)return;e.target.checked?qSkip.delete(t):qSkip.add(t);clearSheets()});
 function wrapText(x,text,w){const out=[];let line='';for(const word of text.split(' ')){const n=line?line+' '+word:word;if(line&&x.measureText(n).width>w){out.push(line);line=word}else line=n}out.push(line);return out}
 const HAND='Caveat,"Segoe Print","Bradley Hand",cursive';
-function quoteCard(x,X,Y,t,q){ // X, Y and every size below in mm
- const f=mm=>x.font=`600 ${mm*MM}px ${HAND}`,cx=(X+31.5)*MM,W=51*MM,H=54;x.textAlign='center';x.textBaseline='middle';
- let size=10,lines;for(;;size-=.25){f(size);lines=wrapText(x,`“${q[0]}”`,W);if(size<=4||lines.length*size<=H&&lines.every(l=>x.measureText(l).width<=W))break}
- x.fillStyle='#1c40c4';const mid=Y+6+H/2;lines.forEach((l,i)=>x.fillText(l,cx,(mid+(i-(lines.length-1)/2)*size)*MM));
- let n=9;do f(n);while(x.measureText(t).width>W&&(n-=.25)>4);
- const nw=x.measureText(t).width/2+1.5*MM;x.strokeStyle='#ffd02e';x.lineWidth=1.1*MM;x.lineCap='round';x.beginPath();x.moveTo(cx-nw,(Y+74.6)*MM);x.quadraticCurveTo(cx,(Y+73.2)*MM,cx+nw,(Y+74.2)*MM);x.stroke();
- x.fillStyle='#0b1540';x.fillText(t,cx,(Y+69.5)*MM);
- let g=4;const gn=gameName(q[1]);do f(g);while(x.measureText(gn).width>W&&(g-=.2)>2.6);x.fillStyle='#525e8a';x.fillText(gn,cx,(Y+80)*MM);
+function quoteStrip(x,X,Y,q){ // X, Y and every size below in mm. Only the quote: the card behind it shows who says it
+ const f=mm=>x.font=`600 ${mm*MM}px ${HAND}`,W=(SW-5)*MM,H=SH-2;x.textAlign='center';x.textBaseline='middle';
+ let size=6.5,lines;for(;;size-=.1){f(size);lines=wrapText(x,`“${q[0]}”`,W);if(size<=3||lines.length*size*.95<=H&&lines.every(l=>x.measureText(l).width<=W))break}
+ x.fillStyle='#000';lines.forEach((l,i)=>x.fillText(l,(X+SW/2)*MM,(Y+SH/2+(i-(lines.length-1)/2)*size*.95)*MM));
 }
 // Writes the print size into the PNG, so programs open it at 210 x 297 mm
 async function withDpi(blob){
@@ -780,29 +776,29 @@ async function withDpi(blob){
 }
 async function quoteSheet(list){
  const cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=Math.round(210*MM);cv.height=Math.round(297*MM);x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
- const L=10.5,T=16.5,rows=Math.ceil(list.length/3),cols=Math.min(3,list.length);
- list.forEach(([t,q],i)=>quoteCard(x,L+i%3*63,T+Math.floor(i/3)*88,t,q));
+ const L=10.5,T=22.5,rows=Math.ceil(list.length/3),cols=Math.min(3,list.length);
+ list.forEach(([,q],i)=>quoteStrip(x,L+i%3*SW,T+Math.floor(i/3)*SH,q));
  x.strokeStyle='#aeb6cf';x.lineWidth=.2*MM;x.lineCap='butt';x.beginPath();
- for(let i=0;i<=cols;i++){x.moveTo((L+i*63)*MM,(T-6)*MM);x.lineTo((L+i*63)*MM,(T+rows*88+6)*MM)}
- for(let i=0;i<=rows;i++){x.moveTo((L-5)*MM,(T+i*88)*MM);x.lineTo((L+cols*63+5)*MM,(T+i*88)*MM)}
+ for(let i=0;i<=cols;i++){x.moveTo((L+i*SW)*MM,(T-6)*MM);x.lineTo((L+i*SW)*MM,(T+rows*SH+6)*MM)}
+ for(let i=0;i<=rows;i++){x.moveTo((L-5)*MM,(T+i*SH)*MM);x.lineTo((L+cols*SW+5)*MM,(T+i*SH)*MM)}
  x.stroke();const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));if(!blob)throw new Error('no picture');return withDpi(blob);
 }
 $('#qmake').addEventListener('click',async e=>{
  const list=pickedQuotes().filter(([t])=>!qSkip.has(t)),b=e.currentTarget;clearSheets();if(!list.length){$('#qmsg').textContent='Tick at least one quote.';return}
- const run=qRun;b.disabled=true;$('#qmsg').textContent='Writing your quote cards…';
+ const run=qRun;b.disabled=true;$('#qmsg').textContent='Writing your quote strips…';
  try{
-  await document.fonts.load('600 60px Caveat',list.map(([t,q])=>t+q[0]).join('')+'“”é').catch(()=>{});
-  const made=[];for(let i=0;i<list.length&&run===qRun;i+=9){const blob=await quoteSheet(list.slice(i,i+9));made.push({blob,name:`quote-cards-${i/9+1}.png`,url:URL.createObjectURL(blob)})}
+  await document.fonts.load('600 60px Caveat',list.map(([,q])=>q[0]).join('')+'“”').catch(()=>{});
+  const made=[];for(let i=0;i<list.length&&run===qRun;i+=PER){const blob=await quoteSheet(list.slice(i,i+PER));made.push({blob,name:`quote-strips-${i/PER+1}.png`,url:URL.createObjectURL(blob)})}
   if(run!==qRun){made.forEach(p=>URL.revokeObjectURL(p.url));return}
   qPages=made;const n=qPages.length,share=p=>!!navigator.canShare?.({files:[new File([p.blob],p.name,{type:'image/png'})]});
-  $('#qsheets').innerHTML=qPages.map((p,i)=>`<figure><img src="${p.url}" alt="Page ${i+1} of ${n} of quote cards"><div class="syncbtns"><a class="btn" style="text-decoration:none" href="${p.url}" download="${p.name}">Download ${n>1?`page ${i+1}`:'image'}</a>${share(p)?`<button class="btn" data-qshare="${i}">Share</button>`:''}</div></figure>`).join('');
+  $('#qsheets').innerHTML=qPages.map((p,i)=>`<figure><img src="${p.url}" alt="Page ${i+1} of ${n} of quote strips"><div class="syncbtns"><a class="btn" style="text-decoration:none" href="${p.url}" download="${p.name}">Download ${n>1?`page ${i+1}`:'image'}</a>${share(p)?`<button class="btn" data-qshare="${i}">Share</button>`:''}</div></figure>`).join('');
   $('#qpaper').innerHTML=qPages.map(p=>`<img src="${p.url}" alt="">`).join('');$('#qprintb').hidden=false;
-  $('#qmsg').textContent=`${list.length} quote card${list.length===1?'':'s'} on ${n} A4 page${n===1?'':'s'}. Print at 100% ("Actual size", not "Fit to page") so they fit the pockets.`;
- }catch(err){if(run===qRun)$('#qmsg').textContent="Couldn't make the cards. Try again."}
+  $('#qmsg').textContent=`${list.length} quote strip${list.length===1?'':'s'} on ${n} A4 page${n===1?'':'s'}. Print at 100% ("Actual size", not "Fit to page") so they fit the pockets.`;
+ }catch(err){if(run===qRun)$('#qmsg').textContent="Couldn't make the strips. Try again."}
  finally{b.disabled=false}
 });
 $('#qsheets').addEventListener('click',e=>{const b=e.target.closest('[data-qshare]');if(!b)return;const p=qPages[b.dataset.qshare];navigator.share({files:[new File([p.blob],p.name,{type:'image/png'})]}).catch(()=>{})});
-// The A4, no-margin page rule only exists while the quote cards print, so the shopping list keeps its own margins
+// The A4, no-margin page rule only exists while the quote strips print, so the shopping list keeps its own margins
 const qPrintOff=()=>{document.body.classList.remove('qprint');$('#qpage')?.remove()};
 $('#qprintb').addEventListener('click',()=>{qPrintOff();document.head.insertAdjacentHTML('beforeend','<style id="qpage">@page{size:A4;margin:0}</style>');document.body.classList.add('qprint');print()});
 addEventListener('afterprint',qPrintOff);
