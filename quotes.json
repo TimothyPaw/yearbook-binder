@@ -1,4 +1,4 @@
-{"games":{"RBY": "Red, Blue and Yellow", "GSC": "Gold, Silver and Crystal", "RSE": "Ruby, Sapphire and Emerald", "FRLG": "FireRed and LeafGreen", "DP": "Diamond and Pearl", "PT": "Platinum", "HGSS": "HeartGold and SoulSilver", "BW": "Black and White", "B2W2": "Black 2 and White 2", "XY": "X and Y", "ORAS": "Omega Ruby and Alpha Sapphire", "SM": "Sun and Moon", "USUM": "Ultra Sun and Ultra Moon", "LGPE": "Let's Go, Pikachu! and Let's Go, Eevee!", "BDSP": "Brilliant Diamond and Shining Pearl", "SV": "Scarlet and Violet", "LZA": "Legends: Z-A", "MAS": "Masters EX", "STA2": "Stadium 2", "DW": "Dream World"},
+{"games":{"RBY": "Red, Blue and Yellow", "GSC": "Gold, Silver and Crystal", "RSE": "Ruby, Sapphire and Emerald", "FRLG": "FireRed and LeafGreen", "DP": "Diamond and Pearl", "PT": "Platinum", "DPPT": "Diamond, Pearl and Platinum", "HGSS": "HeartGold and SoulSilver", "BW": "Black and White", "B2W2": "Black 2 and White 2", "XY": "X and Y", "ORAS": "Omega Ruby and Alpha Sapphire", "SM": "Sun and Moon", "USUM": "Ultra Sun and Ultra Moon", "LGPE": "Let's Go, Pikachu! and Let's Go, Eevee!", "BDSP": "Brilliant Diamond and Shining Pearl", "SV": "Scarlet and Violet", "LZA": "Legends: Z-A", "MAS": "Masters EX", "STA2": "Stadium 2", "DW": "Dream World"},
 "quotes":{
 "AZ":[
  ["Free from the part of me mired in sorrow--the part of me that built the ultimate weapon…", "XY"],
@@ -25,6 +25,13 @@
  ["I give peace and comfort to N. N has been separated from people since he was young.", "BW"],
  ["Before you go to confront my lord N, please take a moment to rest...", "BW"],
  ["I don't understand N's pure and innocent feelings.", "B2W2"]],
+"Archer":[
+ ["No! Forgive me, Giovanni!", "GSC"],
+ ["I'm Archer, a Team Rocket executive. Here on Pasio, we are going to regain our former glory!", "MAS"],
+ ["F-forgive me, Giovanni... For me to be defeated by a simple child...", "LGPE"],
+ ["We can't have you getting in the way before news of our resurgence reaches Giovanni!", "HGSS"],
+ ["Me again. As many times as it takes. I will not let you reach the boss!", "LGPE"],
+ ["That is how we take care of business.", "MAS"]],
 "Ariana":[
  ["What a waste… not to use your strength to do bad things!", "HGSS"],
  ["This can't be happening! I fought hard, but I still lost…", "GSC"],
@@ -82,6 +89,12 @@
  ["Enough playin' around! Eelektross, let's crank up the voltage with Mega Evolution!", "LZA"],
  ["Come on, Canatics. You know I don't like sweets!", "LZA"],
  ["True or false? I'm crazy good at falling-block puzzle games!", "LZA"]],
+"Caretaker":[
+ ["Much more fun than sitting around and listening to me ramble on and on, eh?", "SV"],
+ ["I'll even teach you a rad pose I came up with all on my own.", "SV"],
+ ["So you just think of this place as your own home away from home, and relax!", "SV"],
+ ["I hear these things're all the rage in the big cities. Use them when you take those photos!", "SV"],
+ ["But if you run into any trouble at all, don't you hesitate to talk to our fine staff at the desk!", "SV"]],
 "Carmine":[
  ["Welcome to Kitakami! For your first experience, get ready to eat dirt!", "SV"],
  ["Don't get smug just 'cause you scored a critical hit! I'm not panicking or anything!", "SV"],
@@ -141,6 +154,12 @@
  ["I designed all this myself! And believe me—it wasn't cheap.", "SV"],
  ["This is actually just the entrance—the school itself is mostly underwater! Isn't that amazing?", "SV"],
  ["Are you all ready to kick off your studies abroad at Blueberry Academy?", "SV"]],
+"Daisy":[
+ ["I always have tea around this time. Come join me.", "GSC"],
+ ["There you go! All done. See? Doesn't it look nice? It's such a cute Pokémon.", "GSC"],
+ ["Pokémon are living things! If they get tired, give them a rest!", "RBY"],
+ ["Spending time with your Pokémon makes them more friendly to you.", "RBY"],
+ ["Oh, sorry. I honestly can't groom an Egg.", "GSC"]],
 "Dawn":[
  ["When someone is kind to me, it makes me want to pay it forward and be kind to someone else.", "MAS"],
  ["I'm not letting those bad people get away with their dirty deeds!", "DP"],
@@ -158,6 +177,13 @@
  ["Oh, dear me. That sure was a quick battle... I do hope you'll come back again sometime!", "XY"],
  ["And, my word, wouldn't this just go wonderfully with your look? Do try it!", "XY"],
  ["Oh, you're going already? Farewell, then!", "XY"]],
+"Drayton":[
+ ["We win, we lose, we have a good ol' rowdy time. Such is our humble club in a nutshell!", "SV"],
+ ["Here's the Drayster take: The Academy Special's the best thing on the menu.", "SV"],
+ ["You heard me! Far as the Drayster's concerned, we're clubmates now! Trial-basis clubmates!", "SV"],
+ ["You can have this too. Put it on, and you'll look just like the Drayster!", "SV"],
+ ["Here, I've got a really nice present for you—from one charming catch to another!", "SV"],
+ ["All that explaining left me starving.", "SV"]],
 "Emma":[
  ["Who, me? I'm just Emma. Nice to meet you! ♪", "XY"],
  ["Mimi gets scared pretty easy. Afraid of humans, I guess. Especially grown-ups.", "XY"],
@@ -316,6 +342,13 @@
  ["I am Kofu the Torrent! Ever changin'—just like water! Now come see what I'm made of!", "SV"],
  ["The tides ebb and flow! It's time for a raging tidal surge!", "SV"],
  ["Heya! Step right up! Welcome to the Cascarrafa Gym!", "SV"]],
+"Lacey":[
+ ["Oh, I wish you wouldn't go spreading personal information without asking first! It's just not right!", "SV"],
+ ["Excadrill, sweetie! Let's shake them to their core!", "SV"],
+ ["If you poke the sacs, you'll get a little shock, but don't you think they're just super round and cute?", "SV"],
+ ["Teehee! I do love to see that sort of passion for education!", "SV"],
+ ["Spectacular! You really are quite skilled.", "SV"],
+ ["Looks like my Plus-Minus strategy isn't working. Guess it's time to go all out with pure strength!", "SV"]],
 "Lana":[
  ["Well! You certainly reeled me in.", "SM"],
  ["Hmm... Now's the time to reel it in!", "MAS"],
@@ -349,6 +382,13 @@
  ["Electric Pokémon are the best! Do you still want to try me?", "STA2"],
  ["Ahahaha! Electric power is unstoppable.", "MAS"],
  ["Oh, last one! Never give up!", "HGSS"]],
+"Lucian":[
+ ["Books are wonderful things. The thoughts of people written in books stretch beyond time and space.", "MAS"],
+ ["Next I think I'd like to read a book about a star... one small light, illuminating a galaxy of darkness.", "BDSP"],
+ ["I see... You getting past the three before me was no fluke. Your power is real.", "DP"],
+ ["I see... It appears you've put me in checkmate.", "BDSP"],
+ ["So it goes. You held the whole course of the battle in the palm of your hand.", "BDSP"],
+ ["Let's dot our i's and cross our t's!", "MAS"]],
 "Mela":[
  ["Overthinkin's a waste of time, don'tcha think?", "MAS"],
  ["Beatin' me in battle is a huge deal. So here—take this Star Badge and be proud of yourself!", "SV"],
@@ -368,6 +408,13 @@
  ["I'm going to travel one day, so I can battle some skilled trainers.", "GSC"],
  ["Looks like you're not just someone who gets in the way...", "HGSS"],
  ["Hmm... You're pretty good...", "HGSS"]],
+"Morty":[
+ ["No, it's not over yet--not yet! I still believe we can do it!", "HGSS"],
+ ["Whether you choose to believe or not, mystic power does exist.", "STA2"],
+ ["My training is to meet a rainbow-hued Pokémon. You're going to help me reach the next level in my training!", "B2W2"],
+ ["I've lost again... You may have something more than just strength.", "HGSS"],
+ ["I see... Your journey has taken you to far-away places. And you have witnessed much more than I. I envy you for that...", "GSC"],
+ ["You must make your soul one with that of Pokémon. Can you do this?", "STA2"]],
 "N":[
  ["I never expected to hear Pokémon say such things...", "BW"],
  ["Right now, my friends aren't strong enough to save all Pokémon.", "BW"],
@@ -392,6 +439,13 @@
  ["Uh… Haha… Maybe that was going too hard…", "RSE"],
  ["This time, my victory was a matter of luck. I have to continue to pursue strength and be able to win anytime!", "B2W2"],
  ["Hahahah! What a coincidence! I caught myself thinking the same thing.", "ORAS"]],
+"Ortega":[
+ ["If you think Fairy types are all about cuteness, you're in for a nasty surprise!", "SV"],
+ ["I told you—it's not a toy! It's called the Starmobile, and I was up all night building it!", "SV"],
+ ["It's 'cause, you know...they're my greatest treasure in the whole world.", "SV"],
+ ["What the HECK?! Why is MY team on the ropes? That's totally not fair!", "SV"],
+ ["And just so you know? You are the WORST! Like, the most annoying person EVER!", "SV"],
+ ["I guess it's time for my piano lesson, huh?", "SV"]],
 "Penny":[
  ["I'm still not so great with people face-to-face...", "MAS"],
  ["Ah, um, I'm Penny. I'm great with machines and hacking and stuff, so...nice to meet you.", "MAS"],
@@ -405,6 +459,13 @@
  ["Nice moves, kiddo! Glad to see you're not distracted by the camera!", "SV"],
  ["I'm not so strong, but don't hold back! And don't mind me snapping a few shots while we're at it!", "SV"],
  ["Pretty impressive! You must really be something special, kiddo.", "SV"]],
+"Petrel":[
+ ["…Huh? I don't sound anything like our great leader? How come? I've worked so hard to mimic him!", "MAS"],
+ ["My disguise was perfect! You get props for seeing through it.", "MAS"],
+ ["Hahaha... I doubt a child like you'll get that far.", "HGSS"],
+ ["Oops! Aw, man! I got so excited, I accidentally shouted out the password!", "MAS"],
+ ["I… I couldn't do a thing… Giovanni, please forgive me…", "GSC"],
+ ["Muhahaha, I've been waiting for you. I am Petrel, a Team Rocket executive!", "MAS"]],
 "Philippe":[
  ["Once you choose your path, there's no turning back. The only way is forward.", "LZA"],
  ["Food is life. Both should be enjoyed to the fullest.", "LZA"],
@@ -417,6 +478,19 @@
  ["Mr. Larry's real strong, y'know! Like, reeeal strong!", "SV"],
  ["Good morning! I always wake up earlier than everyone else!", "MAS"],
  ["I wish you luck whether you win or lose!", "MAS"]],
+"Proton":[
+ ["Stop! I'm known as the Team Rocket fortress! You're not taking another step!", "GSC"],
+ ["I'm Proton, the scariest and cruelest Team Rocket executive... Do not interfere with our business.", "MAS"],
+ ["Grr… For a kid to be this good… I didn't see it coming.", "HGSS"],
+ ["You may have won this time… But all you did was make Team Rocket's wrath grow…", "HGSS"],
+ ["What do you want? If you interrupt our work, don't expect any mercy!", "GSC"],
+ ["The sun has finally set. Now we can really get to work.", "MAS"]],
+"Raifort":[
+ ["Taking time out of your day to attempt to converse with me? You must be absolutely mad.", "SV"],
+ ["What?! Where's your sense of adventure?", "SV"],
+ ["Ohohooo! How interesting! I simply cannot keep my curiosity under control!", "SV"],
+ ["Ah, you can disregard that. I was simply thinking out loud.", "SV"],
+ ["Yes, this one may indeed be of good use to me someday...", "SV"]],
 "Rika":[
  ["I'd say I'll go easy on you, but...I'd be lying! Think fast!", "SV"],
  ["I like battlin' you, kiddo. I can go all out without worrying about breakin' you!", "SV"],
@@ -424,11 +498,24 @@
  ["Lotta people on this island are pretty easy to talk to—just like good ol' Rika here!", "MAS"],
  ["What's this now? Is this that kid I've been hearing so much about?", "SV"],
  ["Nahahah, not bad! Battle me again sometime.", "MAS"]],
+"Roark":[
+ ["Here goes! These are my rocking Pokémon, my pride and joy!", "DPPT"],
+ ["If it were me, I'd like to put a Fossil over there. You don't think so? No? I think a Fossil would match this decor.", "DPPT"],
+ ["W-what? That can't be! My buffed-up Pokémon!", "DPPT"],
+ ["...We lost control there. Next time I'd like to challenge you to a Fossil-digging race underground.", "DPPT"],
+ ["No way! Not yet! Not giving up!", "DPPT"]],
 "Rosa":[
  ["I'm gonna do my best, so my Pokémon and I can be the best buddies ever!", "MAS"],
  ["I'm so ready! Come on! Pokémon Masters League, here we come!", "MAS"],
  ["I'll make sure our feelings resonate with everyone with a louder voice!", "MAS"],
  ["Nice to meet you! My name's Rosa! I hope we can be friends!", "MAS"]],
+"Roxie":[
+ ["Get ready! I'm gonna knock some sense outta ya!", "B2W2"],
+ ["Wait! I was right in the middle of the chorus!", "B2W2"],
+ ["It's not over yet! Time to turn this show around for a victory!", "B2W2"],
+ ["Poison days, poison on the stage!", "MAS"],
+ ["Hey, I'm Roxie! I always keep the beat going, in battle AND in music!", "MAS"],
+ ["I can feel your desire to win pouring out of you!", "B2W2"]],
 "Ryme":[
  ["You wanna end my reign? Yeah—keep dreamin'. Buy a book of rhymes, kid, and start readin'!", "SV"],
  ["Now you go enjoy this big, wide world to the fullest, you hear me? Later, baby!", "SV"],
@@ -491,6 +578,12 @@
  ["Let's keep getting stronger together, buddy.", "MAS"],
  ["Ugh. So this is my limit.", "ORAS"],
  ["I'm s-sorry… I guess me and my team just got in your way…", "ORAS"]],
+"Xerosic":[
+ ["Isn't the power of science amazing? There's no way she will hear you now!", "XY"],
+ ["Oh ho ho! You're wonderful! Your Pokémon are amazing!", "XY"],
+ ["You can't just barge into a private residence like this! This is a crime!", "XY"],
+ ["Wonderful! Magnificent! But Essentia is only getting started! Now, battle! Battle on, my Essentia!", "XY"],
+ ["Emma! Don't you mess this up, my girl!", "XY"]],
 "Zinnia":[
  ["I'm Zinnia—just a traveling Pokémon Trainer, dreaming of taking a little trip into space... Heh.", "MAS"],
  ["Hey, Rayquaza... What does it feel like to live above the clouds? Is it lonely up there?", "MAS"],
