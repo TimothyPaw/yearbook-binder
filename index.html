@@ -264,7 +264,7 @@ dialog{border:0}dialog::backdrop{background:light-dark(rgb(20 40 130/.62),rgb(3 
 .zoom .links a{font-weight:700;margin-right:16px}
 .zact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.zact button{flex:1 1 130px;min-height:52px;margin-top:0;width:auto}
 .zpaid{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600}.zpaid input{width:120px}
-/* A message with Undo, shown after a tick or a change to the pages */
+/* A message with Undo, shown after ticking or ordering cards */
 #toast{position:fixed;z-index:70;left:50%;bottom:24px;translate:-50% 0;display:flex;gap:6px 14px;align-items:center;width:max-content;max-width:min(560px,calc(100vw - 24px));background:var(--ink);color:var(--bg);border-radius:18px;padding:8px 8px 8px 18px;min-height:56px;font-size:15px;font-weight:600;line-height:1.35;box-shadow:var(--shade)}
 #toast[hidden]{display:none}#toast:has(button[hidden]){padding-right:18px}#toast button[hidden]{display:none}
 #toast button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:44px;padding:8px 16px;background:var(--sun);color:var(--sunink);cursor:pointer;flex:none}
@@ -272,26 +272,12 @@ dialog{border:0}dialog::backdrop{background:light-dark(rgb(20 40 130/.62),rgb(3 
 .az{position:fixed;right:5px;top:50%;translate:0 -50%;z-index:10;display:flex;flex-direction:column;background:var(--card);border-radius:14px;padding:5px 0;box-shadow:var(--shade)}
 .az button{font:700 13px/1 Figtree,sans-serif;border:0;background:none;color:var(--link);cursor:pointer;width:27px;height:min(25px,3.1vh);padding:0;border-radius:8px}
 .az button:hover{background:var(--blue);color:#fff}
-/* Quick add */
-#quick{width:min(94vw,560px);max-height:88vh;margin-top:6vh;background:var(--bg);color:var(--ink);border-radius:28px;padding:22px;overflow:auto}
-#quick h2{margin:0 50px 4px 0;font-size:28px;line-height:1.1}#quick .zclose{margin:-8px -8px 0 0;top:0}
-#quick input{width:100%;margin:12px 0 10px}
-.qlist{list-style:none;margin:0;padding:0}
-.qlist button{font:inherit;color:inherit;text-align:left;width:100%;border:0;background:none;border-radius:16px;padding:8px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;cursor:pointer}
-.qlist button:is(:hover,.hot){background:var(--pane)}.qlist button.hot{box-shadow:inset 0 0 0 2px var(--blue)}.qlist button[aria-disabled=true]{cursor:default}
-.qlist img{width:44px;aspect-ratio:63/88;object-fit:cover;border-radius:6px;background:var(--line);font-size:0;overflow:hidden}
-.qlist .m{justify-content:flex-start}.qlist .go{font-weight:700;font-size:14px;color:var(--link)}.qlist .own .go{color:var(--mute)}
-/* Moving cards in the real binder */
-.layask,.moves{grid-column:1/-1;border-radius:var(--r);padding:16px 20px;background:var(--sunpane)}
-.layask p{margin:0 0 12px}.moves summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}.moves summary::before{content:"▸";margin-right:10px}.moves[open] summary::before{content:"▾"}
-.moves ol{margin:8px 0 14px;padding-left:28px;max-height:340px;overflow:auto}.moves li{padding:3px 0}
-.zwhere{margin:12px 0 0;font-weight:600}.zwhere button{font:inherit;font-weight:700;color:var(--link);background:none;border:0;padding:8px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 /* Welcome, sharing, and looking at someone else's binder */
 .welcome{background:var(--sunpane);border-radius:28px;padding:clamp(18px,2.6vw,30px);margin-bottom:28px}
 .welcome h2{margin:0 0 8px;font-size:30px;line-height:1.1}.welcome ul{margin:0 0 16px;padding-left:20px;max-width:75ch}
 #sharepic{margin-top:16px}#sharepic img{display:block;width:min(100%,360px);height:auto;border-radius:16px;margin-bottom:12px}
 #sharelink{width:100%;margin-top:12px}
-body[data-guest] :is(.tick,.ordbtn,.zact,.zpaid,.refresh,.chase,#quickbtn,.sync,[data-v=prices],[data-v=layout],[data-v=shop]){display:none!important}
+body[data-guest] :is(.tick,.ordbtn,.zact,.zpaid,.refresh,.chase,.sync,[data-v=prices],[data-v=layout],[data-v=shop]){display:none!important}
 /* Narrower screens */
 @media(max-width:1180px){.binder{--cols:5}#nav button{padding:8px 13px}#nav svg{display:none}}
 @media(max-width:1029px){.az{position:sticky;inset:auto;top:84px;translate:none;flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 0 18px;padding:3px 6px}.az button{flex:1 0 32px;height:42px;font-size:15px}[data-l]{scroll-margin-top:62px}}
@@ -316,13 +302,11 @@ body[data-guest] :is(.tick,.ordbtn,.zact,.zpaid,.refresh,.chase,#quickbtn,.sync,
  .az{top:0;margin:0 -16px 16px;border-radius:0 0 16px 16px}
  body[data-guest] #nav{grid-template-columns:repeat(3,minmax(0,1fr))}
  #toast{bottom:calc(84px + env(safe-area-inset-bottom));width:calc(100vw - 24px);justify-content:space-between}dialog #toast{bottom:calc(14px + env(safe-area-inset-bottom))}
- #quickbtn{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:15;min-height:52px;border-radius:18px;box-shadow:0 4px 0 var(--k),var(--shade)}:is(body[data-view=layout],body:has(.welcome)) #quickbtn{display:none}
- #quick{margin-top:10px;padding:18px}
  .zoom{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px}.zoom .zimg{max-width:300px;margin:0 auto;width:100%}.zoom h2{font-size:30px;margin:0}#big{border-radius:26px}
  .sitem{grid-template-columns:40px 44px minmax(0,1fr) auto;gap:10px;padding:8px 8px 8px 0}
  .ptable :is(th,td):is(:nth-child(1),:nth-child(3),:nth-child(4),:nth-child(5)){display:none}.ptable td:nth-child(2){white-space:normal;min-width:150px;font-weight:700}.psub{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.6}th,td{padding:9px 7px}table{font-size:14px}
 }
-@media print{#nav,#toast,#quickbtn,.az,.welcome,.headbtns,.wall,.tools,.sync,#chasebox,.bkbox,.shophead .btn,.shophead label,.sitem .m a{display:none!important}body{background:#fff;color:#000;padding:0}body>header{background:none;color:#000;padding:8px 0}.count,.facts{display:none}.shophead{padding:4px 0;background:none}}
+@media print{#nav,#toast,.az,.welcome,.headbtns,.wall,.tools,.sync,#chasebox,.bkbox,.shophead .btn,.shophead label,.sitem .m a{display:none!important}body{background:#fff;color:#000;padding:0}body>header{background:none;color:#000;padding:8px 0}.count,.facts{display:none}.shophead{padding:4px 0;background:none}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}.holo,.holo.on{transform:none}}
 </style>
 </head>
@@ -362,7 +346,6 @@ body[data-guest] :is(.tick,.ordbtn,.zact,.zpaid,.refresh,.chase,#quickbtn,.sync,
   <select id="fown" aria-label="Owned"><option value="">All cards</option><option value="no">Still to get</option><option value="ordered">Ordered</option><option value="yes">Owned</option></select>
   </div>
   <button class="btn clearbtn" id="clearf" type="button">Clear filters</button>
-  <button class="btn" id="quickbtn" type="button">+ Quick add</button>
   <button class="btn refresh" id="refresh">Refresh prices</button>
   <button class="btn chase" id="chase">Find my next chase</button>
   <span class="note" id="asof"></span>
@@ -392,10 +375,6 @@ body[data-guest] :is(.tick,.ordbtn,.zact,.zpaid,.refresh,.chase,#quickbtn,.sync,
  </section>
 </main>
 <dialog id="big" aria-label="Card details"><button class="zclose" id="zclose" aria-label="Close">×</button><div id="zbody"></div></dialog>
-<dialog id="quick" aria-labelledby="quickh"><button class="zclose" id="quickclose" aria-label="Close">×</button>
- <h2 id="quickh">Quick add</h2><p class="note" style="margin:0">Type a number and set, or a name. Press Enter to mark the highlighted card as owned.</p>
- <input type="search" id="qq" autocomplete="off" placeholder="125 Delta Reign" role="combobox" aria-expanded="true" aria-controls="qres" aria-label="Find a card to add" enterkeyhint="done">
- <p class="note" id="qmsg" role="status" style="margin:0 0 6px"></p><ul class="qlist" id="qres" role="listbox" aria-label="Cards"></ul></dialog>
 <div id="toast" hidden><span id="toastmsg" role="status"></span><button type="button" id="toastundo">Undo</button></div>
 <script>
 {
@@ -526,36 +505,35 @@ function newNotice(){
 function topNotice(){
  const box=$('#topbox');
  if(guest){box.innerHTML=`<div class="newbox"><p><b>${owned.size?"You're looking at a shared binder.":"This share link doesn't work."}</b> ${owned.size?"It shows the cards owned when the link was made, and you can't change it.":'It may have been cut short. Ask for it again.'}</p><a class="btn" style="text-decoration:none" href="${esc(location.pathname)}">Go to my own binder</a></div>`;return}
- box.innerHTML=store.get('yb-owned',null)===null&&!store.get('yb-welcomed',false)?`<section class="welcome"><h2>Start your yearbook</h2><ul><li>These are all ${cards.length} English Trainer Ultra Rares and Special Illustration Rares since Scarlet & Violet.</li><li>Press "Mark owned" on the cards you have. Quick add is faster when you have a pile of them.</li><li>Your ticks are saved only in this browser, so download a backup now and then.</li></ul>
- <div class="syncbtns"><button class="btn chase" data-wel="quick">Quick add my cards</button><button class="btn" data-wel="restore">I have a backup file</button><button class="btn" data-wel="ok">Look around first</button></div></section>`:'';
+ box.innerHTML=store.get('yb-owned',null)===null&&!store.get('yb-welcomed',false)?`<section class="welcome"><h2>Start your yearbook</h2><ul><li>These are all ${cards.length} English Trainer Ultra Rares and Special Illustration Rares since Scarlet & Violet.</li><li>Press "Mark owned" on the cards you have. Search finds a card by name, set or number.</li><li>Your ticks are saved only in this browser, so download a backup now and then.</li></ul>
+ <div class="syncbtns"><button class="btn chase" data-wel="ok">Got it</button><button class="btn" data-wel="restore">I have a backup file</button></div></section>`:'';
 }
-$('#topbox').addEventListener('click',e=>{const k=e.target.closest('[data-wel]')?.dataset.wel;if(k==='quick')openQuick();else if(k==='restore')$('#bkfile').click();else if(k==='ok'){store.set('yb-welcomed',true);render()}});
+$('#topbox').addEventListener('click',e=>{const k=e.target.closest('[data-wel]')?.dataset.wel;if(k==='restore')$('#bkfile').click();else if(k==='ok'){store.set('yb-welcomed',true);render()}});
 // A to Z: jump to the first trainer with that letter
 const letter=t=>t.normalize('NFD')[0].toUpperCase();
 function azBar(names){const ls=[...new Set(names.map(letter))];return ls.length<6?'':`<div class="az" role="group" aria-label="Jump to a letter">${ls.map(l=>`<button data-az="${esc(l)}" aria-label="Jump to ${esc(l)}">${esc(l)}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-az]');if(b)[...document.querySelectorAll('#view [data-l]')].find(x=>x.dataset.l===b.dataset.az)?.scrollIntoView({block:'start'})});
-// A short message, with Undo when the change can be taken back
+// A short message with Undo, shown after ticking or ordering cards
 let toastT=0,toastUndo=null;
-const toastHost=()=>[$('#quick'),$('#big')].find(d=>d.open)||document.body;
 function hideToast(){clearTimeout(toastT);$('#toast').hidden=true;toastUndo=null}
 const toastWait=()=>{clearTimeout(toastT);toastT=setTimeout(hideToast,8000)};
-function toast(text,undo){const t=$('#toast');toastHost().append(t);$('#toastmsg').textContent=text;toastUndo=undo||null;$('#toastundo').hidden=!undo;t.hidden=false;toastWait()}
+function toast(text,undo){const t=$('#toast');($('#big').open?$('#big'):document.body).append(t);$('#toastmsg').textContent=text;toastUndo=undo||null;$('#toastundo').hidden=!undo;t.hidden=false;toastWait()}
 ['pointerenter','focusin'].forEach(k=>$('#toast').addEventListener(k,()=>clearTimeout(toastT)));
 ['pointerleave','focusout'].forEach(k=>$('#toast').addEventListener(k,()=>{if(!$('#toast').hidden)toastWait()}));
 $('#toastundo').addEventListener('click',()=>{const u=toastUndo;hideToast();if(u){u();toast('Undone.')}});
 // Change owned, ordered or basket for some cards, with an Undo that puts exactly those back
 function change(ids,fn,text){
  const was=ids.map(id=>[id,owned.has(id),info[id]?.ordered??null,basket.has(id)]);
- const save=()=>{saveOwned();saveInfo();saveBasket();render();remind();if($('#big').open)drawZoom();if($('#quick').open)drawQuick()};
+ const save=()=>{saveOwned();saveInfo();saveBasket();render();remind();if($('#big').open)drawZoom()};
  fn();save();
  toast(text,()=>{was.forEach(([id,o,ord,b])=>{o?owned.add(id):owned.delete(id);setInfo(id,'ordered',ord);b?basket.add(id):basket.delete(id)});save()});
 }
-const pocketOf=id=>{const i=layout.indexOf(id);return i<0?'':`page ${Math.floor(i/9)+1}, pocket ${i%9+1}`};
 const label=c=>`${c.card} ${c.num.split('/')[0]}`;
-const ownText=id=>{const c=byId.get(id),w=pocketOf(id);return owned.has(id)?`${label(c)} is no longer marked owned.`:`${label(c)} is yours.${w?` It goes in ${w}.`:''}`};
+const cardsN=n=>`${n} card${n===1?'':'s'}`;
+const ownText=id=>`${label(byId.get(id))} ${owned.has(id)?'is no longer marked owned':'is yours'}.`;
 function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));moveThumb();
- document.body.dataset.view=view;topNotice();
+ topNotice();
  document.body.toggleAttribute('data-nofilter',view==='progress'||(view==='trainers'&&!!ybSel));
  const nf=['fset','frar','fown'].filter(i=>$('#'+i).value).length;$('#filtbtn').textContent=nf?`Filters (${nf})`:'Filters';$('#clearf').classList.toggle('on',!!(nf||$('#q').value.trim()));
  const list=filtered();
@@ -600,7 +578,7 @@ async function refresh(btn=$('#refresh'),label='Refresh prices'){
 }
 // ---- Page preview: 9-pocket binder pages with drag and drop ----
 let byId=new Map(),clearArm=0;
-const saveLayout=()=>{layAsk='';hideToast();store.set('yb-layout',layout)};
+const saveLayout=()=>store.set('yb-layout',layout);
 function ensurePages(){while(layout.length%9)layout.push(null);if(!layout.length)layout=Array(9).fill(null)}
 function slotHtml(i){
  const id=layout[i],c=id&&byId.get(id),pg=Math.floor(i/9)+1,k=i%9+1,isSel=sel&&sel.slot===i;
@@ -621,14 +599,11 @@ function layoutView(list){
  const spreads=[];for(let i=0;i<seq.length;i+=2)spreads.push(`<div class="spread">${pageHtml(seq[i])}${pageHtml(seq[i+1])}</div>`);
  return `<div class="lay${realistic?' realistic':''}">
  <div class="layhead"><b>${placed.size} of ${cards.length} cards placed</b><span class="note">${pages} pages, ${Math.ceil(pages/2)} sheets</span>
-  <select id="fillorder" aria-label="Order of the cards">${[['trainer','Trainer A to Z'],['release','Oldest set first'],['newest','Newest set first']].map(([k,l])=>`<option value="${k}"${fillOrder===k?' selected':''}>${l}</option>`).join('')}</select>
-  <label><input type="checkbox" id="together"${together?' checked':''}${fillOrder==='trainer'?'':' disabled'}> Keep trainers together</label>
-  <button class="btn" id="fill">Place cards shown</button><button class="btn" id="rearrange">Rearrange all</button><button class="btn" id="addpage">Add page</button><button class="btn" id="clearlay">${clearArm>Date.now()?'Tap again to clear':'Clear all'}</button>
+  <select id="fillorder" aria-label="Fill order"><option value="trainer">Trainer A to Z</option><option value="release">Oldest set first</option><option value="newest">Newest set first</option></select>
+  <button class="btn" id="fill">Fill with cards shown</button><button class="btn" id="addpage">Add page</button><button class="btn" id="clearlay">${clearArm>Date.now()?'Tap again to clear':'Clear all'}</button>
   <label><input type="checkbox" id="firstright"${firstRight?' checked':''}> First page on the right</label>
   <label><input type="checkbox" id="realistic"${realistic?' checked':''}> Missing cards in full colour</label>
-  <span class="note" style="flex-basis:100%">Drag cards from the tray into pockets, or between pockets to swap them. On a phone, press and hold a card, then drag. You can also tap a card, then tap the pocket it should go to. Double-click a card to see it big.</span>
-  <span class="note" style="flex-basis:100%">"Place cards shown" puts each new card where it belongs in the order you picked. "Keep trainers together" leaves a pocket empty when a trainer's cards wouldn't fit on the same row.</span></div>
- ${askHtml()}${movesHtml()}
+  <span class="note" style="flex-basis:100%">Drag cards from the tray into pockets, or between pockets to swap them. On a phone, press and hold a card, then drag. You can also tap a card, then tap the pocket it should go to. Double-click a card to see it big.</span></div>
  <div class="spreads">${spreads.join('')}</div>
  <aside class="trayw${tray.length?'':' none'}"><h3>Tray <small>${tray.length} not placed${list.length<cards.length?' (filtered)':''}</small></h3>
   <div class="tray" id="tray" aria-label="Cards not placed yet">${tray.map(c=>`<div class="titem${sel&&sel.slot==null&&sel.id===c.id?' sel':''}" data-tid="${esc(c.id)}" tabindex="0" role="button" aria-label="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}" title="${esc(c.card)} · ${esc(c.set)} ${esc(c.num)}"><img class="dcard${owned.has(c.id)?'':' not'}" src="${esc(c.img)}/low.webp" loading="lazy" data-id="${esc(c.id)}" alt="" draggable="false"><span>${esc(c.trainer)}</span></div>`).join('')||'<p class="note" style="grid-column:1/-1">Everything shown is placed. Drop a card here to take it out.</p>'}</div></aside></div>`;
@@ -641,97 +616,12 @@ function moveCard(src,id,dst){ // src: slot index or null (tray); dst: slot inde
  sel=null;saveLayout();render();
  if(dst!=='tray'){const el=$(`.slot[data-slot="${dst}"]`);anim(el,[{transform:'scale(1.22) rotate(-3deg)'},{transform:'none'}],{duration:600,easing:SPRING});click(1)}
 }
-// ---- Placing cards in order ----
-let fillOrder=store.get('yb-order','trainer'),together=store.get('yb-together',true),layAsk='';
-// cards.json is sorted by trainer, then release, so its order is the A to Z order
-function sorter(){
- const at=new Map(cards.map((c,i)=>[c.id,i]));if(fillOrder==='trainer')return (a,b)=>at.get(a)-at.get(b);
- const k=fillOrder==='newest'?-1:1;
- return (x,y)=>{const a=byId.get(x),b=byId.get(y);return (a.release.localeCompare(b.release)||setOrder.indexOf(a.set)-setOrder.indexOf(b.set)||parseInt(a.num)-parseInt(b.num))*k};
-}
-// First pocket from i where n cards fit without splitting: on one row, or on one page when there are more than three
-function fit(i,n){
- if(n<=3)return i%3+n>3?i+3-i%3:i;
- i=Math.ceil(i/3)*3;const rows=Math.ceil(n/3);return Math.floor(i%9/3)+rows>3?Math.ceil(i/9)*9:i;
-}
-// Lay out a sequence of cards. Cards that already have a pocket (old) stay in it until the ones before push them along
-function flow(seq,old){
- const keep=together&&fillOrder==='trainer',groups=[];
- seq.forEach(id=>{const g=groups[groups.length-1];keep&&g&&byId.get(g[0]).trainer===byId.get(id).trainer?g.push(id):groups.push([id])});
- const out=[];let next=0;
- for(const g of groups){
-  const was=g.map(id=>old.get(id)??-1);
-  if(was.every((p,i)=>p>=(i?was[i-1]+1:next))){g.forEach((id,i)=>out[was[i]]=id);next=was[was.length-1]+1;continue}
-  let i=Math.max(next,was.find(p=>p>=0)??0);if(keep)i=fit(i,g.length);
-  g.forEach((id,k)=>{i=Math.max(i,was[k]);out[i++]=id});next=i;
- }
- return pad(Array.from(out,x=>x??null));
-}
-const pad=l=>{while(l.length%9||!l.length)l.push(null);return l};
-const unplaced=()=>{const had=new Set(layout);return filtered().map(c=>c.id).filter(id=>!had.has(id)).sort(sorter())};
-function inOrder(){
- const cmp=sorter(),seq=layout.filter(Boolean),old=new Map();layout.forEach((id,i)=>id&&old.set(id,i));
- for(const id of unplaced()){
-  const t=byId.get(id).trainer,mine=fillOrder==='trainer'?seq.filter(x=>byId.get(x).trainer===t):[];let at;
-  if(mine.length){const before=mine.filter(x=>cmp(x,id)<0).pop();at=before?seq.indexOf(before)+1:seq.indexOf(mine[0])}
-  else{let best=null;for(const x of seq)if(cmp(x,id)<0&&(best===null||cmp(x,best)>0))best=x;at=best===null?0:seq.indexOf(best)+1}
-  seq.splice(at,0,id);
- }
- const l=flow(seq,old);while(l.length<layout.length)l.push(null);return l;
-}
-function inGaps(){const l=[...layout];for(const id of unplaced()){let i=l.indexOf(null);if(i<0){i=l.length;l.push(...Array(9).fill(null))}l[i]=id}return l}
-const rearranged=()=>flow(layout.filter(Boolean).sort(sorter()),new Map());
-const movedIn=l=>layout.filter((id,i)=>id&&l[i]!==id);
-const cardsN=n=>`${n} card${n===1?'':'s'}`;
-function applyLayout(l,text){
- const before=layout,was=store.get('yb-moves',null),set=x=>{if(guest)return;try{x?store.set('yb-moves',x):localStorage.removeItem('yb-moves')}catch(e){}};
- // Remember where the cards you own were, so the list of moves can be shown until you've done them
- if(!was&&movedIn(l).some(id=>owned.has(id)))set({l:before,o:[...owned]});
- layout=l;sel=null;saveLayout();render();toast(text,()=>{layout=before;set(was);saveLayout();render()});
-}
-function fillLayout(how){
- ensurePages();const n=unplaced().length;if(!n){toast(filtered().length?'Every card shown already has a pocket.':'No cards match your filters.');return}
- const l=how==='gaps'?inGaps():inOrder();
- if(!how&&movedIn(l).length){layAsk='fill';render();$('.layask button')?.focus();return}
- applyLayout(l,`${cardsN(n)} placed.`);
-}
-function rearrange(sure){
- ensurePages();if(!layout.some(Boolean)){toast('Place some cards first.');return}
- const l=rearranged(),n=movedIn(l).length;
- if(!n){toast('Already in this order.');return}
- if(!sure){layAsk='rearrange';render();$('.layask button')?.focus();return}
- applyLayout(l,`Rearranged. ${cardsN(n)} moved.`);
-}
-function askHtml(){
- if(!layAsk)return '';const add=layAsk==='fill',n=add?unplaced().length:0;if(add&&!n)return '';
- const mv=movedIn(add?inOrder():rearranged()),own=mv.filter(id=>owned.has(id)).length;if(!mv.length&&!add)return '';
- return `<div class="layask" role="group" aria-label="Confirm"><p><b>${add?`Placing ${cardsN(n)} in order moves ${mv.length} already placed.`:`This moves ${mv.length} of the ${layout.filter(Boolean).length} cards placed.`}</b> ${own?`You own ${own} of those, so you'd move ${own===1?'it':'them'} in your real binder too. You'll get a list.`:"You don't own any of those yet, so nothing moves in your real binder."}</p>
- <div class="syncbtns"><button class="btn" data-lay="yes">${add?'Place in order':'Rearrange'}</button>${add?'<button class="btn" data-lay="gaps">Use empty pockets instead</button>':''}<button class="btn" data-lay="no">Cancel</button></div></div>`;
-}
-const pk=i=>`page ${Math.floor(i/9)+1}, pocket ${i%9+1}`;
-// Owned cards that sit in another pocket than before, last pocket first, and whether each new pocket is free by then
-function moves(){
- const w=store.get('yb-moves',null);if(!w||!Array.isArray(w.l)||!Array.isArray(w.o))return {list:[],free:true};
- const mine=w.o.filter(id=>owned.has(id)&&w.l.includes(id)&&layout.includes(id)),list=mine.map(id=>({c:byId.get(id),from:w.l.indexOf(id),to:layout.indexOf(id)})).filter(m=>m.c&&m.from!==m.to).sort((a,b)=>b.from-a.from);
- const full=new Set(mine.map(id=>w.l.indexOf(id)));let free=true;list.forEach(m=>{if(full.has(m.to))free=false;full.delete(m.from);full.add(m.to)});
- return {list,free};
-}
-const moveNote=free=>free?'Work from the top down. Each new pocket is empty by the time you reach it.':'Take these cards out first, then put each one in its new pocket.';
-function movesHtml(){
- const {list,free}=moves();if(!list.length)return '';
- return `<details class="moves" open><summary>${cardsN(list.length)} to move in your real binder</summary><p class="note" style="margin:0">${moveNote(free)}</p>
- <ol>${list.map(m=>`<li><b>${esc(label(m.c))}</b> <span class="note">${esc(m.c.set)}</span><br>${pk(m.from)} to <b>${pk(m.to)}</b></li>`).join('')}</ol>
- <div class="syncbtns"><button class="btn" data-lay="moved">All moved</button><button class="btn" data-lay="copymoves">Copy list</button></div></details>`;
-}
-document.addEventListener('click',async e=>{const k=e.target.closest('[data-lay]')?.dataset.lay;if(!k)return;
- if(k==='yes')layAsk==='fill'?fillLayout('order'):rearrange(true);else if(k==='gaps')fillLayout('gaps');else if(k==='no'){layAsk='';render()}
- else if(k==='moved'){const w=store.get('yb-moves',null);try{localStorage.removeItem('yb-moves')}catch(e){}render();toast('List cleared.',()=>{store.set('yb-moves',w);render()})}
- else{const {list,free}=moves(),t=`Cards to move in the binder\n${moveNote(free)}\n\n${list.map(m=>`- ${label(m.c)} (${m.c.set}): ${pk(m.from)} to ${pk(m.to)}`).join('\n')}\n`;try{await navigator.clipboard.writeText(t);toast('Copied.')}catch(err){toast("Couldn't copy here.")}}
-});
-// Go from an open card to its pocket on Page preview
-function showSlot(id){
- const go=()=>{clearFilters();view='layout';history.pushState(null,'','#layout');render();const el=$(`.slot[data-slot="${layout.indexOf(id)}"]`);el?.scrollIntoView({block:'center'});el?.focus({preventScroll:true});anim(el,[{scale:1.25},{scale:1}],{duration:700,easing:SPRING})};
- if(history.state?.zoom)addEventListener('popstate',()=>go(),{once:true});else setTimeout(go);$('#big').close();
+function fillLayout(){
+ ensurePages();const placed=new Set(layout.filter(Boolean)),o=$('#fillorder').value;
+ let todo=filtered().filter(c=>!placed.has(c.id));
+ if(o!=='trainer')todo.sort((a,b)=>(a.release.localeCompare(b.release)||parseInt(a.num)-parseInt(b.num))*(o==='newest'?-1:1));
+ for(const c of todo){let i=layout.indexOf(null);if(i<0){i=layout.length;layout.push(...Array(9).fill(null))}layout[i]=c.id}
+ saveLayout();render();
 }
 // pointer drag (mouse right away, touch after a short press)
 let drag=null,suppressClick=false;
@@ -777,7 +667,6 @@ document.addEventListener('click',e=>{
  if(t.dataset.delpage!=null){layout.splice(+t.dataset.delpage*9,9);sel=null;saveLayout();render();return}
  if(t.id==='addpage'){ensurePages();layout.push(...Array(9).fill(null));saveLayout();render();return}
  if(t.id==='fill'){fillLayout();return}
- if(t.id==='rearrange'){rearrange();return}
  if(t.id==='clearlay'){if(clearArm>Date.now()){layout=[];clearArm=0;sel=null;saveLayout()}else clearArm=Date.now()+4000;render();return}
  const slot=t.closest('.slot'),ti=t.closest('.titem'),tray=t.closest('.trayw');
  if(slot){const i=+slot.dataset.slot;
@@ -788,8 +677,6 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('change',e=>{
  if(e.target.id==='firstright'){firstRight=e.target.checked;store.set('yb-first-right',firstRight);render()}
- if(e.target.id==='fillorder'){fillOrder=e.target.value;store.set('yb-order',fillOrder);render()}
- if(e.target.id==='together'){together=e.target.checked;store.set('yb-together',together);render()}
  if(e.target.id==='realistic'){realistic=e.target.checked;render()}
 });
 // ---- Trainer pages: one yearbook page per character ----
@@ -909,7 +796,6 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('.tick');if(t){const id=t.dataset.id;const from=t.getBoundingClientRect();if(guest)return;change([id],()=>setOwned(id,!owned.has(id)),ownText(id));
   document.querySelector(`${$('#big').open?'#big':'#view'} .tick[data-id="${CSS.escape(id)}"]`)?.focus({preventScroll:true});ticked(id,owned.has(id),from);return}
  const ob=e.target.closest('.ordbtn');if(ob){const id=ob.dataset.id;if(guest)return;const on=!isOrd(id);change([id],()=>{setInfo(id,'ordered',on?isoDay():null);if(on)basket.delete(id)},`${label(byId.get(id))} ${on?'marked as ordered':'is no longer marked ordered'}.`);return}
- const gs=e.target.closest('[data-goslot]');if(gs){showSlot(gs.dataset.goslot);return}
  if(e.target.closest('[data-goshare]')){$('#share').scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'start'});return}
  const os=e.target.closest('[data-openset]');if(os){const st=os.dataset.openset;openSet=openSet===st?null:st;render();
   [...document.querySelectorAll('[data-openset]')].find(b=>b.dataset.openset===st)?.focus({preventScroll:true});
@@ -1042,7 +928,6 @@ function drawZoom(){
  <h3>Price history</h3>${chart(c)}
  <p class="links"><a href="https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=${q}" target="_blank" rel="noopener">Cardmarket</a><a href="${tp.productId?'https://www.tcgplayer.com/product/'+encodeURIComponent(tp.productId):'https://www.tcgplayer.com/search/pokemon/product?q='+q}" target="_blank" rel="noopener">TCGplayer</a></p>
  <label class="zpaid">Price paid € <input id="paid" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${paidOf(c.id)?.toFixed(2)??''}"> <span class="note" id="paidmsg" role="status"></span></label>
- ${guest?'':`<p class="zwhere">${pocketOf(c.id)?`${own?'In':'Goes in'} ${pocketOf(c.id)} <button data-goslot="${esc(c.id)}">Show the page</button>`:'<span class="note">No pocket yet. Place it on Page preview.</span>'}</p>`}
  <div class="zact"><button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button>${own?'':`<button class="ordbtn" data-id="${esc(c.id)}" aria-pressed="${isOrd(c.id)}">${isOrd(c.id)?`Ordered ${esc(dshort(info[c.id].ordered))}`:'Mark ordered'}</button>`}</div></div></div>`;
  if(typing){const i=$('#paid');i.value=typing[0];i.focus({preventScroll:true});i.setSelectionRange(typing[1],typing[1])}
 }
@@ -1052,7 +937,7 @@ $('#big').addEventListener('input',e=>{
 });
 // The open card is a step in the browser history, so the phone's Back button closes it
 $('#big').addEventListener('close',()=>{if(!$('#toast').hidden)document.body.append($('#toast'));if(history.state?.zoom)history.back();if(view==='prices')render()});
-addEventListener('popstate',e=>{const z=e.state?.zoom;if($('#quick').open&&!e.state?.quick)$('#quick').close();if(z)openZoom(z,true);else if($('#big').open)$('#big').close();if(e.state?.quick)openQuick(true)});
+addEventListener('popstate',e=>{const z=e.state?.zoom;if(z)openZoom(z,true);else if($('#big').open)$('#big').close()});
 async function openZoom(id,fromHistory){
  if(!byId.has(id))return;zId=id;drawZoom();if(!$('#big').open){$('#big').showModal();if(!fromHistory)history.pushState({zoom:id},'')}$('#big').scrollTop=0;loadHistory();
  if(live[id]!==undefined)return;
@@ -1060,33 +945,6 @@ async function openZoom(id,fromHistory){
   if(!j.id)throw 0;live[id]={cm,tp};if(typeof cm.avg30==='number'&&cm.avg30>0){addHist(id,cm.avg30);saveHist()}}catch(e){live[id]=false}
  if(zId===id&&$('#big').open)drawZoom();
 }
-// ---- Quick add: type, Enter, next card ----
-let qHot=0,qRes=[];
-function quickFind(){
- const q=words($('#qq').value);if(!q.length)return [];
- const exact=c=>q.includes(c.num.split('/')[0].toLowerCase())||q.includes(c.num.toLowerCase())?0:1;
- return cards.filter(c=>hit(c,q)).sort((a,b)=>exact(a)-exact(b)||owned.has(a.id)-owned.has(b.id)||b.release.localeCompare(a.release)).slice(0,8);
-}
-function drawQuick(){
- const typed=$('#qq').value.trim();qRes=quickFind();qHot=Math.min(qHot,Math.max(0,qRes.length-1));
- $('#qmsg').textContent=typed&&!qRes.length?'No card matches. Try the number and set, such as "125 Delta Reign".':'';
- $('#qres').innerHTML=qRes.map((c,i)=>{const o=owned.has(c.id);return `<li role="presentation"><button type="button" tabindex="-1" role="option" id="qo${i}" aria-selected="${i===qHot}" aria-disabled="${o}" class="${o?'own ':''}${i===qHot?'hot':''}" data-qadd="${esc(c.id)}"><img src="${esc(c.img)}/low.webp" alt=""><span><b>${esc(c.card)}</b><span class="m">${esc(c.set)} · ${esc(c.num)} ${rar(c.rarity)}</span></span><span class="go">${o?'✓ Owned':'Add'}</span></button></li>`}).join('');
- $('#qq').setAttribute('aria-activedescendant',qRes.length?'qo'+qHot:'');
-}
-function quickAdd(id){
- if(owned.has(id)){toast(`You already own ${label(byId.get(id))}.`);return}
- const text=ownText(id);$('#qq').value='';qHot=0;change([id],()=>setOwned(id,true),text);click(2);navigator.vibrate?.(12);$('#qq').focus();
-}
-function openQuick(fromHistory){if(guest||$('#quick').open)return;$('#qq').value='';qHot=0;drawQuick();$('#quick').showModal();$('#qq').focus();if(!fromHistory)history.pushState({quick:true},'')}
-$('#quickbtn').addEventListener('click',()=>openQuick());
-$('#qq').addEventListener('input',()=>{qHot=0;drawQuick()});
-$('#qq').addEventListener('keydown',e=>{
- if(e.isComposing)return;
- if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(qRes.length){qHot=(qHot+(e.key==='ArrowDown'?1:-1)+qRes.length)%qRes.length;drawQuick();$('#qo'+qHot).scrollIntoView({block:'nearest'})}}
- else if(e.key==='Enter'){e.preventDefault();if(qRes[qHot])quickAdd(qRes[qHot].id)}
-});
-$('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-qadd]');if(b)quickAdd(b.dataset.qadd);else if(e.target.id==='quick'||e.target.id==='quickclose')$('#quick').close()});
-$('#quick').addEventListener('close',()=>{if(!$('#toast').hidden)document.body.append($('#toast'));if(history.state?.quick)history.back()});
 // ---- Sharing: a read-only link, and a picture ----
 // me06-125 and me06-139 become me06-125-139, sets are joined with ~
 function shareUrl(){
@@ -1210,7 +1068,7 @@ fetch('cards.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  owned=new Set(guest?readShare(shareCode):store.get('yb-owned',[]));if(guest){info={};layout=[];document.body.dataset.guest=''}
  const sp=store.get('yb-prices',null);if(sp){prices=sp.prices||{};asOf=sp.asOf}else asOf=new Date(d.pricesAsOf+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
  for(const k in seen)try{seen[k]=localStorage.getItem(k)}catch(e){}
- readHash();if(history.state?.zoom||history.state?.quick)history.replaceState(null,'');render();showUndo();remind();loadDaily();
+ readHash();if(history.state?.zoom)history.replaceState(null,'');render();showUndo();remind();loadDaily();
 }).catch(()=>{$('#view').innerHTML='<div class="empty">Couldn\'t load the card list.</div>'});
 }
 </script>
