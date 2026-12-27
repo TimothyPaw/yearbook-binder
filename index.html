@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2b5cff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1d3cc9" media="(prefers-color-scheme: dark)">
 <script>try{const t=JSON.parse(localStorage.getItem('yb-theme'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@600&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <style>
 /* IDEA: picture day. The site is the school-photo blue backdrop, your cards are the portraits.
    COLOUR: one meaning each. Blue = the binder and its controls, yellow = yours, pink = on its way, pale and grey = still an empty pocket
@@ -194,6 +194,14 @@ tbody tr:not(.own):hover td{background:var(--card)}
 .yb-head img{border-radius:22px;background:var(--blue2)}.yb-head.done img{box-shadow:0 0 0 5px var(--sun)}
 .yb-head h2{font-size:clamp(34px,6vw,76px);margin:0;line-height:.95}
 .yb-head p{margin:10px 0 14px;font-size:17px}.yb-head .pips i{width:22px;height:30px;border-radius:6px;background:var(--cell)}.yb-head .pips i.on{background:var(--sun)}.yb-head .pips i.ord{background:var(--pink)}
+.quote{margin:18px 0 0;border-radius:20px;padding:16px 18px;background:var(--pane);color:var(--ink)}.quote .btn{margin-top:0}
+.quote blockquote{margin:0;font:400 clamp(20px,2.4vw,27px)/1.25 var(--big);text-wrap:balance;overflow-wrap:anywhere}.quote figcaption{margin:8px 0 12px;font-size:14px;color:var(--mute)}
+.quote>p{margin:0!important;font-size:15px!important}.quote .qrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.quote>b{font-size:17px}
+.qopts{display:grid;gap:10px;margin-top:10px}.qopts .btn{text-align:left;font-weight:600;font-size:16px;line-height:1.35;overflow-wrap:anywhere}.qopts small{display:block;margin-top:3px;font-weight:500;font-size:13px;opacity:.8}
+.qopts .btn[aria-pressed=true]{background:var(--sun);color:var(--sunink);--k:var(--sun2)}
+.qlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 22px;margin:0 0 14px}.qlist label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;line-height:1.35;overflow-wrap:anywhere}.qlist input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--blue)}
+.qsheets{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px}.qsheets figure{margin:0;width:min(100%,300px)}.qsheets img{display:block;width:100%;border-radius:8px;box-shadow:var(--shade);margin-bottom:12px}
+#qpaper{display:none}
 .yb-stamp{font-size:15px;margin-left:12px;vertical-align:middle}
 .yb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 22px}
 .yb-card{display:flex;flex-direction:column;gap:5px}.yb-card .t{font-size:17px;margin-top:6px}
@@ -308,6 +316,7 @@ body[data-guest] :is(.tick,.ordbtn,.zact,.zpaid,.refresh,.chase,.sync,[data-v=pr
 }
 @media print{#nav,#toast,.az,.welcome,.headbtns,.wall,.tools,.sync,#chasebox,.bkbox,.shophead .btn,.shophead label,.sitem .m a{display:none!important}body{background:#fff;color:#000;padding:0}body>header{background:none;color:#000;padding:8px 0}.count,.facts{display:none}.shophead{padding:4px 0;background:none}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}.holo,.holo.on{transform:none}}
+@media print{body.qprint{padding:0;margin:0}body.qprint>:not(#qpaper){display:none!important}body.qprint #qpaper{display:block}#qpaper img{display:block;width:210mm;height:297mm;break-after:page}#qpaper img:last-child{break-after:auto}}
 </style>
 </head>
 <body>
@@ -355,6 +364,14 @@ body[data-guest] :is(.tick,.ordbtn,.zact,.zpaid,.refresh,.chase,.sync,[data-v=pr
  <div id="newbox"></div>
  <div id="chasebox"></div>
  <div id="view"></div>
+ <section class="sync" id="qsheet">
+  <h2>Print your quotes</h2>
+  <p class="note" style="margin:0 0 10px">Handwritten cards the size of a Pokémon card (63 × 88 mm), so each one slides into a binder pocket. Nine fit on an A4 page, with lines to cut along.</p>
+  <div class="qlist" id="qlist"></div>
+  <div class="syncbtns"><button class="btn" id="qmake">Make quote cards</button><button class="btn" id="qprintb" hidden>Print</button></div>
+  <p class="note" id="qmsg" role="status" style="margin:8px 0 0"></p>
+  <div class="qsheets" id="qsheets"></div>
+ </section>
  <section class="sync" id="share">
   <h2>Share your binder</h2>
   <p class="note" style="margin:0 0 10px">A link friends can look at but not change, or a picture of your progress. Both show the cards you own today, never what you paid. Send a new one when your binder grows.</p>
@@ -365,7 +382,7 @@ body[data-guest] :is(.tick,.ordbtn,.zact,.zpaid,.refresh,.chase,.sync,[data-v=pr
  </section>
  <section class="sync">
   <h2>Backup and sync</h2>
-  <p class="note" style="margin:0 0 10px">Your ticks, orders, prices paid and page preview are saved only in this browser. Keep a backup file somewhere safe, or use a code to bring them to another device.</p>
+  <p class="note" style="margin:0 0 10px">Your ticks, orders, prices paid, quotes and page preview are saved only in this browser. Keep a backup file somewhere safe, or use a code to bring them to another device.</p>
   <p class="note" id="safari" style="margin:0 0 10px" hidden><b>Using Safari?</b> It can clear this site's saved ticks if you don't visit for a while. On iPhone or iPad, download a backup, tap Share, then "Add to Home Screen", open the site from there and restore the backup.</p>
   <div class="syncbtns"><button class="btn" id="bkdown">Download backup</button><button class="btn" id="bkup">Restore from a file</button><button class="btn" id="undo" hidden>Undo last load</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
   <textarea id="code" aria-label="Sync code" placeholder="Paste a sync code here"></textarea>
@@ -375,6 +392,7 @@ body[data-guest] :is(.tick,.ordbtn,.zact,.zpaid,.refresh,.chase,.sync,[data-v=pr
  </section>
 </main>
 <dialog id="big" aria-label="Card details"><button class="zclose" id="zclose" aria-label="Close">×</button><div id="zbody"></div></dialog>
+<div id="qpaper"></div>
 <div id="toast" hidden><span id="toastmsg" role="status"></span><button type="button" id="toastundo">Undo</button></div>
 <script>
 {
@@ -385,7 +403,7 @@ const fmt=new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFraction
 const shareCode=new URLSearchParams(location.search).get('b'),guest=shareCode!==null;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){if(guest&&k in seen)return;try{const t=JSON.stringify(v);localStorage.setItem(k,t);if(k in seen)seen[k]=t}catch(e){}}};
 // What each shared key looked like when this tab last read or wrote it (see pull)
-const seen={'yb-owned':null,'yb-info':null,'yb-layout':null,'yb-basket':null};
+const seen={'yb-owned':null,'yb-info':null,'yb-layout':null,'yb-basket':null,'yb-quotes':null};
 let cards=[],owned=new Set(),prices={},asOf='',view='binder',sortKey='avg',sortDir=-1,busy=false;
 const setOrder=[];
 const VIEWS=guest?['binder','progress','trainers']:['binder','prices','progress','layout','shop','trainers'];
@@ -550,7 +568,7 @@ function pull(){
  for(const k in seen){let raw=null;try{raw=localStorage.getItem(k)}catch(e){}
   if(raw===null||raw===seen[k])continue;let v;try{v=JSON.parse(raw)}catch(e){continue}
   seen[k]=raw;changed=true;
-  if(k==='yb-owned')owned=new Set(v);else if(k==='yb-info')info=v;else if(k==='yb-basket')basket=new Set(v);else{layout=cleanLayout(v);sel=null}}
+  if(k==='yb-owned')owned=new Set(v);else if(k==='yb-info')info=v;else if(k==='yb-basket')basket=new Set(v);else if(k==='yb-quotes'){picks=v;drawQlist()}else{layout=cleanLayout(v);sel=null}}
  return changed;
 }
 const pullAndDraw=()=>{if(!drag&&pull()){render();if($('#big').open)drawZoom()}};
@@ -706,12 +724,89 @@ function trainerPage(t){
  return `<div class="yb-top"><button class="btn" data-trainer="">← All trainers</button><span><button class="btn" data-trainer="${esc(prev)}" aria-label="Previous trainer, ${esc(prev)}">‹ ${esc(prev)}</button> <button class="btn" data-trainer="${esc(next)}" aria-label="Next trainer, ${esc(next)}">${esc(next)} ›</button></span></div>
  <article><div class="yb-head${o===cs.length?' done':''}"><img src="${esc(portrait(cs))}" alt=""><div><h2>${esc(t)}${o===cs.length?`<span class="yb-stamp">${CHECK.replace('<svg','<svg width="14" height="14"')}Complete</span>`:''}</h2>
  <p>${cs.length} card${cs.length>1?'s':''}, ${y1===y2?y1:y1+' to '+y2} · ${o} owned${o===cs.length?', page complete!':`, ${cs.length-o} to go (${eur(cost)})`}</p>
- ${pips(cs)}</div></div>
+ ${pips(cs)}${quoteBox(t)}</div></div>
  <div class="yb-cards">${cs.map(c=>{const own=owned.has(c.id);return `<div class="yb-card ${own?'own':isOrd(c.id)?'miss ord':'miss'}" data-card="${esc(c.id)}"><div class="pic${own?' holo':''}"><img loading="lazy" src="${esc(c.img)}/high.png" data-big="${esc(c.img)}/high.png" data-id="${esc(c.id)}" alt="${esc(c.card)}, ${esc(c.set)} ${esc(c.num)}${own?'':', not owned yet'}"><span class="tag">${own?'✓ Owned':isOrd(c.id)?'Ordered':'Missing'}</span></div>
   <div class="t">${esc(c.card)}</div><div class="m">${esc(c.set)} · ${esc(c.num)}<br>${esc(new Date(c.release+'T12:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}))}</div>
   <div class="m">${rar(c.rarity)}<span class="pr">${eur(p(c).avg)}</span></div>
   <button class="tick" data-id="${esc(c.id)}" aria-pressed="${own}">${own?'✓ Owned':'Mark owned'}</button></div>`}).join('')}</div></article>`;
 }
+// ---- Yearbook quotes: real lines from the games (quotes.json), three at a time, one kept per trainer ----
+let QUOTES={},GAMES={},picks=store.get('yb-quotes',{}),qOpen=null; // qOpen = {t: trainer, at: first line shown}
+const savePicks=()=>store.set('yb-quotes',picks);
+const gameName=g=>'Pokémon '+(GAMES[g]||g);
+function quoteBox(t,zoom){
+ if(guest)return '';const all=QUOTES[t]||[],cur=all.find(q=>q[0]===picks[t]);
+ if(!all.length)return `<div class="quote"><p>No game quote found for ${esc(t)} yet.</p></div>`;
+ if(qOpen?.t===t){const three=[0,1,2].map(i=>all[(qOpen.at+i)%all.length]).filter((q,i,a)=>a.indexOf(q)===i);
+  return `<div class="quote" role="group" aria-label="Quotes for ${esc(t)}"><b>Pick a quote for ${esc(t)}</b><div class="qopts">${three.map(q=>`<button class="btn" data-q="pick" data-t="${esc(t)}" data-i="${all.indexOf(q)}" aria-pressed="${q===cur}">“${esc(q[0])}”<small>${esc(gameName(q[1]))}</small></button>`).join('')}</div>
+  <div class="qrow">${all.length>3?`<button class="btn" data-q="more" data-t="${esc(t)}">Show others</button>`:''}${cur?`<button class="btn" data-q="none" data-t="${esc(t)}">Remove quote</button>`:''}<button class="btn" data-q="close" data-t="${esc(t)}">Cancel</button></div></div>`}
+ return cur?`<figure class="quote"><blockquote>“${esc(cur[0])}”</blockquote><figcaption>${esc(gameName(cur[1]))}</figcaption><button class="btn" data-q="open" data-t="${esc(t)}">Change quote</button>${zoom?'':' <button class="btn" data-qgo>Print quotes</button>'}</figure>`
+  :`<div class="quote"><button class="btn" data-q="open" data-t="${esc(t)}">Find a quote</button></div>`;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-q]');if(!b)return;const t=b.dataset.t,all=QUOTES[t]||[],k=b.dataset.q,box=b.closest('#big')?'#big ':'#view ';
+ if(k==='open')qOpen={t,at:0};
+ else if(k==='more')qOpen={t,at:(qOpen.at+3)%all.length};
+ else{qOpen=null;if(k==='pick')picks[t]=all[b.dataset.i][0];if(k==='none')delete picks[t];if(k!=='close'){savePicks();remind();drawQlist()}}
+ render();if($('#big').open)drawZoom();
+ $(box+(k==='open'||k==='more'?'.qopts .btn':'.quote .btn'))?.focus({preventScroll:true});
+});
+// ---- Printable quote cards: A4 at 300 dpi, nine 63 x 88 mm cards a page ----
+const DPI=300,MM=DPI/25.4,qSkip=new Set();let qPages=[],qRun=0;
+const pickedQuotes=()=>trainerNames().map(t=>[t,(QUOTES[t]||[]).find(q=>q[0]===picks[t])]).filter(x=>x[1]);
+function clearSheets(){qRun++;qPages.forEach(p=>URL.revokeObjectURL(p.url));qPages=[];$('#qsheets').innerHTML='';$('#qpaper').innerHTML='';$('#qprintb').hidden=true;$('#qmsg').textContent=''}
+function drawQlist(){
+ clearSheets();const l=pickedQuotes();$('#qmake').hidden=!l.length;
+ $('#qlist').innerHTML=l.length?l.map(([t,q])=>`<label><input type="checkbox" data-qt="${esc(t)}"${qSkip.has(t)?'':' checked'}><span><b>${esc(t)}</b><br>“${esc(q[0])}”</span></label>`).join(''):'<p class="note" style="margin:0">Pick a quote on any trainer page first. It then shows up here.</p>';
+}
+$('#qlist').addEventListener('change',e=>{const t=e.target.dataset.qt;if(!t)return;e.target.checked?qSkip.delete(t):qSkip.add(t);clearSheets()});
+function wrapText(x,text,w){const out=[];let line='';for(const word of text.split(' ')){const n=line?line+' '+word:word;if(line&&x.measureText(n).width>w){out.push(line);line=word}else line=n}out.push(line);return out}
+const HAND='Caveat,"Segoe Print","Bradley Hand",cursive';
+function quoteCard(x,X,Y,t,q){ // X, Y and every size below in mm
+ const f=mm=>x.font=`600 ${mm*MM}px ${HAND}`,cx=(X+31.5)*MM,W=51*MM,H=54;x.textAlign='center';x.textBaseline='middle';
+ let size=10,lines;for(;;size-=.25){f(size);lines=wrapText(x,`“${q[0]}”`,W);if(size<=4||lines.length*size<=H&&lines.every(l=>x.measureText(l).width<=W))break}
+ x.fillStyle='#1c40c4';const mid=Y+6+H/2;lines.forEach((l,i)=>x.fillText(l,cx,(mid+(i-(lines.length-1)/2)*size)*MM));
+ let n=9;do f(n);while(x.measureText(t).width>W&&(n-=.25)>4);
+ const nw=x.measureText(t).width/2+1.5*MM;x.strokeStyle='#ffd02e';x.lineWidth=1.1*MM;x.lineCap='round';x.beginPath();x.moveTo(cx-nw,(Y+74.6)*MM);x.quadraticCurveTo(cx,(Y+73.2)*MM,cx+nw,(Y+74.2)*MM);x.stroke();
+ x.fillStyle='#0b1540';x.fillText(t,cx,(Y+69.5)*MM);
+ let g=4;const gn=gameName(q[1]);do f(g);while(x.measureText(gn).width>W&&(g-=.2)>2.6);x.fillStyle='#525e8a';x.fillText(gn,cx,(Y+80)*MM);
+}
+// Writes the print size into the PNG, so programs open it at 210 x 297 mm
+async function withDpi(blob){
+ const b=new Uint8Array(await blob.arrayBuffer()),c=new Uint8Array(21),v=new DataView(c.buffer),ppm=Math.round(DPI/.0254);
+ v.setUint32(0,9);c.set([112,72,89,115],4);v.setUint32(8,ppm);v.setUint32(12,ppm);c[16]=1;
+ let k=~0;for(let i=4;i<17;i++){k^=c[i];for(let j=0;j<8;j++)k=k&1?k>>>1^0xEDB88320:k>>>1}v.setUint32(17,~k>>>0);
+ return new Blob([b.subarray(0,33),c,b.subarray(33)],{type:'image/png'});
+}
+async function quoteSheet(list){
+ const cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=Math.round(210*MM);cv.height=Math.round(297*MM);x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
+ const L=10.5,T=16.5,rows=Math.ceil(list.length/3),cols=Math.min(3,list.length);
+ list.forEach(([t,q],i)=>quoteCard(x,L+i%3*63,T+Math.floor(i/3)*88,t,q));
+ x.strokeStyle='#aeb6cf';x.lineWidth=.2*MM;x.lineCap='butt';x.beginPath();
+ for(let i=0;i<=cols;i++){x.moveTo((L+i*63)*MM,(T-6)*MM);x.lineTo((L+i*63)*MM,(T+rows*88+6)*MM)}
+ for(let i=0;i<=rows;i++){x.moveTo((L-5)*MM,(T+i*88)*MM);x.lineTo((L+cols*63+5)*MM,(T+i*88)*MM)}
+ x.stroke();const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));if(!blob)throw new Error('no picture');return withDpi(blob);
+}
+$('#qmake').addEventListener('click',async e=>{
+ const list=pickedQuotes().filter(([t])=>!qSkip.has(t)),b=e.currentTarget;clearSheets();if(!list.length){$('#qmsg').textContent='Tick at least one quote.';return}
+ const run=qRun;b.disabled=true;$('#qmsg').textContent='Writing your quote cards…';
+ try{
+  await document.fonts.load('600 60px Caveat',list.map(([t,q])=>t+q[0]).join('')+'“”é').catch(()=>{});
+  const made=[];for(let i=0;i<list.length&&run===qRun;i+=9){const blob=await quoteSheet(list.slice(i,i+9));made.push({blob,name:`quote-cards-${i/9+1}.png`,url:URL.createObjectURL(blob)})}
+  if(run!==qRun){made.forEach(p=>URL.revokeObjectURL(p.url));return}
+  qPages=made;const n=qPages.length,share=p=>!!navigator.canShare?.({files:[new File([p.blob],p.name,{type:'image/png'})]});
+  $('#qsheets').innerHTML=qPages.map((p,i)=>`<figure><img src="${p.url}" alt="Page ${i+1} of ${n} of quote cards"><div class="syncbtns"><a class="btn" style="text-decoration:none" href="${p.url}" download="${p.name}">Download ${n>1?`page ${i+1}`:'image'}</a>${share(p)?`<button class="btn" data-qshare="${i}">Share</button>`:''}</div></figure>`).join('');
+  $('#qpaper').innerHTML=qPages.map(p=>`<img src="${p.url}" alt="">`).join('');$('#qprintb').hidden=false;
+  $('#qmsg').textContent=`${list.length} quote card${list.length===1?'':'s'} on ${n} A4 page${n===1?'':'s'}. Print at 100% ("Actual size", not "Fit to page") so they fit the pockets.`;
+ }catch(err){if(run===qRun)$('#qmsg').textContent="Couldn't make the cards. Try again."}
+ finally{b.disabled=false}
+});
+$('#qsheets').addEventListener('click',e=>{const b=e.target.closest('[data-qshare]');if(!b)return;const p=qPages[b.dataset.qshare];navigator.share({files:[new File([p.blob],p.name,{type:'image/png'})]}).catch(()=>{})});
+// The A4, no-margin page rule only exists while the quote cards print, so the shopping list keeps its own margins
+const qPrintOff=()=>{document.body.classList.remove('qprint');$('#qpage')?.remove()};
+$('#qprintb').addEventListener('click',()=>{qPrintOff();document.head.insertAdjacentHTML('beforeend','<style id="qpage">@page{size:A4;margin:0}</style>');document.body.classList.add('qprint');print()});
+addEventListener('afterprint',qPrintOff);
+document.addEventListener('click',e=>{if(e.target.closest('[data-qgo]'))$('#qsheet').scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth'})});
 function setHash(){const h=view==='trainers'&&ybSel?'trainers/'+encodeURIComponent(ybSel):view;if(location.hash.slice(1)!==h)location.hash=h}
 function readHash(){const [v,t]=location.hash.slice(1).split('/');if(!VIEWS.includes(v))return false;view=v;ybSel=v==='trainers'&&t?decodeURIComponent(t):null;return true}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-trainer]');if(!b||view!=='trainers')return;ybSel=b.dataset.trainer||null;setHash();render();scrollTo({top:$('#view').offsetTop-(innerWidth>700?92:12),behavior:'auto'})});
@@ -755,7 +850,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('click',async e=>{
  if(view!=='shop')return;const t=e.target;
- if(t.id==='shopprint')print();
+ if(t.id==='shopprint'){qPrintOff();print()}
  if(t.id==='shopclear'){basket.clear();saveBasket();render()}
  if(t.id==='shopmark'){if(markArm>Date.now()){const ids=inBasket();markArm=0;change(ids,()=>ids.forEach(id=>{setOwned(id,true);basket.delete(id)}),`${cardsN(ids.length)} marked owned.`)}else{markArm=Date.now()+4000;render()}}
  if(t.id==='shopord'){const ids=inBasket();change(ids,()=>ids.forEach(id=>{setInfo(id,'ordered',isoDay());basket.delete(id)}),`${cardsN(ids.length)} marked as ordered.`)}
@@ -814,7 +909,7 @@ function clearFilters(){['q','fset','frar','fown'].forEach(i=>$('#'+i).value='')
 $('#refresh').addEventListener('click',()=>refresh());
 $('#chase').addEventListener('click',chase);
 // ---- Backup and sync: a code or a file, with merge or replace, and undo ----
-const snapshot=()=>({o:[...owned],l:layout,i:info});
+const snapshot=()=>({o:[...owned],l:layout,i:info,q:picks});
 const say=t=>{$('#syncmsg').textContent=t};
 let incoming=null;
 // Accepts today's codes and files, and the older ones: a plain list of ids, or {o,l}
@@ -823,21 +918,22 @@ function readBackup(d){
  const ok=i=>byId.has(i),i={};
  for(const [id,v] of Object.entries(d.i&&typeof d.i==='object'?d.i:{}))if(ok(id)&&v&&typeof v==='object'){const e={};
   if(typeof v.paid==='number'&&isFinite(v.paid)&&v.paid>=0)e.paid=v.paid;if(/^\d{4}-\d\d-\d\d$/.test(v.ordered))e.ordered=v.ordered;if(Object.keys(e).length)i[id]=e}
- const seen=new Set();
- return {o:[...new Set(o.filter(ok))],l:Array.isArray(d.l)?d.l.map(x=>ok(x)&&!seen.has(x)&&seen.add(x)?x:null):null,i:Array.isArray(d)||!d.i?null:i};
+ const seen=new Set(),names=new Set(cards.map(c=>c.trainer));let q=null;
+ if(d.q&&typeof d.q==='object'){q={};for(const [t,v] of Object.entries(d.q))if(names.has(t)&&typeof v==='string'&&v.length<=300)q[t]=v}
+ return {q,o:[...new Set(o.filter(ok))],l:Array.isArray(d.l)?d.l.map(x=>ok(x)&&!seen.has(x)&&seen.add(x)?x:null):null,i:Array.isArray(d)||!d.i?null:i};
 }
 function apply(d){
- owned=new Set(d.o);if(d.l)layout=d.l;if(d.i)info=d.i;owned.forEach(id=>setInfo(id,'ordered',null));sel=null;
- saveOwned();saveLayout();saveInfo();render();
+ owned=new Set(d.o);if(d.l)layout=d.l;if(d.i)info=d.i;if(d.q)picks=d.q;owned.forEach(id=>setInfo(id,'ordered',null));sel=null;
+ saveOwned();saveLayout();saveInfo();savePicks();render();drawQlist();
 }
 function merged(d){
  const i={};for(const id of new Set([...Object.keys(d.i||{}),...Object.keys(info)]))i[id]={...(d.i||{})[id],...info[id]};
- return {o:[...new Set([...owned,...d.o])],l:layout.some(Boolean)?null:d.l,i};
+ return {o:[...new Set([...owned,...d.o])],l:layout.some(Boolean)?null:d.l,i,q:{...d.q,...picks}};
 }
 const nCards=n=>`${n} owned card${n===1?'':'s'}`;
 function offer(d){
  incoming=d;const add=d.o.filter(i=>!owned.has(i)).length,lose=[...owned].filter(i=>!d.o.includes(i)).length;
- if(store.get('yb-owned',null)===null&&!layout.some(Boolean)&&!Object.keys(info).length)return finish('replace');
+ if(store.get('yb-owned',null)===null&&!layout.some(Boolean)&&!Object.keys(info).length&&!Object.keys(picks).length)return finish('replace');
  say('');$('#askbox').innerHTML=`<div class="askbox" role="group" aria-label="Merge or replace"><p><b>This has ${nCards(d.o.length)}. This device has ${owned.size}.</b><br>
  Merge keeps everything here and adds ${add} more. Replace makes this device match it${lose?`, which removes ${lose} tick${lose===1?'':'s'} you have here`:''}.</p>
  <div class="syncbtns"><button class="btn" data-in="merge">Merge</button><button class="btn" data-in="replace">Replace</button><button class="btn" data-in="cancel">Cancel</button></div></div>`;
@@ -854,7 +950,8 @@ $('#undo').addEventListener('click',()=>{
  const u=store.get('yb-undo',null);if(!u?.before)return;const b=readBackup(u.before),a=readBackup(u.after),same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
  const bo=new Set(b.o),ao=new Set(a.o),i={};b.i??={};a.i??={};
  for(const id of new Set([...Object.keys(b.i),...Object.keys(a.i),...Object.keys(info)])){const v=same(info[id],a.i[id])?b.i[id]:info[id];if(v)i[id]=v}
- apply({o:cards.map(c=>c.id).filter(id=>(owned.has(id)===ao.has(id)?bo:owned).has(id)),l:same(layout,a.l)?b.l:null,i});
+ const q={},bq=b.q||{},aq=a.q||{};for(const t of new Set([...Object.keys(bq),...Object.keys(aq),...Object.keys(picks)])){const v=picks[t]===aq[t]?bq[t]:picks[t];if(v)q[t]=v}
+ apply({q,o:cards.map(c=>c.id).filter(id=>(owned.has(id)===ao.has(id)?bo:owned).has(id)),l:same(layout,a.l)?b.l:null,i});
  store.set('yb-undo',null);showUndo();say(`Undone. This device now has ${nCards(owned.size)}. Anything you changed after loading was kept.`)});
 $('#copy').addEventListener('click',async()=>{const code=btoa(JSON.stringify(snapshot()));$('#code').value=code;try{await navigator.clipboard.writeText(code);say('Copied.')}catch(e){say('Code is in the box, copy it from there.')}});
 $('#load').addEventListener('click',()=>{try{offer(readBackup(JSON.parse(atob($('#code').value.trim()))))}catch(e){say("That code doesn't look right. Nothing was changed.")}});
@@ -867,7 +964,7 @@ async function backup(){
  store.set('yb-backup',{at:Date.now(),mark});remind();say('Backup saved. Keep it somewhere safe, such as your cloud drive.');
 }
 // Remind when something changed and the last backup is over two weeks old, or there has never been one
-function stamp(){const t=JSON.stringify([[...owned].sort(),layout.some(Boolean)?layout:[],Object.entries(info).sort((a,b)=>a[0]<b[0]?-1:1)]);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))|0;return h}
+function stamp(){const t=JSON.stringify([[...owned].sort(),layout.some(Boolean)?layout:[],Object.entries(info).sort((a,b)=>a[0]<b[0]?-1:1),...(Object.keys(picks).length?[Object.entries(picks).sort((a,b)=>a[0]<b[0]?-1:1)]:[])]);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))|0;return h}
 function remind(){
  if(guest)return;
  const last=store.get('yb-backup',null),used=store.get('yb-owned',null)!==null,wait=store.get('yb-backup-later',0)>Date.now();
@@ -923,6 +1020,7 @@ function drawZoom(){
  const tiles=[['30-day average',cm.avg30??pr.avg,eur],['Last 7 days',cm.avg7??pr.a7,eur],['Yesterday',cm.avg1??pr.a1,eur],['Trend',cm.trend??pr.trend,eur],['Cheapest listing',cm.low,eur],['TCGplayer market',tp.marketPrice??pr.usd,usd]].filter(t=>typeof t[1]==='number'&&t[1]>0);
  $('#zbody').innerHTML=`<div class="zoom" data-card="${esc(c.id)}"><div class="zimg"><span class="pic${own?' holo':''}">${img}</span></div><div>
  <h2>${esc(c.card)}</h2><div class="m"><span>${esc(c.set)} · ${esc(c.num)}</span>${rar(c.rarity)}<span>${esc(new Date(c.release+'T12:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'}))}</span></div>
+ ${quoteBox(c.trainer,true)}
  <h3>Prices <small class="note">${L?'live from Cardmarket and TCGplayer':L===false?"saved prices, couldn't reach the live ones":'loading live prices…'}</small></h3>
  <div class="zstats">${tiles.map(([l,v,f])=>`<div><b>${f(v)}</b><span>${l}</span></div>`).join('')}</div>
  <h3>Price history</h3>${chart(c)}
@@ -1069,6 +1167,7 @@ fetch('cards.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  const sp=store.get('yb-prices',null);if(sp){prices=sp.prices||{};asOf=sp.asOf}else asOf=new Date(d.pricesAsOf+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
  for(const k in seen)try{seen[k]=localStorage.getItem(k)}catch(e){}
  readHash();if(history.state?.zoom)history.replaceState(null,'');render();showUndo();remind();loadDaily();
+ fetch('quotes.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{QUOTES=j.quotes||{};GAMES=j.games||{};drawQlist();if(view==='trainers'&&ybSel)render();if($('#big').open)drawZoom()}).catch(()=>{});
 }).catch(()=>{$('#view').innerHTML='<div class="empty">Couldn\'t load the card list.</div>'});
 }
 </script>
