@@ -765,7 +765,7 @@ const HAND='Caveat,"Segoe Print","Bradley Hand",cursive';
 function quoteStrip(x,X,Y,q){ // X, Y and every size below in mm. Only the quote: the card behind it shows who says it
  const f=mm=>x.font=`600 ${mm*MM}px ${HAND}`,W=(SW-5)*MM,H=SH-2;x.textAlign='center';x.textBaseline='middle';
  let size=6.5,lines;for(;;size-=.1){f(size);lines=wrapText(x,`“${q[0]}”`,W);if(size<=3||lines.length*size*.95<=H&&lines.every(l=>x.measureText(l).width<=W))break}
- x.fillStyle='#1c40c4';lines.forEach((l,i)=>x.fillText(l,(X+SW/2)*MM,(Y+SH/2+(i-(lines.length-1)/2)*size*.95)*MM));
+ x.fillStyle='#000';lines.forEach((l,i)=>x.fillText(l,(X+SW/2)*MM,(Y+SH/2+(i-(lines.length-1)/2)*size*.95)*MM));
 }
 // Writes the print size into the PNG, so programs open it at 210 x 297 mm
 async function withDpi(blob){
